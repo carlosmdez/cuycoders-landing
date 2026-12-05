@@ -42,44 +42,38 @@ El formulario envía a `https://formserve.io/f/rvcKqtYUGPA` mediante Formserve. 
 
 Los casos y las cifras de la vista de producto son ilustrativos. Sustitúyelos por casos documentados cuando estén disponibles. La marca tiene un pequeño símbolo de cuy; los gráficos geométricos pueden reemplazarse por imágenes de marca.
 
-## Dokploy con Railpack y Caddy
+## Despliegue en Dokploy
 
-`.env.example` muestra las variables para copiar a Dokploy o a un `.env` local. Dokploy las inyecta en el proceso del contenedor; el `.env` no se copia a la imagen. Caddy conserva `3000` como respaldo si no se define `PORT`.
+Selecciona **Dockerfile**, ruta `Dockerfile` y contexto `.` en la aplicación
+conectada a la rama `main`. Deja vacíos la etapa y el comando de arranque.
+Bun compila Astro con el lockfile congelado y la imagen final sirve `dist/`
+con Caddy.
 
-`railpack.json` es la configuración de despliegue. Railpack detecta Bun desde `package.json`, instala las dependencias con `bun install --frozen-lockfile` y ejecuta `bun run build`. La versión de Bun se toma de `packageManager` (`bun@1.4.2`). No se necesita un Dockerfile ni Wrangler. Los archivos excluidos del contexto de compilación se declaran en `.dockerignore`.
+Caddy escucha en el puerto `3000` por defecto y comprueba `/health`.
+Si cambias `PORT` en **Environment Settings**, usa ese mismo puerto como
+destino del dominio en Dokploy.
 
-La fase de despliegue copia el binario de Caddy desde `caddy:2-alpine` sobre la imagen de runtime de Railpack. Desde el build incluye solo `dist/` y el `Caddyfile` del repositorio. El comando de arranque de Caddy está declarado explícitamente en `railpack.json`; no depende de que Railpack reconozca automáticamente Astro como sitio estático. No ejecuta Astro ni necesita Bun o Node en runtime. `STATIC_ROOT=/app/dist` hace que Caddy sirva la salida que copia Railpack.
+Astro usa `https://cuycoders.com` como origen predeterminado. Si necesitas
+otro origen, configura `SITE_URL` en **Build Time Arguments** y recompila
+para regenerar las URL canónicas y el sitemap.
 
-1. Conecta este repositorio y la rama `main` en Dokploy. Selecciona **Build Type: Railpack**, **Build Path: /** y deja vacíos los comandos personalizados de instalación, build y arranque.
-2. Declara `PORT` en **Environment** de Dokploy (por ejemplo, `PORT=3000`) y configura el dominio con ese mismo puerto interno. El healthcheck es `/health`. Railpack no fija `PORT`; Caddy recibe la variable al arrancar.
-3. Añade `cuycoders.com` y, si lo usas, `www.cuycoders.com` en Dokploy con sus DNS y certificados. Caddy redirige `www` al dominio principal; el proxy de Dokploy termina HTTPS. No montes un volumen sobre `/app/dist`.
-4. No se requieren variables adicionales: el dominio de compilación predeterminado es `https://cuycoders.com`. Si cambia, configura `SITE_URL` como variable disponible durante el build en Dokploy y recompila para regenerar canonical y sitemap.
-5. Autoriza el dominio en Formserve y verifica la recepción de solicitudes después del despliegue.
+Caddy redirige `www.cuycoders.com` al dominio principal. Dokploy termina HTTPS.
+Autoriza el dominio en Formserve y verifica la recepción de solicitudes
+después del despliegue.
 
-Caddy comprime con gzip/zstd, sirve las rutas de Astro con barra final, mantiene una caché de un año para `/_astro/*` con hash y exige revalidación para el resto. Las rutas inexistentes devuelven 404; no hay fallback de SPA.
+Caddy comprime con gzip/zstd, conserva la caché de los archivos con hash
+y devuelve un 404 en las rutas inexistentes.
 
-Para verificar el sitio y el servidor localmente:
+Verificación local
 
 ```sh
 bun install --frozen-lockfile
 bun run check
-bun test
+bun run test:seo
 bun run build
 bun run verify:build
-caddy validate --config Caddyfile --adapter caddyfile
 bun run verify:serving
+docker build -t cuycoders-landing .
 ```
 
-Con la CLI de Railpack instalada, puedes revisar el plan sin construir una imagen:
-
-```sh
-railpack prepare . --plan-out /tmp/cuycoders-railpack-plan.json
-```
-
-Para construir una imagen local se requiere BuildKit:
-
-```sh
-railpack build . --name cuycoders-landing
-```
-
-Referencias: [configuración de Railpack](https://railpack.com/config/file/) y [sitios estáticos con Astro y Caddy](https://railpack.com/languages/node/#static-sites).
+Consulta la [configuración de Dockerfile en Dokploy](https://docs.dokploy.com/docs/core/applications/build-type).
