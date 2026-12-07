@@ -7,18 +7,12 @@
 	root * {$STATIC_ROOT:/usr/share/caddy}
 	encode zstd gzip
 
-	@www host www.cuycoders.com
-	redir @www https://cuycoders.com{uri} 301
-	redir / /es/ 301
-
-	@immutable path /_astro/*
+	@immutable {
+		path /_astro/*
+		file
+	}
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 	header ?Cache-Control "public, max-age=0, must-revalidate"
-
-	handle /health {
-		header Cache-Control "no-store"
-		respond "ok" 200
-	}
 
 	header {
 		X-Content-Type-Options nosniff
@@ -26,12 +20,28 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		Strict-Transport-Security "max-age=31536000"
+		-Server
 	}
 
-	handle {
+	# Reject sensitive path segments before redirects, rewrites or static serving.
+	@sensitive path_regexp sensitive (?i)(^|/)(\.(env([._-][^/]*)?|envrc|git(-credentials|config|ignore|modules)?|svn|hg|aws|ssh|htaccess|htpasswd|npmrc|netrc|dockerignore|ds_store|idea|vscode)|([^/]+\.)?dockerfile(\.[^/]+)?|caddyfile(\.[^/]+)?|(docker-)?compose(\.[^/]+)?\.ya?ml|(package(-lock)?|tsconfig|jsconfig|biome|railpack)\.json|bun\.lockb?|pnpm-lock\.yaml|yarn\.lock|(credentials|secrets)\.(ini|json|toml|txt|xml|ya?ml)|id_(rsa|dsa|ecdsa|ed25519)|backups?([._-][0-9][0-9._-]*)?\.(tgz|zip|tar(\.(gz|bz2|xz|zst))?)|[^/]+\.(bak|backup|key|old|p12|pem|pfx|sql(\.(gz|bz2|xz|zst|zip))?|swp))(/|$)
+	route {
+		handle @sensitive {
+			header Cache-Control "no-store"
+			respond 404
+		}
+
+		@www host www.cuycoders.com
+		redir @www https://cuycoders.com{uri} 301
+		redir / /es/ 301
+
+		handle /health {
+			header Cache-Control "no-store"
+			respond "ok" 200
+		}
+
 		file_server
 	}
-
 	handle_errors {
 		rewrite * /404.html
 		file_server

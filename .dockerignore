@@ -8,14 +8,11 @@
 **/playwright-report
 
 # Source-control metadata, tooling and private environment files
-.git
+**/.git
 .github
 .vscode
 .idea
-.env
-.env.*
-**/.env
-**/.env.*
+**/.env*
 .agents
 .claude
 .codex
@@ -41,3 +38,27 @@ package-lock.json
 npm-shrinkwrap.json
 pnpm-lock.yaml
 yarn.lock
+
+# Private files that are not build inputs
+**/.svn
+**/.hg
+**/.git-credentials
+**/.gitconfig
+**/.aws
+**/.ssh
+**/.netrc
+**/.npmrc
+**/credentials.json
+**/secrets.json
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.sql
+**/*.sql.[gx]z
+**/*.sql.zip
+**/*.bak
+**/*.backup
+**/*.old
+**/*.swp
+**/backup.zip
