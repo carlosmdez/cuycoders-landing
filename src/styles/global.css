@@ -50,9 +50,9 @@
   --text-display-sm: 43px;
   --text-display-lg: 49px;
   --text-display-fluid: clamp(43px, 7.5vw, 60px);
-  --text-display: clamp(44px, 4.6vw, 65px);
+  --text-display: clamp(44px, 4.6vw, 62px);
   --text-numeral-sup: 55px;
-  --text-display-xl: 68px;
+  --text-display-xl: 62px;
   --text-numeral-md: 70px;
   --text-numeral: 88px;
   --text-headline: clamp(32px, 3.2vw, 44px);
@@ -237,18 +237,18 @@ textarea {
   z-index: 100;
   left: 15px;
   top: 15px;
-  transform: translateY(-150%);
+  clip-path: inset(100%);
   background: var(--ink);
   color: white;
   padding: 12px 20px;
   border-radius: var(--radius-field);
 }
 .skip-link:focus {
-  transform: none;
+  clip-path: none;
 }
 /* Shared navigation */
 .site-header {
-  height: 108px;
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -331,8 +331,7 @@ textarea {
   /* Peach pill from the pastel tint scale; the orange disc carries the action color. */
   background: var(--tint-peach);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px
-    color-mix(in oklab, var(--cuy) 30%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cuy) 30%, transparent);
   border-radius: var(--radius-pill);
   padding: 7px 7px 7px 18px;
   font-size: var(--text-ui);
@@ -414,7 +413,7 @@ textarea {
   grid-template-columns: 1.06fr 1fr;
   gap: 64px;
   align-items: center;
-  padding-block: 83px 84px;
+  padding-block: 62px 72px;
 }
 .hero h1 {
   font-size: var(--text-display);
@@ -427,21 +426,24 @@ textarea {
 }
 .hero-copy > p {
   max-width: 495px;
+  text-wrap: pretty;
   margin-top: 26px;
-  font-size: var(--text-lead);
-  line-height: 1.8;
+  font-size: 19px;
+  line-height: 1.65;
 }
 .hero-copy > .button {
+  margin-right: 20px;
   margin-top: 29px;
 }
 .hero-secondary {
-  display: flex;
+  display: inline-flex;
+  margin-right: 14px;
+  font-size: var(--text-ui);
   align-items: center;
   gap: 12px;
   margin-top: 18px;
   width: fit-content;
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
 }
 .hero-secondary:hover {
   text-decoration: underline;
@@ -1323,7 +1325,8 @@ textarea {
 }
 .footer-links {
   display: flex;
-  gap: 35px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   font-size: var(--text-sm);
 }
 .copyright {
@@ -1381,6 +1384,14 @@ textarea {
   }
   .section {
     padding-block: 85px;
+  }
+}
+@media (min-width: 801px) and (max-width: 950px) {
+  .header-cta {
+    display: none;
+  }
+  .site-header {
+    gap: 10px;
   }
 }
 @media (max-width: 800px) {
@@ -1789,6 +1800,7 @@ textarea {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-property:

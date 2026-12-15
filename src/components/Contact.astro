@@ -1,5 +1,6 @@
 ---
 import { ArrowUpRight, ChevronDown, CircleCheck } from '@lucide/astro';
+import { hosting } from '../i18n/hosting';
 import { getCopy, type Locale } from '../i18n/content';
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const { service } = hosting(locale);
 const copy = getCopy(locale);
 const isSpanish = locale === 'es';
 const placeholders = isSpanish
@@ -96,6 +98,7 @@ const placeholders = isSpanish
                   {copy.contact.services.map((service) => (
                     <option value={service}>{service}</option>
                   ))}
+                  <option value={service}>{service}</option>
                 </select>
                 <ChevronDown size={18} stroke-width={1.8} aria-hidden="true" />
               </div>

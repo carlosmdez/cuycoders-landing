@@ -1,0 +1,113 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { locales, type Locale } from '../../i18n/content';
+import { hosting } from '../../i18n/hosting';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+const es = locale === 'es';
+const { terms } = hosting(locale);
+const description = es
+  ? 'Consulta cómo medimos el consumo, qué cubre tu mensualidad y cómo ampliar o cancelar el alojamiento de tu aplicación.'
+  : 'Learn how we measure usage, what your monthly fee covers and how to upgrade or cancel application hosting.';
+const sections = es
+  ? [
+      [
+        'Contratación y pago',
+        'Solicitar una cotización no genera cargos. Antes de activar el servicio, te enviamos por escrito el alcance, los límites, la fecha de inicio, el vencimiento, la forma de pago y el total en MXN con impuestos. La migración y la configuración especial se cotizan por separado. El servicio comienza con tu aceptación y el pago del primer mes.',
+        'Pagas cada mes por adelantado, sin permanencia mínima ni cargos automáticos. Cada pago cubre el periodo indicado en tu cotización. Los cambios de tarifa requieren tu aceptación antes del siguiente periodo y no afectan meses ya pagados.',
+      ],
+      [
+        'Qué incluye el alojamiento',
+        'Administramos el servidor para una aplicación web, su API y una base de datos PostgreSQL. Incluimos HTTPS, monitoreo automático, parches de seguridad del servidor y atención de incidentes de infraestructura en el horario acordado. El desarrollo, la corrección de errores del código, el soporte a usuarios y las guardias fuera de horario se cotizan aparte.',
+        'Inicial, Plus y Pro comparten recursos con otras aplicaciones. En Empresarial podemos cotizar un servidor virtual exclusivo. Puede haber interrupciones por mantenimiento o fallas. Avisamos de trabajos programados con antelación cuando sea posible. No ofrecemos alta disponibilidad, CPU o memoria reservadas ni tiempos de respuesta garantizados salvo acuerdo por escrito.',
+      ],
+      [
+        'Medición y ampliaciones',
+        'Medimos el espacio ocupado por PostgreSQL, incluidos los índices, y sumamos los datos enviados por la aplicación en cada periodo mensual. Un GB equivale a 1,000 millones de bytes. La transferencia se reinicia en cada periodo y no se acumula. El límite de espacio se aplica en todo momento.',
+        'También revisamos el uso sostenido de CPU y memoria según los límites de tu cotización. Si el consumo supera la capacidad, te compartimos las mediciones y las opciones para reducirlo o ampliar el plan. Indicamos la capacidad adicional, el costo total y la fecha de aplicación. Solo cobramos con tu autorización escrita. Sin acuerdo, podemos limitar el recurso excedido previo aviso.',
+      ],
+      [
+        'Archivos y proveedores externos',
+        'Contratas y pagas directamente el dominio, el almacenamiento de documentos e imágenes, la distribución de archivos por CDN y los servicios externos que necesites. Proveedores como Bunny.net aplican sus propias tarifas por almacenamiento, transferencia, mínimos e impuestos. Conservas la titularidad de tus cuentas y debes mantenerlas activas.',
+      ],
+      [
+        'Respaldos y datos',
+        'La cotización especifica la frecuencia y retención de los respaldos automáticos de PostgreSQL, el procedimiento de restauración y cualquier costo adicional. Solo podemos recuperar datos hasta el último respaldo válido. Conserva copias propias del código, los archivos externos y los datos críticos.',
+        'Tú decides qué datos recopila tu aplicación y debes contar con permisos para tratarlos. Protege tus credenciales y comunícanos cualquier acceso indebido. Antes de transferir datos personales acordaremos las instrucciones de tratamiento, los proveedores autorizados, la confidencialidad y la eliminación. No envíes contraseñas ni bases de datos por el formulario.',
+      ],
+      [
+        'Uso permitido y suspensión',
+        'Se prohíben el contenido ilícito, el envío masivo de correo no solicitado, la suplantación de identidad, el software malicioso, la minería de criptomonedas y la reventa sin autorización. Si hay un riesgo inmediato para datos o servicios, podemos aislar la aplicación y avisarte en cuanto sea seguro. Para otros incumplimientos o falta de pago, te notificamos el motivo y el plazo para corregirlo antes de suspender el servicio.',
+      ],
+      [
+        'Cancelación, exportación y reclamaciones',
+        'Puedes cancelar en cualquier momento sin penalización por el canal habitual de contacto con Cuy Coders. Indica la aplicación y el correo de tu cuenta. Cancelamos la renovación al recibir tu solicitud. Puedes usar el periodo pagado hasta su vencimiento o pedir la baja inmediata. La baja del alojamiento no cancela tus cuentas externas.',
+        'Solicita la exportación de PostgreSQL antes de la baja. Conservamos una copia para recuperación durante 15 días naturales después del cierre y después la eliminamos, salvo obligación legal. Las copias de respaldo caducan según la retención acordada. Para aclaraciones o reembolsos, indica el periodo y el motivo por ese mismo canal. Respetamos los derechos de devolución, compensación y reclamación previstos por la legislación aplicable.',
+      ],
+    ]
+  : [
+      [
+        'Ordering and payment',
+        'Requesting a quote is free. Before activation, we provide the scope, limits, start and due dates, payment method and total in MXN including taxes in writing. Migration and custom setup are quoted separately. Service starts after acceptance and payment for the first month.',
+        'Pay monthly in advance with no minimum term or automatic charges. Each payment covers the period in your quote. Price changes require approval before the next period and never affect paid months.',
+      ],
+      [
+        'Hosting coverage',
+        'We manage the server for one web application, its API and one PostgreSQL database. We include HTTPS, automatic monitoring, server security updates and infrastructure incident support during agreed hours. Development, bug fixes, end-user support and on-call coverage outside those hours are quoted separately.',
+        'Starter, Plus and Pro share resources with other applications. A private virtual server is optional with Enterprise. Maintenance and failures can interrupt service. We give advance notice of planned work when possible. High availability, reserved CPU or memory and guaranteed response times require a separate written agreement.',
+      ],
+      [
+        'Usage and upgrades',
+        'We measure PostgreSQL storage including indexes and total outbound application traffic per monthly billing period. One GB equals one billion bytes. Traffic resets each period and does not roll over. Storage limits apply at all times.',
+        'We also review sustained CPU and memory use against your quoted limits. If you exceed capacity, we share measurements and options to reduce usage or upgrade. We specify the extra capacity, total cost and effective date. We charge only with written approval. Without agreement, we may limit the excess resource after notice.',
+      ],
+      [
+        'Files and external providers',
+        'You purchase and pay for domains, document and image storage, CDN delivery and external services directly. Providers such as Bunny.net apply their own storage, transfer, minimum fees and taxes. You own your accounts and must keep them active.',
+      ],
+      [
+        'Backups and data',
+        'Your quote specifies automated PostgreSQL backup frequency, retention, restoration procedures and any extra fees. Recovery is limited to the last valid backup. Keep independent copies of code, external files and critical data.',
+        'You control what data your app collects and must have permission to process it. Protect credentials and report unauthorized access. Before transferring personal data we agree on processing instructions, authorized providers, confidentiality and deletion. Never submit passwords or databases through the contact form.',
+      ],
+      [
+        'Acceptable use and suspension',
+        'Illegal content, spam, impersonation, malware, cryptocurrency mining and unauthorized resale are prohibited. If data or services face an immediate threat, we may isolate the app and notify you as soon as safe. For other breaches or nonpayment, we provide the reason and a deadline to remedy the issue before suspension.',
+      ],
+      [
+        'Cancellation, export and disputes',
+        'Cancel anytime without penalty through your usual Cuy Coders contact. Include your application name and account email. We stop renewal upon receipt. Keep access through the paid period or request immediate closure. External accounts remain active until you cancel them separately.',
+        'Request your PostgreSQL export before closure. We keep a recovery copy for 15 calendar days after closure, then delete it unless retention is legally required. Backups expire according to the agreed schedule. For billing questions or refunds, include the period and reason through the same channel. All statutory refund, compensation and complaint rights apply.',
+      ],
+    ];
+---
+
+<Layout
+  locale={locale}
+  title={terms + ' | Cuy Coders'}
+  description={description}
+  alternatePath={hosting(es ? 'en' : 'es').path}
+>
+  <article class="article wrap">
+    <header class="article-heading">
+      <a class="text-link" href={`/${locale}/#alojamiento`}>
+        ← {es ? 'Ver planes y precios' : 'View plans and pricing'}
+      </a>
+      <h1 class="mt-8">{terms}</h1>
+      <p class="article-deck">{description}</p>
+    </header>
+    <div class="prose">
+      {sections.map(([heading, ...paragraphs]) => (
+        <section>
+          <h2>{heading}</h2>
+          {paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+        </section>
+      ))}
+    </div>
+  </article>
+</Layout>

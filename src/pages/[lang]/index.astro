@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Hosting from '../../components/Hosting.astro';
 import Hero from '../../components/Hero.astro';
 import Services from '../../components/Services.astro';
 import About from '../../components/About.astro';
@@ -36,6 +37,7 @@ const schema = {
   description,
   ...(Astro.site ? { url: Astro.site.href } : {}),
   knowsAbout: [
+    'Managed hosting',
     'Custom software development',
     'Web development',
     'Android',
@@ -49,6 +51,7 @@ const schema = {
 <Layout locale={locale} title={title} description={description} schema={schema}>
   <Hero locale={locale} />
   <Services locale={locale} />
+  <Hosting locale={locale} />
   <About locale={locale} />
   <Cases locale={locale} />
   <Process locale={locale} />

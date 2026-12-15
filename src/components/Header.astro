@@ -17,7 +17,7 @@ const c = getCopy(locale);
     class="desktop-nav"
     aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'}
   >
-    {c.nav.slice(0, 4).map((n) => (
+    {c.nav.slice(0, -1).map((n) => (
       <a href={n.href.startsWith('#') ? `/${locale}/${n.href}` : n.href}>
         {n.label}
       </a>

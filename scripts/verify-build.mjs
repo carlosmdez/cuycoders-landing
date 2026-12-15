@@ -28,8 +28,8 @@ const pages = new Map(
 const localized = [...pages].filter(([path]) => /^\/(es|en)\//.test(path));
 assert.equal(
   localized.length,
-  10,
-  'Two homepages, two indexes and six articles',
+  12,
+  'Two homepages, two hosting terms pages, two indexes and six articles',
 );
 const origin = process.env.SITE_URL || 'https://cuycoders.com';
 const titles = new Set();
@@ -140,6 +140,12 @@ for (const locale of ['es', 'en']) {
   );
   assert.match(home, /name="_honeypot"/);
   assert.match(home, /data-contact-success/);
+  assert.match(home, /id="alojamiento"/);
+  const service = locale === 'es' ? 'Alojamiento' : 'Hosting';
+  assert.equal(home.split(`data-service="${service}"`).length - 1, 4);
+  assert.equal(home.split(`<option value="${service}"`).length - 1, 1);
+  assert.doesNotMatch(home, /Cancelar alojamiento|Cancel hosting|(?:Alojamiento|Hosting) ·/);
+  assert.ok(pages.has(`/${locale}/hosting/`));
   assert.equal(
     (home.match(/rel="preload"[^>]*as="font"/g) || []).length,
     2,
@@ -169,7 +175,7 @@ if (origin) {
   const sitemap = await readFile(resolve(root, 'sitemap-0.xml'), 'utf8');
   assert.equal(
     (sitemap.match(/<loc>/g) || []).length,
-    10,
+    12,
     'Canonical localized pages in sitemap',
   );
   assert.ok(robots.includes(new URL('sitemap-index.xml', origin).href));

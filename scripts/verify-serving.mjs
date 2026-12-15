@@ -42,6 +42,8 @@ try {
   for (const path of [
     '/es/',
     '/en/',
+    '/es/hosting/',
+    '/en/hosting/',
     '/es/blog/',
     '/es/blog/es-entender-negocio/',
     '/robots.txt',

@@ -14,6 +14,8 @@ bun run astro dev logs
 bun run astro dev stop
 ```
 
+Abre [Cuy Coders en local](http://127.0.0.1:4322/es/). El servidor usa IPv4 y un puerto propio para evitar conflictos con otros proyectos Astro.
+
 ## Verificar y compilar
 
 ```sh
@@ -38,7 +40,7 @@ El dominio de producción confirmado es `https://cuycoders.com`. La compilación
 - `PRODUCT.md` y `DESIGN.md`: contexto de producto y sistema visual.
 - `docs/seo-audit-2026-10-08.md`: auditoría SEO, resultados de Lighthouse y pendientes del hosting.
 
-El formulario envía a `https://formserve.io/f/rvcKqtYUGPA` mediante Formserve. Con JavaScript muestra una tarjeta de agradecimiento animada solo tras confirmar el envío; conserva los datos ante errores y evita envíos simultáneos. Sin JavaScript usa POST HTML. En Formserve, autoriza `cuycoders.com` y los orígenes locales que utilices (por ejemplo `localhost:4321`); revisa las notificaciones del endpoint.
+El formulario envía a `https://formserve.io/f/rvcKqtYUGPA` mediante Formserve. Con JavaScript muestra una tarjeta de agradecimiento animada solo tras confirmar el envío; conserva los datos ante errores y evita envíos simultáneos. Sin JavaScript usa POST HTML. En Formserve, autoriza `cuycoders.com` y los orígenes locales que utilices (por ejemplo `127.0.0.1:4322`); revisa las notificaciones del endpoint.
 
 Los casos y las cifras de la vista de producto son ilustrativos. Sustitúyelos por casos documentados cuando estén disponibles. La marca tiene un pequeño símbolo de cuy; los gráficos geométricos pueden reemplazarse por imágenes de marca.
 

@@ -5,12 +5,12 @@ export const locales = ['es', 'en'] as const;
 const copy = {
   es: {
     hero: {
-      title: 'Creamos el software',
-      accent: 'que tu negocio necesita.',
+      title: 'Software a medida',
+      accent: 'para tu negocio.',
       description:
-        'Web, apps móviles, SaaS e IA hechos a tu medida. Primero entendemos tu negocio, luego construimos paso a paso y seguimos contigo después del lanzamiento.',
+        'Diseñamos aplicaciones web y móviles, integramos IA y administramos los servidores que mantienen tu proyecto en línea.',
       primary: 'Cuéntanos tu idea',
-      secondary: 'Conoce nuestros servicios',
+      secondary: 'Ver planes de alojamiento',
     },
     services: {
       title: 'Lo que podemos construir para ti',
@@ -128,7 +128,7 @@ const copy = {
         'Cuéntanos qué necesitas resolver. Te ayudaremos a entender las opciones y definir un alcance adecuado para tu proyecto.',
       name: 'Nombre',
       email: 'Correo electrónico',
-      service: '¿Qué tipo de proyecto tienes en mente?',
+      service: '¿En qué podemos ayudarte?',
       message: 'Cuéntanos un poco más',
       button: 'Enviar mensaje',
       sending: 'Enviando…',
@@ -136,7 +136,7 @@ const copy = {
         'No pudimos confirmar el envío. Revisa tu conexión e inténtalo de nuevo.',
       successTitle: '¡Gracias por escribirnos!',
       success:
-        'Recibimos tu mensaje. Nos pondremos en contacto contigo en breve para conversar sobre tu proyecto.',
+        'Recibimos tu mensaje. Nos pondremos en contacto contigo en breve.',
       services: [
         'Desarrollo web',
         'App para Android o iOS',
@@ -163,12 +163,12 @@ const copy = {
   },
   en: {
     hero: {
-      title: 'We build the software',
-      accent: 'your business needs.',
+      title: 'Custom software',
+      accent: 'for your business.',
       description:
-        'Web, mobile, SaaS and AI built around how you work. We learn your business first, build step by step, and stay with you after launch.',
+        'We design web and mobile apps, integrate AI and manage the servers that keep your project online.',
       primary: 'Tell us your idea',
-      secondary: 'Explore our services',
+      secondary: 'View hosting plans',
     },
     services: {
       title: 'What we can build for you',
@@ -286,7 +286,7 @@ const copy = {
         'Tell us what you need to solve. We’ll help you understand the options and define a scope that fits your project.',
       name: 'Name',
       email: 'Email address',
-      service: 'What kind of project do you have in mind?',
+      service: 'How can we help?',
       message: 'Tell us a little more',
       button: 'Send message',
       sending: 'Sending…',
@@ -294,7 +294,7 @@ const copy = {
         'We couldn’t confirm your submission. Check your connection and try again.',
       successTitle: 'Thank you for reaching out!',
       success:
-        'We’ve received your message. We’ll contact you shortly to talk about your project.',
+        'We’ve received your message. We’ll contact you shortly.',
       services: [
         'Web development',
         'Android or iOS app',
@@ -333,6 +333,7 @@ export function getCopy(locale: Locale) {
     ...copy[locale],
     nav: [
       { label: labels[0], href: '#servicios' },
+      { label: locale === 'es' ? 'Alojamiento' : 'Hosting', href: '#alojamiento' },
       { label: labels[1], href: '#nosotros' },
       { label: labels[2], href: '#proceso' },
       { label: labels[3], href: `/${locale}/blog/` },

@@ -18,6 +18,7 @@ const lastmodByPath = new Map(
 );
 export default defineConfig({
   output: 'static',
+  server: { host: '127.0.0.1', port: 4322 },
   site,
   trailingSlash: 'always',
   devToolbar: { enabled: false },

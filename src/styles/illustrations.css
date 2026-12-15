@@ -167,7 +167,7 @@
 .floating-note {
   position: absolute;
   z-index: 3;
-  bottom: 44px;
+  bottom: 5px;
   left: -23px;
   display: flex;
   align-items: center;
@@ -872,7 +872,7 @@
   }
   .floating-note {
     left: -8px;
-    bottom: 29px;
+    bottom: 4px;
     padding: 11px 14px;
     gap: 9px;
   }
