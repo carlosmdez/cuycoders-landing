@@ -27,83 +27,103 @@ const benefits = es
 >
   <div class="wrap">
     <header>
-      <div>
-        <h2 id="hosting-title">
-          {es ? 'Alojamiento administrado' : 'Managed hosting'}
-        </h2>
-        <p>
-          {es
-            ? 'Nos encargamos del servidor. Elige un plan según el tamaño de tu base de datos y el tráfico de tu aplicación.'
-            : 'We manage the server. Choose a plan based on your database size and application traffic.'}
-        </p>
-      </div>
-      <ul>
-        {benefits.map((item) => (
-          <li>
-            <Check size={17} aria-hidden="true" />
-            {item}
-          </li>
-        ))}
-      </ul>
+      <h2 id="hosting-title">
+        {es ? 'Alojamiento administrado' : 'Managed hosting'}
+      </h2>
+      <p>
+        {es
+          ? 'Elige la capacidad para tu aplicación. Nosotros administramos el servidor.'
+          : 'Choose the capacity your app needs. We manage the server.'}
+      </p>
     </header>
+    <div class="comparison">
+      {plans.map((plan, i) => (
+        <a
+          class:list={['tier', { enterprise: !plan.gb }]}
+          href="#contacto"
+          data-service={service}
+        >
+          <div class="identity">
+            <svg
+              width="68"
+              height="70"
+              viewBox="0 0 68 70"
+              aria-hidden="true"
+              stroke="#473b34"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            >
+              <ellipse
+                cx="34"
+                cy="54"
+                rx="32"
+                ry="10"
+                fill="#30241e0e"
+                stroke="none"
+              />
+              {Array.from({ length: i + 1 }, (_, n) => (
+                <g transform={`translate(0 ${-n * 10})`}>
+                  <path
+                    d="M6 41l28 10 28-10v9L34 61 6 50Z"
+                    fill="var(--panel)"
+                  />
+                  <path d="M34 51v10l28-11v-9Z" fill="#36292221" />
+                  <path d="M6 41l28-10 28 10-28 10Z" fill="var(--panel)" />
+                  <path
+                    d="M9 41l25-9 25 9-25 9Z"
+                    fill="#ffffff55"
+                    stroke="none"
+                  />
+                  <path
+                    d="M11 47l2 .7m3 1.1 2 .7m25 3.4 13-5"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                </g>
+              ))}
+            </svg>
+            <div>
+              <h3>{plan.name}</h3>
+              <p>{plan.use}</p>
+            </div>
+          </div>
+          <div class="price">
+            {!plan.gb && <small>{es ? 'Desde' : 'From'}</small>}
+            <strong>{plan.amount}</strong>
+            <small>{es ? 'MXN / mes' : 'MXN / mo'}</small>
+          </div>
+          {plan.gb && (
+            <div class="capacity">
+              <div>
+                {es ? 'Base de datos' : 'Database'} <b>{plan.gb} GB</b>
+              </div>
+              <div>
+                {es ? 'Tráfico de salida mensual' : 'Monthly outbound traffic'}{' '}
+                <b>{plan.traffic} GB</b>
+              </div>
+            </div>
+          )}
+          <span class="quote">
+            {es ? 'Cotizar' : 'Get quote'}{' '}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
     <p class="billing">
       {es
-        ? 'Precios mensuales en MXN por aplicación, impuestos incluidos. Sin plazo forzoso.'
-        : 'Monthly prices in MXN per application, taxes included. No minimum term.'}
+        ? 'Precios por aplicación con impuestos incluidos. Sin plazo forzoso.'
+        : 'Prices per application include taxes. No minimum term.'}
     </p>
-    {plans.map((plan, i) => (
-      <a class="tier" href="#contacto" data-service={service}>
-        <div class="identity">
-          <svg
-            width="40"
-            height="44"
-            viewBox="0 0 40 44"
-            fill="none"
-            aria-hidden="true"
-          >
-            {[0, 1, 2, 3].map((n) => (
-              <path
-                d={`M2 ${30 - n * 6}l18 -9 18 9-18 9z`}
-                fill={n <= i ? '#f4a561' : '#413732'}
-                stroke={n <= i ? '#302620' : '#86756b'}
-                stroke-width="1.5"
-                stroke-linejoin="round"
-              />
-            ))}
-          </svg>
-          <div>
-            <h3>{plan.name}</h3>
-            <p>{plan.use}</p>
-          </div>
-        </div>
-        <div class="capacity">
-          {plan.gb ? (
-            <>
-              <span>
-                {plan.gb} GB {es ? 'de base de datos' : 'database'}
-              </span>
-              <p>
-                {plan.traffic} GB{' '}
-                {es ? 'de salida al mes' : 'outbound per month'}
-              </p>
-            </>
-          ) : (
-            <>
-              <span>{es ? 'Límites personalizados' : 'Custom limits'}</span>
-              <p>{es ? 'Según consumo previsto' : 'Based on expected usage'}</p>
-            </>
-          )}
-        </div>
-        <div class="price">
-          {!plan.gb && <small>{es ? 'Desde' : 'From'} </small>}
-          <strong>{plan.amount}</strong> <small>{es ? '/ mes' : '/ mo'}</small>
-        </div>
-        <span class="quote">
-          {es ? 'Cotizar' : 'Get quote'}{' '}
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </span>
-      </a>
-    ))}
+    <h3>{es ? 'Todos los planes incluyen' : 'Included with every plan'}</h3>
+    <ul>
+      {benefits.map((item) => (
+        <li>
+          <Check size={17} aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
     <footer>
       <p>
         {es
@@ -128,159 +148,227 @@ const benefits = es
 </script>
 <style>
   .hosting {
-    background: #292421;
-    color: var(--paper);
-    --rule: #524842;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding-block: 76px;
+  }
+  header,
+  .billing {
+    text-align: center;
+  }
+  header p {
+    margin: 14px auto 36px;
+    font-size: 18px;
+    text-wrap: balance;
+  }
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 14px 38px -26px #52381730;
+  }
+  .tier {
+    --panel: var(--tint-peach);
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    padding: 22px clamp(22px, 2.6vw, 40px) 32px;
+  }
+  .tier:nth-child(2) {
+    --panel: #cddfc6;
+    border-inline: 1px solid var(--line);
+  }
+  .tier:nth-child(3) {
+    --panel: #d7d5f3;
+  }
+  .enterprise {
+    --panel: #c5dfea;
+    grid-column: 1/-1;
+    grid-row: auto;
+    grid-template: auto / 1fr auto auto;
+    align-items: center;
+    gap: 36px;
+    border-top: 1px solid var(--line);
+    padding-block: 18px;
+  }
+  .identity,
+  .price,
+  .quote,
+  li,
+  footer,
+  footer a,
+  .capacity div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .identity {
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+  .enterprise .identity {
+    justify-content: start;
+    flex-direction: row;
+    gap: 20px;
+  }
+  h3 {
+    font-size: 24px;
+  }
+  .identity h3 {
+    font-size: 28px;
   }
   p,
   small {
-    color: #d5c9bf;
     font-size: 15px;
+    color: var(--muted);
   }
-  header,
-  footer,
-  .identity,
-  li,
-  .quote,
-  footer a {
+  .price {
+    align-items: baseline;
+    margin: 18px 0 22px;
+    gap: 8px;
+  }
+  strong {
+    font: 650 44px/1 var(--display);
+    letter-spacing: -0.04em;
+  }
+  .enterprise strong {
+    font-size: 36px;
+  }
+  .capacity {
+    border-top: 1px solid var(--line);
+    margin-bottom: 24px;
+    padding-top: 12px;
+  }
+  .capacity div {
+    justify-content: space-between;
+    font-size: 15px;
+    padding-block: 4px;
+    color: var(--muted);
+  }
+  b {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .quote {
+    padding: 11px 24px;
+    justify-content: center;
+    gap: 12px;
+    border-radius: var(--radius-control);
+    background: var(--accent-soft);
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .tier:is(:hover, :focus-visible) .quote {
+    background: var(--cuy);
+  }
+  .billing {
+    margin: 16px 0 40px;
+    font-size: 14px;
+  }
+  ul,
+  footer {
     display: flex;
-    align-items: center;
+    justify-content: space-between;
     gap: 16px;
   }
-  header,
-  footer {
-    justify-content: space-between;
-    gap: 32px;
-  }
-  header {
-    margin-bottom: 48px;
-  }
-  header p {
-    margin-top: 18px;
-    max-width: 50ch;
-    font-size: 18px;
-  }
   ul {
-    width: 40%;
-    display: grid;
-    gap: 7px;
-  }
-  li {
-    gap: 10px;
+    margin-block: 18px 24px;
+    flex-wrap: wrap;
   }
   li :global(svg),
   footer a {
-    color: #ffb574;
-  }
-  .billing {
-    padding-bottom: 15px;
-  }
-  .tier {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr auto;
-    gap: 20px;
-    align-items: center;
-    padding: 25px 0;
-    border-block-start: 1px solid var(--rule);
-  }
-  .tier:focus-visible,
-  footer a:focus-visible {
-    outline-color: #ffb574;
-  }
-  h3 {
-    font-size: 25px;
-    margin-bottom: 4px;
-  }
-  .price {
-    white-space: nowrap;
-    text-align: right;
-  }
-  strong {
-    font: 650 36px var(--display);
-    letter-spacing: -0.035em;
-  }
-  .quote {
-    justify-content: center;
-    gap: 8px;
-    border: 1px solid #87776b;
-    border-radius: var(--radius-control);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 16px;
-    transition:
-      background 0.2s,
-      color 0.2s;
-  }
-  .tier:is(:hover, :focus-visible) .quote {
-    background: #ffb574;
-    color: var(--ink);
-    border-color: transparent;
+    color: var(--accent-hover);
   }
   footer {
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    gap: 24px;
   }
   footer p {
-    max-width: 76ch;
+    max-width: 78ch;
   }
   footer a {
     flex: none;
-    gap: 6px;
     font-weight: 600;
   }
   footer a:hover {
     text-decoration: underline;
   }
-  @media (max-width: 970px) {
+  @media (max-width: 1050px) {
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .identity svg {
+      width: 50px;
+    }
+    .enterprise {
+      gap: 18px;
+    }
     .tier {
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      padding-inline: 18px;
+    }
+    .identity p {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 850px) {
+    .hosting {
+      padding-block: 56px;
+    }
+    .comparison {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+      margin: auto;
+    }
+    .tier,
+    .enterprise {
+      grid-template: none;
+      grid-row: auto;
+      gap: 0;
+      padding: 18px 24px 24px;
+    }
+    .tier:nth-child(2) {
+      border-inline: none;
+      border-block: 1px solid var(--line);
+    }
+    .enterprise .identity {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+    .identity svg {
+      width: 60px;
     }
     .price {
-      grid-area: 1/2;
+      margin: 10px 0 16px;
     }
-    .capacity {
-      padding-left: 56px;
+    strong {
+      font-size: 36px;
     }
-    .quote {
-      justify-self: end;
-    }
-    header,
     footer {
       align-items: start;
       flex-direction: column;
-      gap: 22px;
-    }
-    ul {
-      width: auto;
     }
   }
-  @media (max-width: 600px) {
-    header {
-      margin-bottom: 30px;
+  @media (max-width: 580px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
-    .identity,
-    .capacity {
-      grid-column: 1/-1;
+    .tier {
+      padding-inline: 18px;
     }
-    .identity {
-      gap: 12px;
+    .enterprise strong {
+      font-size: 30px;
     }
-    .capacity {
-      padding: 0 0 6px 52px;
-    }
-    .price {
-      grid-area: auto;
-      text-align: left;
-    }
-    strong {
-      font-size: 28px;
-    }
-    small {
+    .price small {
       font-size: 13px;
     }
-    .quote {
-      padding-inline: 10px;
+    .capacity div {
+      font-size: 14px;
     }
   }
 </style>
