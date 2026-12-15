@@ -1,5 +1,5 @@
 ---
-import SoftwareArt from './SoftwareArt.astro';
+import TeamArt from './TeamArt.astro';
 import { ArrowRight } from '@lucide/astro';
 import { routes } from '../i18n/catalog';
 import type { Locale } from '../i18n/content';
@@ -30,7 +30,7 @@ const es = locale === 'es';
         <ArrowRight size={17} aria-hidden="true" />
       </a>
     </div>
-    <SoftwareArt />
+    <TeamArt locale={locale} />
   </div>
 </section>
 <style>
