@@ -1,90 +1,141 @@
 ---
-import {
-  ArrowUpRight,
-  Brain,
-  Building,
-  Globe,
-  Cloud,
-  Smartphone,
-} from '@lucide/astro';
-import { getCopy, type Locale } from '../i18n/content';
-
-interface Props {
+import { ArrowRight } from '@lucide/astro';
+import { catalog, money, routes } from '../i18n/catalog';
+import type { Locale } from '../i18n/content';
+const { locale, standalone = false } = Astro.props as {
   locale: Locale;
-}
-
-const { locale } = Astro.props;
-const copy = getCopy(locale);
-const es = locale === 'es';
-const file = es ? 'proyecto.ts' : 'project.ts';
-const code = es
-  ? [
-      [['kw', 'const'], ' solución = ', ['fn', 'entender'], '(negocio)'],
-      ['  .', ['fn', 'diseñar'], '()'],
-      ['  .', ['fn', 'construir'], '({ calidad: ', ['str', "'continua'"], ' })'],
-      ['  .', ['fn', 'lanzar'], '()'],
-      [['cm', '// y acompañamos después']],
-      [['kw', 'await'], ' solución.', ['fn', 'mejorar'], '()'],
-    ]
-  : [
-      [['kw', 'const'], ' solution = ', ['fn', 'understand'], '(business)'],
-      ['  .', ['fn', 'design'], '()'],
-      ['  .', ['fn', 'build'], '({ quality: ', ['str', "'continuous'"], ' })'],
-      ['  .', ['fn', 'launch'], '()'],
-      [['cm', '// and we stay with you']],
-      [['kw', 'await'], ' solution.', ['fn', 'improve'], '()'],
-    ];
+  standalone?: boolean;
+};
+import '../styles/catalog.css';
+import CatalogCard from './CatalogCard.astro';
+import ServerArt from './ServerArt.astro';
+import ServiceArt from './ServiceArt.astro';
+const es = locale === 'es',
+  links = routes(locale),
+  services = catalog(locale);
+const Heading = standalone ? 'h1' : 'h2',
+  Label = standalone ? 'h2' : 'h3';
 ---
 
-<section
-  id="servicios"
-  class="section services-section"
-  aria-labelledby="services-title"
->
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="services-title">{copy.services.title}</h2>
-      <p class="section-intro">{copy.services.intro}</p>
-      <div class="code-card" aria-hidden="true">
-        <div class="code-card-bar">
-          <span></span><span></span><span></span>
-          <b>{file}</b>
-        </div>
-        <pre class="code-card-body"><code>{code.map((line, n) => (
-          <span class="code-line"><i>{n + 1}</i>{line.map((part) =>
-            typeof part === 'string' ? part : <span class={`tok-${part[0]}`}>{part[1]}</span>
-          )}{n === code.length - 1 && <span class="code-caret"></span>}</span>
-        ))}</code></pre>
+<section class="catalog wrap" id="servicios">
+  <header>
+    <Heading>
+      {standalone
+        ? es
+          ? 'Servicios de desarrollo de software'
+          : 'Software development services'
+        : es
+          ? '¿Qué necesitas construir?'
+          : 'What do you need to build?'}
+    </Heading>
+    {!standalone && (
+      <a class="text-link" href={links.services}>
+        {es ? 'Ver todos los servicios' : 'All services'}{' '}
+        <ArrowRight size={17} />
+      </a>
+    )}
+  </header>
+  {standalone && (
+    <p class="intro">
+      {es
+        ? 'Compara las opciones de cada categoría. Los precios iniciales incluyen impuestos y se expresan en pesos mexicanos.'
+        : 'Compare options within each category. Starting prices include taxes and are shown in Mexican pesos.'}
+    </p>
+  )}
+  <div class="collection">
+    {services.map((s) => (
+      <div>
+        <CatalogCard
+          variant={s.id}
+          title={s.name}
+          href={s.href}
+          heading={Label}
+          action={
+            s.id === 'tech'
+              ? es
+                ? 'Ver opciones'
+                : 'See options'
+              : (es ? 'Desde ' : 'From ') + money(s.items[0].amount) + ' MXN'
+          }
+        >
+          <ServiceArt slot="art" id={s.id} />
+          {s.summary}
+        </CatalogCard>
+        {standalone && (
+          <details>
+            <summary
+              aria-label={
+                (es ? 'Comparar precios de ' : 'Compare prices for ') + s.name
+              }
+            >
+              {es ? 'Comparar precios' : 'Compare prices'}
+            </summary>
+            {s.items.map((item) => (
+              <div>
+                {item.title}
+                <b>
+                  {money(item.amount)}
+                  {item.monthly ? (es ? ' / mes' : ' / mo') : ''}
+                </b>
+              </div>
+            ))}
+            <a class="text-link" href={s.href}>
+              {es ? 'Ver qué incluye cada opción' : 'See what’s included'}{' '}
+              <ArrowRight size={16} />
+            </a>
+          </details>
+        )}
       </div>
-    </div>
-
-    <ul class="services-list">
-      {copy.services.items.map((service) => (
-        <li class="service-row">
-          <div class="service-copy">
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-          </div>
-          <span class="service-icon" aria-hidden="true">
-            {service.icon === 'globe' && <Globe size={28} stroke-width={1.6} />}
-            {service.icon === 'smartphone' && (
-              <Smartphone size={28} stroke-width={1.6} />
-            )}
-            {service.icon === 'layers' && (
-              <Cloud size={28} stroke-width={1.6} />
-            )}
-            {service.icon === 'building' && (
-              <Building size={28} stroke-width={1.6} />
-            )}
-            {service.icon === 'brain' && <Brain size={28} stroke-width={1.6} />}
-          </span>
-        </li>
-      ))}
-    </ul>
-
-    <a class="text-link" href="#contacto">
-      {copy.hero.primary}
-      <ArrowUpRight size={18} stroke-width={1.8} aria-hidden="true" />
-    </a>
+    ))}
+    <CatalogCard
+      wide
+      variant="hosting"
+      title={es ? 'Alojamiento administrado' : 'Managed hosting'}
+      heading={Label}
+      href={links.hosting}
+      action={es ? 'Ver planes y precios' : 'View plans and pricing'}
+    >
+      <ServerArt slot="art" />
+      {es
+        ? 'Nos encargamos del servidor, el monitoreo y los respaldos de tu aplicación.'
+        : 'We manage your server, monitor your application and back up your database.'}
+    </CatalogCard>
   </div>
 </section>
+<style>
+  details {
+    margin-top: 18px;
+    border-block: 1px solid var(--line);
+  }
+  summary,
+  details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    color: var(--accent-hover);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details div {
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  details b {
+    white-space: nowrap;
+  }
+  details a {
+    margin: 10px 0 18px;
+  }
+</style>

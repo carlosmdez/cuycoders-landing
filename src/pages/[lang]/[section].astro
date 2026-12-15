@@ -1,0 +1,84 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Services from '../../components/Services.astro';
+import Advisor from '../../components/Advisor.astro';
+import About from '../../components/About.astro';
+import Process from '../../components/Process.astro';
+import Cases from '../../components/Cases.astro';
+import Hosting from '../../components/Hosting.astro';
+import Contact from '../../components/Contact.astro';
+import { locales } from '../../i18n/content';
+import { routes } from '../../i18n/catalog';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    (['services', 'hosting', 'about', 'contact'] as const).map((key) => ({
+      params: { lang: locale, section: routes(locale)[key].split('/')[2] },
+      props: { locale, key },
+    })),
+  );
+}
+const { locale, key } = Astro.props;
+const es = locale === 'es';
+const [title, description] = {
+  services: es
+    ? [
+        'Servicios de desarrollo de software y precios en México',
+        'Compara precios y alcances de páginas web, aplicaciones móviles, sistemas a medida, integraciones y soporte de software en México.',
+      ]
+    : [
+        'Software development services and pricing in Mexico',
+        'Compare website design, mobile app development, business software, integrations and support services with starting prices in MXN.',
+      ],
+  hosting: es
+    ? [
+        'Alojamiento administrado para aplicaciones web en México',
+        'Compara planes de alojamiento en MXN con PostgreSQL, HTTPS, monitoreo y respaldos. Elige capacidad según tu base de datos y tráfico mensual.',
+      ]
+    : [
+        'Managed web application hosting in Mexico',
+        'Compare hosting plans in MXN with PostgreSQL, HTTPS, monitoring and backups. Choose database capacity and monthly transfer for your web app.',
+      ],
+  about: es
+    ? [
+        'Nuestro estudio de desarrollo de software',
+        'Conoce cómo trabajamos en Cuy Coders, desde el análisis del negocio hasta la entrega y el mantenimiento de aplicaciones web y móviles.',
+      ]
+    : [
+        'About our software studio',
+        'Learn how Cuy Coders works, from understanding your business to delivering and maintaining web and mobile applications.',
+      ],
+  contact: es
+    ? [
+        'Contacto y cotización de proyectos de software',
+        'Solicita una cotización para tu página web, aplicación móvil, sistema empresarial o alojamiento. Cuéntanos tu objetivo y qué necesitas resolver.',
+      ]
+    : [
+        'Contact us for a software project quote',
+        'Request a quote for your website, mobile app, business software or managed hosting. Tell us what you need and what you use today.',
+      ],
+}[key];
+---
+
+<Layout
+  locale={locale}
+  title={title + ' | Cuy Coders'}
+  description={description}
+  alternatePath={routes(es ? 'en' : 'es')[key]}
+>
+  {key === 'services' && (
+    <>
+      <Services locale={locale} standalone />
+      <Advisor locale={locale} />
+    </>
+  )}
+  {key === 'about' && (
+    <>
+      <About locale={locale} />
+      <Process locale={locale} />
+      <Cases locale={locale} />
+    </>
+  )}
+  {key === 'hosting' && <Hosting locale={locale} />}
+  {key === 'contact' && <Contact locale={locale} />}
+</Layout>

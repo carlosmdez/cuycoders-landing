@@ -26,13 +26,10 @@ const pages = new Map(
   ),
 );
 const localized = [...pages].filter(([path]) => /^\/(es|en)\//.test(path));
-assert.equal(
-  localized.length,
-  12,
-  'Two homepages, two hosting terms pages, two indexes and six articles',
-);
+assert.equal(localized.length, 28, 'Fourteen public pages in each language');
 const origin = process.env.SITE_URL || 'https://cuycoders.com';
 const titles = new Set();
+const descriptions = new Set();
 function getAlternates(html) {
   return new Map(
     [...html.matchAll(/<link\b[^>]*>/g)]
@@ -48,6 +45,14 @@ for (const [path, html] of localized) {
   assert.match(html, new RegExp(`<html lang="${locale}"`));
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: one h1`);
   assert.match(html, /<meta name="description" content="[^"]+"/);
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  assert.ok(
+    description && !descriptions.has(description),
+    `${path}: description must be unique`,
+  );
+  descriptions.add(description);
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), `${path}: title must be unique`);
   titles.add(title);
@@ -78,7 +83,9 @@ for (const [path, html] of localized) {
   );
   if (schema)
     assert.equal(
-      JSON.parse(schema[1]).author?.name || JSON.parse(schema[1]).name,
+      JSON.parse(schema[1]).author?.name ||
+        JSON.parse(schema[1]).provider?.name ||
+        JSON.parse(schema[1]).name,
       'Cuy Coders',
     );
   const alternative =
@@ -132,19 +139,30 @@ for (const [path, html] of localized) {
 }
 for (const locale of ['es', 'en']) {
   const home = pages.get(`/${locale}/`);
-  assert.match(home, /action="https:\/\/formserve.io\/f\/rvcKqtYUGPA"/);
-  assert.match(home, /method="POST"/);
+  const es = locale === 'es';
+  const contact = pages.get(es ? '/es/contacto/' : '/en/contact/');
+  const plans = pages.get(es ? '/es/alojamiento/' : '/en/managed-hosting/');
+  const services = pages.get(es ? '/es/servicios/' : '/en/services/');
+  for (const id of ['web', 'mobile', 'systems', 'tech']) {
+    assert.ok(contact.includes(`data-id="${id}"`));
+    assert.ok(services.includes(`class="category ${id}"`));
+  }
+  assert.match(contact, /action="https:\/\/formserve.io\/f\/rvcKqtYUGPA"/);
+  assert.match(contact, /method="POST"/);
   assert.doesNotMatch(
-    home,
+    contact,
     /Probar formulario|Try demo form|contact-demo-notice/,
   );
-  assert.match(home, /name="_honeypot"/);
-  assert.match(home, /data-contact-success/);
-  assert.match(home, /id="alojamiento"/);
+  assert.match(contact, /name="_honeypot"/);
+  assert.match(contact, /data-contact-success/);
+  assert.match(plans, /id="alojamiento"/);
   const service = locale === 'es' ? 'Alojamiento' : 'Hosting';
-  assert.equal(home.split(`data-service="${service}"`).length - 1, 4);
-  assert.equal(home.split(`<option value="${service}"`).length - 1, 1);
-  assert.doesNotMatch(home, /Cancelar alojamiento|Cancel hosting|(?:Alojamiento|Hosting) ·/);
+  assert.equal(plans.split(`data-service="${service}"`).length - 1, 4);
+  assert.equal(contact.split(`value="${service}"`).length - 1, 1);
+  assert.doesNotMatch(
+    contact,
+    /Cancelar alojamiento|Cancel hosting|(?:Alojamiento|Hosting) ·/,
+  );
   assert.ok(pages.has(`/${locale}/hosting/`));
   assert.equal(
     (home.match(/rel="preload"[^>]*as="font"/g) || []).length,
@@ -175,9 +193,23 @@ if (origin) {
   const sitemap = await readFile(resolve(root, 'sitemap-0.xml'), 'utf8');
   assert.equal(
     (sitemap.match(/<loc>/g) || []).length,
-    12,
+    localized.length,
     'Canonical localized pages in sitemap',
   );
+  for (const [path, html] of localized) {
+    const canonical = new URL(path, origin).href;
+    const entry = sitemap
+      .split('<url>')
+      .find((block) => block.startsWith(`<loc>${canonical}</loc>`));
+    assert.ok(entry, `${path}: missing sitemap entry`);
+    for (const [lang, href] of getAlternates(html)) {
+      if (lang !== 'x-default')
+        assert.ok(
+          entry.includes(`hreflang="${lang}" href="${href}"`),
+          `${path}: sitemap translation mismatch`,
+        );
+    }
+  }
   assert.ok(robots.includes(new URL('sitemap-index.xml', origin).href));
 }
 console.log(

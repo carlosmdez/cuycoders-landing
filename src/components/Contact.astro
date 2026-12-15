@@ -1,4 +1,5 @@
 ---
+import { catalog } from '../i18n/catalog';
 import { ArrowUpRight, ChevronDown, CircleCheck } from '@lucide/astro';
 import { hosting } from '../i18n/hosting';
 import { getCopy, type Locale } from '../i18n/content';
@@ -35,15 +36,17 @@ const placeholders = isSpanish
     <div class="contact-grid">
       <div class="contact-copy">
         <div class="section-head">
-          <h2 id="contact-title">{copy.contact.title}</h2>
+          <h1 id="contact-title">{copy.contact.title}</h1>
           <p class="section-intro">{copy.contact.description}</p>
+          <p class="contact-hint">
+            {isSpanish
+              ? 'Si ya tienes un sistema, describe qué usas hoy y qué te gustaría cambiar. Evita incluir contraseñas o datos de clientes.'
+              : 'If you already have a system, describe what you use and what you want to change. Leave out passwords and customer data.'}
+          </p>
         </div>
       </div>
 
-      <div
-        class="contact-card"
-        data-contact-card
-      >
+      <div class="contact-card" data-contact-card>
         <div class="contact-card-inner">
           <form
             class="contact-form"
@@ -95,10 +98,17 @@ const placeholders = isSpanish
                   <option value="" disabled selected>
                     {placeholders.service}
                   </option>
-                  {copy.contact.services.map((service) => (
-                    <option value={service}>{service}</option>
+                  {catalog(locale).map((s) => (
+                    <option data-id={s.id} value={s.name}>
+                      {s.name}
+                    </option>
                   ))}
-                  <option value={service}>{service}</option>
+                  <option data-id="hosting" value={service}>
+                    {service}
+                  </option>
+                  <option>
+                    {isSpanish ? 'Otro proyecto' : 'Other project'}
+                  </option>
                 </select>
                 <ChevronDown size={18} stroke-width={1.8} aria-hidden="true" />
               </div>
@@ -135,7 +145,7 @@ const placeholders = isSpanish
             aria-labelledby="contact-success-title"
           >
             <CircleCheck size={48} stroke-width={1.5} aria-hidden="true" />
-            <h3 id="contact-success-title">{copy.contact.successTitle}</h3>
+            <h2 id="contact-success-title">{copy.contact.successTitle}</h2>
             <p>{copy.contact.success}</p>
           </div>
         </div>
@@ -146,5 +156,23 @@ const placeholders = isSpanish
 
 <script>
   import { initContactForms } from '../lib/contact-form';
+  const select = document.querySelector<HTMLSelectElement>('#contact-service');
+  const requested = new URLSearchParams(location.search).get('service');
+  if (select && requested) {
+    const match = Array.from(select.options).find(
+      (option) => option.dataset.id === requested,
+    );
+    if (match) select.value = match.value;
+  }
+  const language = document.querySelector<HTMLAnchorElement>('.language');
+  function syncLanguageLink() {
+    if (!language || !select) return;
+    const service = select.selectedOptions[0]?.dataset.id;
+    language.search = service
+      ? new URLSearchParams({ service }).toString()
+      : '';
+  }
+  syncLanguageLink();
+  select?.addEventListener('change', syncLanguageLink);
   initContactForms();
 </script>

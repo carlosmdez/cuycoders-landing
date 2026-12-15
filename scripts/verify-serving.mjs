@@ -42,6 +42,10 @@ try {
   for (const path of [
     '/es/',
     '/en/',
+    '/es/servicios/paginas-web/',
+    '/en/services/custom-software/',
+    '/es/alojamiento/',
+    '/es/contacto/',
     '/es/hosting/',
     '/en/hosting/',
     '/es/blog/',

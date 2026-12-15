@@ -1,61 +1,49 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import Hosting from '../../components/Hosting.astro';
+import ProjectBenefits from '../../components/ProjectBenefits.astro';
 import Hero from '../../components/Hero.astro';
 import Services from '../../components/Services.astro';
-import About from '../../components/About.astro';
-import Process from '../../components/Process.astro';
-import Cases from '../../components/Cases.astro';
-import Technology from '../../components/Technology.astro';
-import Contact from '../../components/Contact.astro';
-import BlogCards from '../../components/BlogCards.astro';
+import Studio from '../../components/Studio.astro';
+import Advisor from '../../components/Advisor.astro';
 import { locales, type Locale } from '../../i18n/content';
+import { routes } from '../../i18n/catalog';
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const locale = Astro.params.lang as Locale;
-const posts = (
-  await getCollection('blog', (p) => p.data.locale === locale)
-).sort(
-  (a, b) =>
-    b.data.published.getTime() - a.data.published.getTime() ||
-    a.data.translationKey.localeCompare(b.data.translationKey),
-);
-const title =
-  locale === 'es'
-    ? 'Desarrollo de software a la medida | Cuy Coders'
-    : 'Custom software development | Cuy Coders';
-const description =
-  locale === 'es'
-    ? 'Desarrollamos aplicaciones web, Android, iOS, SaaS y software empresarial a la medida. Más de ocho años de experiencia, calidad continua y precios transparentes.'
-    : 'Custom web applications, Android and iOS apps, SaaS and enterprise software. Over eight years of experience, ongoing quality reviews and transparent pricing.';
+const es = locale === 'es';
+const title = es
+  ? 'Desarrollo de software a la medida en México | Cuy Coders'
+  : 'Custom software development in Mexico | Cuy Coders';
+const description = es
+  ? 'Diseñamos páginas web, aplicaciones para Android y iOS y sistemas empresariales en México. Explora precios y solicita una cotización para tu proyecto.'
+  : 'We build websites, Android and iOS apps and custom business software in Mexico. Compare starting prices and request a project quote.';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Cuy Coders',
   description,
-  ...(Astro.site ? { url: Astro.site.href } : {}),
-  knowsAbout: [
-    'Managed hosting',
-    'Custom software development',
-    'Web development',
-    'Android',
-    'iOS',
-    'SaaS',
-    'Artificial intelligence',
-  ],
+  url: Astro.site?.href,
+  logo: new URL('/icon-192.png', Astro.site).href,
+};
+const links = routes(locale);
+const legacy = {
+  contacto: links.contact,
+  alojamiento: links.hosting,
+  nosotros: links.about,
+  proceso: links.about + '#proceso',
+  casos: links.about + '#casos',
 };
 ---
 
 <Layout locale={locale} title={title} description={description} schema={schema}>
+  <script define:vars={{ legacy }}>
+    const redirect = legacy[location.hash.slice(1)];
+    if (typeof redirect === 'string') location.replace(redirect);
+  </script>
   <Hero locale={locale} />
+  <ProjectBenefits locale={locale} />
   <Services locale={locale} />
-  <Hosting locale={locale} />
-  <About locale={locale} />
-  <Cases locale={locale} />
-  <Process locale={locale} />
-  <Technology locale={locale} />
-  <BlogCards locale={locale} posts={posts} />
-  <Contact locale={locale} />
+  <Studio locale={locale} />
+  <Advisor locale={locale} />
 </Layout>

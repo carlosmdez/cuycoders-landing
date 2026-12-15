@@ -1,0 +1,76 @@
+---
+import type { Category } from '../i18n/catalog';
+const { id } = Astro.props as { id: Category };
+---
+
+<svg
+  class={id}
+  viewBox="0 0 200 160"
+  fill="none"
+  stroke="#403a36"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <ellipse cx="104" cy="134" rx="74" ry="10" fill="#39342a13" stroke="none" />
+  {id === 'web' && (
+    <g transform="rotate(-7 100 80)">
+      <rect x="29" y="38" width="138" height="92" rx="8" fill="#e6a475" />
+      <rect x="35" y="32" width="138" height="92" rx="8" fill="#fffdf7" />
+      <path d="M35 51h138M46 42h1m7 0h1m7 0h1" />
+      <path d="M49 70h43M49 79h28" stroke-width="5" />
+      <rect x="48" y="95" width="32" height="12" rx="5" fill="#fab278" />
+      <rect x="107" y="62" width="53" height="48" rx="5" fill="#ffdec2" />
+      <circle cx="133" cy="86" r="14" fill="#f6a262" />
+      <path d="M144 95l29 18-14 3-7 13z" fill="#fff" />
+    </g>
+  )}
+  {id === 'mobile' && (
+    <g>
+      <g transform="rotate(12 100 80)">
+        <rect x="65" y="15" width="66" height="123" rx="12" fill="#8db8c5" />
+        <rect x="69" y="12" width="66" height="123" rx="12" fill="#fffdf7" />
+        <path d="M95 20h14M94 128h16" />
+        <rect x="77" y="32" width="50" height="41" rx="5" fill="#c4e3ee" />
+        <path d="M77 62l14-10 12 7 24-18M80 85h37M80 94h25" />
+        <circle cx="103" cy="59" r="4" fill="#fff" />
+      </g>
+      <rect x="95" y="84" width="72" height="30" rx="8" fill="#abd8ed" />
+      <circle cx="111" cy="99" r="8" fill="#fff" />
+      <path d="M107 99l3 3 5-6M126 96h31m-31 6h20" />
+    </g>
+  )}
+  {id === 'systems' && (
+    <g>
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(0 ${-i * 25})`}>
+          <path d="M34 99l66 28 66-28v9l-66 28-66-28Z" fill="#b4b0df" />
+          <path
+            d="M34 99l66-29 66 29-66 28Z"
+            fill={i === 2 ? '#fffdf7' : '#d9d6fa'}
+          />
+        </g>
+      ))}
+      <path d="M67 49l32-14 31 14-31 14z" fill="#c8c2ee" />
+      <path d="M84 42l31 14m0-14L84 56" />
+    </g>
+  )}
+  {id === 'tech' && (
+    <g>
+      <path
+        d="M57 65v33q0 14 14 14h46m25-14V62q0-14-14-14H87"
+        stroke-width="4"
+      />
+      <rect x="26" y="26" width="74" height="59" rx="10" fill="#9bbda8" />
+      <rect x="30" y="21" width="74" height="59" rx="10" fill="#fffdf7" />
+      <path
+        d="M55 40L44 50l11 10m24-20 11 10-11 10M71 35l-9 30"
+        stroke-width="3"
+      />
+      <path d="M109 86v35a31 12 0 0 0 62 0V86" fill="#b9d7c4" />
+      <ellipse cx="140" cy="86" rx="31" ry="12" fill="#f3fff4" />
+      <path d="M109 103a31 12 0 0 0 62 0M120 104v1m0 16v1" />
+    </g>
+  )}
+</svg>

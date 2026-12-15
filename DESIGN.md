@@ -233,7 +233,7 @@ Bricolage Grotesque gives headings warmth and character; Inter Tight keeps parag
 
 ## Colors
 
-The palette is drawn from the cuy mark itself: its cream fur gives the paper, its cocoa outline gives the ink, and its golden-orange coat gives the action color. Neutrals are warm on purpose; cool gray-greens made the page fight the mascot.
+The CC monogram pairs charcoal with burnt orange. A warm cream background carries the dark typography, and pastel illustrations complement the mark.
 
 ### Primary
 - **Cuy Orange** (`{colors.cuy}`, `--cuy`): Fills for primary buttons, the header CTA disc, the hero proof chip, the AI chat bubble and capability-strip dots. Text on it is always ink (6.4:1); white text on it fails contrast.
@@ -259,7 +259,7 @@ Surfaces for illustrated panels; the content that belongs to them sits unboxed b
 
 Illustrations (`src/styles/illustrations.css`) keep their own local clay, sage and blue-gray tones.
 
-**The Single Accent Rule.** Orange means the brand and the action. One orange family, two jobs: the coat orange fills, the toasted orange speaks in text. No dark full-bleed bands; sections separate with space and tinted panels.
+**The Single Accent Rule.** Orange means the brand and the action. One orange family, two jobs: the golden orange fills, the toasted orange speaks in text. No dark full-bleed bands; sections separate with space and tinted panels.
 
 ## Typography
 
@@ -329,7 +329,7 @@ Field and card borders are quiet rather than decorative. The hero's sage backdro
 Confident, compact actions use a warm fill and a small lift on hover.
 - **Shape:** Rounded rectangle (8px); 54px minimum height.
 - **Primary:** Cuy orange fill and cocoa ink text, with 15px 25px padding, 15px semibold type, and a 24px icon gap.
-- **Hover / Focus:** Hover deepens the coat orange and lifts by 2px over 200ms. Keyboard focus uses the shared 3px orange outline with 5px offset.
+- **Hover / Focus:** Hover deepens the golden orange and lifts by 2px over 200ms. Keyboard focus uses the shared 3px orange outline with 5px offset.
 - **Pill (header CTA):** A peach pill (`--tint-peach` background, ink 14px semibold text, pill radius, 1px inset orange hairline at 18%) with 7px 7px 7px 18px padding and a 14px gap. It ends in a 30px orange disc holding a white arrow; on hover the pill mixes toward orange (18%) and the disc rotates 45deg and scales to 1.08. Pressing scales the pill to 0.97.
 - **Text action:** Inline links use semibold 15px text with a 12px icon gap; hover underlines with a 5px offset.
 
@@ -338,7 +338,7 @@ Cards keep content readable and illustrations soft-edged.
 - **Case tiles:** Illustrative panels are 220px high on desktop, 12px rounded, and use distinct sage, clay, or blue-gray backgrounds. Their content remains unboxed beneath.
 - **Journal covers:** 207px high on desktop, 12px rounded, with abstract CSS illustrations; card metadata and text sit below the cover.
 - **Hero dashboard:** Cream-white surface with 12px corners, clipped contents, and a soft shadow; small stat tiles use peach and sky tints and 7px corners.
-- **About experience panel:** Peach tile (12px corners) with the 8+ numeral and label in ink, the "+" in toasted orange, and the cuy mark peeking up from the lower edge; the checklist sits unboxed below with toasted-orange checks.
+- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a fine orbital pattern on the right; the checklist sits unboxed below with toasted-orange checks.
 - **Technology panels:** Two tiles in the case-tile language: a sky panel with stacked Web/Mobile/Cloud chips and a lilac panel with a question bubble (cuy orange) and an AI reply chip; heading and copy sit below.
 
 ### Inputs / Fields

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { routes } from '../../../i18n/catalog';
 import Layout from '../../../layouts/Layout.astro';
 import BlogCards from '../../../components/BlogCards.astro';
 import { locales, type Locale, getCopy } from '../../../i18n/content';
@@ -46,7 +47,7 @@ const posts = (
         ? '¿Tienes una pregunta sobre tu proyecto?'
         : 'Have a question about your project?'}
     </p>
-    <a class="button button-primary" href={`/${locale}/#contacto`}>
+    <a class="button button-primary" href={routes(locale).contact}>
       {locale === 'es' ? 'Hablemos de tu idea' : 'Let’s discuss your idea'}
     </a>
   </div>

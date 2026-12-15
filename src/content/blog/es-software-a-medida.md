@@ -30,6 +30,6 @@ Un producto puede tomar distintas formas. A veces basta con un portal web para u
 
 Un proyecto a medida también necesita criterios para aprender después del lanzamiento. Por ejemplo, el equipo puede observar si los usuarios completan el flujo previsto, qué dudas aparecen y qué tareas siguen requiriendo trabajo manual. Esa información orienta las siguientes decisiones; no es una promesa de un resultado específico.
 
-Cuy Coders cuenta con más de ocho años de experiencia creando software a medida para empresas internacionales. Podemos ayudarte a examinar el proceso, comparar opciones y definir un alcance que el equipo pueda evaluar.
+Cuy Coders cuenta con más de 10 años de experiencia creando software a medida para empresas internacionales. Podemos ayudarte a examinar el proceso, comparar opciones y definir un alcance que el equipo pueda evaluar.
 
-Si estás valorando una herramienta existente frente a una solución propia, [conversemos sobre tu caso](/es/#contacto).
+Si estás valorando una herramienta existente frente a una solución propia, [conversemos sobre tu caso](/es/contacto/).

@@ -1,0 +1,244 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ServiceArt from '../../../components/ServiceArt.astro';
+import { locales } from '../../../i18n/content';
+import { catalog, money, routes } from '../../../i18n/catalog';
+import { ArrowUpRight, ArrowRight, ChevronDown } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    catalog(locale).map((service) => ({
+      params: {
+        lang: locale,
+        services: routes(locale).services.split('/')[2],
+        category: service.slug,
+      },
+      props: { locale, service },
+    })),
+  );
+}
+const { locale, service: s } = Astro.props;
+const es = locale === 'es',
+  links = routes(locale);
+const other = catalog(es ? 'en' : 'es').find((entry) => entry.id === s.id)!;
+const contact = links.contact + '?service=' + s.id;
+const description =
+  s.summary +
+  (es
+    ? ' Consulta opciones, precios en MXN y alcance.'
+    : ' Explore options, pricing in MXN and project scope.');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  description,
+  provider: {
+    '@type': 'Organization',
+    name: 'Cuy Coders',
+    url: Astro.site?.href,
+  },
+  serviceType: s.name,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Layout
+  locale={locale}
+  title={s.title + ' | Cuy Coders'}
+  description={description}
+  alternatePath={other.href}
+  schema={schema}
+>
+  <article class="wrap detail">
+    <nav aria-label={es ? 'Ruta de navegación' : 'Breadcrumb'}>
+      <a href={links.home}>{es ? 'Inicio' : 'Home'}</a> /{' '}
+      <a href={links.services}>{es ? 'Servicios' : 'Services'}</a> / {s.name}
+    </nav>
+    <header>
+      <div>
+        <h1>{s.title}</h1>
+        <p>{s.summary}</p>
+        <a class="button button-primary" href={contact}>
+          {es ? 'Solicitar cotización' : 'Request a quote'}{' '}
+          <ArrowUpRight size={18} />
+        </a>
+      </div>
+      <div class:list={['art', s.id]}>
+        <ServiceArt id={s.id} />
+      </div>
+    </header>
+    <section class="split">
+      <div>
+        <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
+        <p>
+          {es
+            ? 'Precios iniciales en pesos mexicanos con impuestos incluidos. Confirmamos el alcance, el plazo y el total antes de empezar.'
+            : 'Starting prices in Mexican pesos include taxes. We confirm the scope, timeline and total before work begins.'}
+        </p>
+        <a class="text-link" href={links.hosting}>
+          {es ? 'Ver alojamiento por separado' : 'View separate hosting plans'}{' '}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+      <div>
+        {s.items.map((item) => (
+          <div class="offer">
+            <div>
+              <h3>{item.title}</h3>
+              <span>
+                {es ? 'Desde' : 'From'} <b>{money(item.amount)}</b>
+                {item.monthly ? (es ? ' / mes' : ' / mo') : ''}
+              </span>
+            </div>
+            <p>{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="split">
+      <div>
+        <h2>{es ? '¿Cuál me conviene?' : 'Which one fits?'}</h2>
+        <p>{s.advice}</p>
+      </div>
+      <div>
+        {s.faq.map(([q, a]) => (
+          <details>
+            <summary>
+              {q}
+              <ChevronDown size={18} />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <a class="text-link" href={contact}>
+          {es ? 'Consultar mi proyecto' : 'Discuss my project'}{' '}
+          <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </section>
+  </article>
+</Layout>
+<style>
+  .detail {
+    padding-block: 36px 76px;
+  }
+  nav {
+    font-size: 14px;
+    color: var(--muted);
+    word-spacing: 3px;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  header,
+  .split {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 7%;
+    align-items: center;
+    padding-block: 50px 64px;
+  }
+  h1 {
+    font-size: var(--text-page-title);
+    line-height: 1.06;
+  }
+  header p {
+    font-size: 19px;
+    margin: 20px 0 28px;
+    max-width: 51ch;
+  }
+  .art {
+    border-radius: 22px;
+    background: var(--tint-peach);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .art :global(svg) {
+    width: 82%;
+    max-width: 320px;
+  }
+  .mobile {
+    background: #dfedf3;
+  }
+  .systems {
+    background: #e8e5f5;
+  }
+  .tech {
+    background: var(--tint-sage);
+  }
+  .split {
+    grid-template-columns: 1fr 1.65fr;
+    align-items: start;
+    border-top: 1px solid var(--line);
+  }
+  .split p {
+    margin-top: 14px;
+  }
+  .text-link {
+    margin-top: 22px;
+    color: var(--accent-hover);
+  }
+  .offer,
+  details {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .offer:first-child,
+  details:first-child {
+    padding-top: 0;
+  }
+  .offer > div,
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .offer p {
+    margin-top: 7px;
+    max-width: 54ch;
+  }
+  span {
+    white-space: nowrap;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  b {
+    font: 650 22px var(--display);
+    color: var(--ink);
+  }
+  summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] :global(svg) {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 800px) {
+    header,
+    .split {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding-block: 36px;
+    }
+    .art {
+      grid-row: 1;
+      padding: 0;
+    }
+    .art :global(svg) {
+      width: 180px;
+    }
+    .offer > div {
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    .detail {
+      padding-bottom: 30px;
+    }
+  }
+</style>

@@ -28,6 +28,6 @@ Depending on the use case, AI can be part of a web application, an Android or iO
 
 It is sensible to start with a limited scope and review how it works with representative users and data before expanding it. That stage may show that instructions need to change, sources need improvement, a review step should be added, or the feature should be removed. The decision to continue should depend on evidence about the task and the business's priorities.
 
-Cuy Coders has more than eight years of experience building custom software for international companies, including web, mobile, SaaS, and enterprise products. We can help examine where an AI integration might fit, what data it would need, and how it could join the existing workflow.
+Cuy Coders has more than 10 years of experience building custom software for international companies, including web, mobile, SaaS, and enterprise products. We can help examine where an AI integration might fit, what data it would need, and how it could join the existing workflow.
 
-If you have a specific task in mind, [let's discuss an AI integration with a purpose](/en/#contacto).
+If you have a specific task in mind, [let's discuss your project](/en/contact/).

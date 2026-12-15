@@ -23,6 +23,7 @@ bun run check
 bun run test:seo
 bun run build
 bun run verify:build
+bun run verify:serving  # requiere Caddy
 bun run preview
 ```
 
@@ -32,6 +33,8 @@ El dominio de producción confirmado es `https://cuycoders.com`. La compilación
 
 ## Editar contenido
 
+- `src/i18n/catalog.ts` centraliza rutas, categorías, tarifas en MXN y preguntas frecuentes. Las fichas de servicio se generan para cada idioma.
+- `src/i18n/hosting.ts` contiene planes y límites. Las condiciones conservan las rutas `/es/hosting/` y `/en/hosting/`.
 - `src/i18n/content.ts`: textos compartidos en español e inglés.
 - `src/components/`: secciones con una responsabilidad cada una.
 - `src/content/blog/`: artículos Markdown. `translationKey` enlaza versiones equivalentes.
@@ -42,7 +45,7 @@ El dominio de producción confirmado es `https://cuycoders.com`. La compilación
 
 El formulario envía a `https://formserve.io/f/rvcKqtYUGPA` mediante Formserve. Con JavaScript muestra una tarjeta de agradecimiento animada solo tras confirmar el envío; conserva los datos ante errores y evita envíos simultáneos. Sin JavaScript usa POST HTML. En Formserve, autoriza `cuycoders.com` y los orígenes locales que utilices (por ejemplo `127.0.0.1:4322`); revisa las notificaciones del endpoint.
 
-Los casos y las cifras de la vista de producto son ilustrativos. Sustitúyelos por casos documentados cuando estén disponibles. La marca tiene un pequeño símbolo de cuy; los gráficos geométricos pueden reemplazarse por imágenes de marca.
+Los casos y las cifras de la vista de producto son ilustrativos. Sustitúyelos por casos documentados cuando estén disponibles. La marca tiene un monograma de dos letras C; los gráficos geométricos pueden reemplazarse por imágenes de marca.
 
 ## Despliegue en Dokploy
 
@@ -74,6 +77,7 @@ bun run check
 bun run test:seo
 bun run build
 bun run verify:build
+bun run verify:serving  # requiere Caddy
 bun run verify:serving
 docker build -t cuycoders-landing .
 ```

@@ -32,6 +32,6 @@ Building a product does not remove the need to talk. Sharing progress lets the t
 
 As launch approaches, there are operational decisions too: who will administer the system, how incidents will be handled, and what information the team needs to use it. Agreeing on these responsibilities is part of thinking about the whole product, not just handing over code.
 
-Cuy Coders brings more than eight years of experience building custom software for international companies. That experience helps us ask better questions and connect business needs with technical options; each organization still has its own context, priorities, and decisions.
+Cuy Coders brings more than 10 years of experience building custom software for international companies. That experience helps us ask better questions and connect business needs with technical options; each organization still has its own context, priorities, and decisions.
 
-If you are defining a problem that software might solve, we can talk through the process and options. [Tell us what you need](/en/#contacto).
+If you are defining a problem that software might solve, we can talk through the process and options. [Tell us what you need](/en/contact/).

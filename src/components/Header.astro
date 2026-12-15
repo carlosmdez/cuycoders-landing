@@ -1,6 +1,7 @@
 ---
+import { catalog, navigation, routes } from '../i18n/catalog';
 import Brand from './Brand.astro';
-import { ArrowUpRight, Menu } from '@lucide/astro';
+import { ArrowUpRight, Menu, ChevronDown } from '@lucide/astro';
 import { getCopy, type Locale } from '../i18n/content';
 interface Props {
   locale: Locale;
@@ -9,6 +10,11 @@ interface Props {
 const { locale, alternatePath = `/${locale === 'es' ? 'en' : 'es'}/` } =
   Astro.props;
 const c = getCopy(locale);
+const links = routes(locale);
+const nav = navigation(locale);
+const es = locale === 'es';
+const active = (href: string) =>
+  Astro.url.pathname === href ? 'page' : undefined;
 ---
 
 <header class="site-header wrap">
@@ -17,8 +23,32 @@ const c = getCopy(locale);
     class="desktop-nav"
     aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'}
   >
-    {c.nav.slice(0, -1).map((n) => (
-      <a href={n.href.startsWith('#') ? `/${locale}/${n.href}` : n.href}>
+    <div class="service-nav">
+      <a href={links.services} aria-current={active(links.services)}>
+        {nav[0].label}
+      </a>
+      <details class="service-menu">
+        <summary
+          aria-label={es ? 'Categorías de servicios' : 'Service categories'}
+        >
+          <ChevronDown size={16} />
+        </summary>
+        <div class="flyout">
+          {catalog(locale).map((s) => (
+            <a href={s.href} aria-current={active(s.href)}>
+              {s.name}
+              <ArrowUpRight size={16} />
+            </a>
+          ))}
+          <a href={links.services}>
+            {es ? 'Todos los servicios' : 'All services'}{' '}
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </details>
+    </div>
+    {nav.slice(1, -1).map((n) => (
+      <a href={n.href} aria-current={active(n.href)}>
         {n.label}
       </a>
     ))}
@@ -38,7 +68,7 @@ const c = getCopy(locale);
       <span aria-hidden="true">/</span>
       <span class:list={{ selected: locale === 'en' }}>EN</span>
     </a>
-    <a class="header-cta" href={`/${locale}/#contacto`}>
+    <a class="header-cta" href={links.contact}>
       <span>{locale === 'es' ? 'Hablemos' : 'Let’s talk'}</span>
       <span class="header-cta-icon" aria-hidden="true">
         <ArrowUpRight size={16} />
@@ -50,8 +80,14 @@ const c = getCopy(locale);
       <Menu size={24} />
     </summary>
     <nav aria-label={c.common.menu}>
-      {c.nav.map((n) => (
-        <a href={n.href.startsWith('#') ? `/${locale}/${n.href}` : n.href}>
+      <a href={links.services}>{nav[0].label}</a>
+      {catalog(locale).map((s) => (
+        <a class="sub" href={s.href} aria-current={active(s.href)}>
+          {s.name}
+        </a>
+      ))}
+      {nav.slice(1).map((n) => (
+        <a href={n.href} aria-current={active(n.href)}>
           {n.label}
         </a>
       ))}
@@ -60,16 +96,97 @@ const c = getCopy(locale);
 </header>
 
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menu.open = false;
+  document
+    .querySelectorAll<HTMLDetailsElement>('.site-header details')
+    .forEach((menu) => {
+      document.addEventListener('click', (event) => {
+        if (
+          event.target instanceof Element &&
+          (!menu.contains(event.target) || event.target.closest('a'))
+        )
+          menu.open = false;
+      });
+      menu.addEventListener('focusout', (event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !menu.contains(event.relatedTarget)
+        )
+          menu.open = false;
+      });
+      menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
     });
-  });
-  menu?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    }
-  });
 </script>
+<style>
+  .desktop-nav,
+  .service-nav,
+  .service-menu summary,
+  .flyout a {
+    display: flex;
+    align-items: center;
+  }
+  .service-nav {
+    position: relative;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .service-menu summary {
+    height: 36px;
+    width: 26px;
+    justify-content: center;
+  }
+  .service-menu[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .flyout {
+    position: absolute;
+    z-index: 40;
+    top: 100%;
+    left: -18px;
+    width: 270px;
+    padding: 10px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 16px 36px -16px #30241e38;
+  }
+  .flyout a {
+    padding: 12px;
+    justify-content: space-between;
+    border-radius: 8px;
+  }
+  .flyout a:hover {
+    background: var(--paper);
+  }
+  .flyout a:last-child {
+    border-top: 1px solid var(--line);
+    color: var(--accent-hover);
+  }
+  [aria-current='page'] {
+    color: var(--accent-hover);
+  }
+  .mobile-menu nav {
+    width: min(310px, calc(100vw - 40px));
+    max-height: calc(100dvh - 105px);
+    overflow: auto;
+  }
+  .mobile-menu .sub {
+    font-size: 14px;
+    padding-left: 32px;
+    color: var(--muted);
+  }
+  @media (max-width: 800px) {
+    .desktop-nav {
+      display: none;
+    }
+  }
+</style>

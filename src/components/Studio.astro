@@ -1,0 +1,75 @@
+---
+import SoftwareArt from './SoftwareArt.astro';
+import { ArrowRight } from '@lucide/astro';
+import { routes } from '../i18n/catalog';
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const es = locale === 'es';
+---
+
+<section class="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div>
+      <h2 id="studio-title">
+        {es
+          ? 'El equipo detrás de tu software'
+          : 'The team behind your software'}
+      </h2>
+      <p>
+        {es
+          ? 'Somos un equipo de ingeniería con más de 10 años de experiencia desarrollando software para empresas de distintos países. Nos apasiona resolver los problemas que le quitan tiempo a tu equipo.'
+          : 'We’re a team of software engineers with over 10 years of experience building software for companies around the world. We love solving the everyday problems that cost your team time.'}
+      </p>
+      <p>
+        {es
+          ? 'Te mostramos avances que puedes probar con tareas reales de tu negocio. Así podemos ajustar juntos lo que haga falta antes de poner el software en manos de tus usuarios.'
+          : 'We share working versions you can try with real tasks from your business. Your feedback helps us refine the software before we put it in your users’ hands.'}
+      </p>
+      <a class="text-link" href={routes(locale).about}>
+        {es ? 'Conoce cómo trabajamos' : 'See how we work'}{' '}
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </div>
+    <SoftwareArt />
+  </div>
+</section>
+<style>
+  .studio {
+    margin-block: 36px 20px;
+    background: var(--tint-sage);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 64px;
+    padding-block: 64px;
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  a {
+    margin-top: 22px;
+  }
+  p {
+    font-size: clamp(17px, 1.45vw, 20px);
+    color: var(--ink);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  p + p {
+    margin-top: 18px;
+    font-size: var(--text-lead);
+    color: #43503c;
+  }
+  @media (max-width: 760px) {
+    .studio {
+      margin-block: 12px;
+    }
+    .wrap {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-block: 40px;
+    }
+  }
+</style>

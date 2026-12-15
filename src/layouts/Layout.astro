@@ -25,9 +25,8 @@ const {
   noindex = false,
 } = Astro.props;
 const c = getCopy(locale);
-const canonical = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
-  : undefined;
+const canonical =
+  !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const ogImage = Astro.site ? new URL('/og-image.png', Astro.site) : undefined;
 const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
 ---
@@ -43,6 +42,7 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
     <script
       is:inline
       type="module"
+      async
       data-entity="cuy-coders-web"
       src="https://analytics.cuycoders.com/script.js"
     ></script>
@@ -65,7 +65,7 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
       crossorigin
     />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f8f6f0" />
+    <meta name="theme-color" content="#f8fafb" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -93,10 +93,10 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
       content={schema?.['@type'] === 'BlogPosting' ? 'article' : 'website'}
     />
     <meta property="og:site_name" content="Cuy Coders" />
-    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
     <meta
       property="og:locale:alternate"
-      content={locale === 'es' ? 'en_US' : 'es_ES'}
+      content={locale === 'es' ? 'en_US' : 'es_MX'}
     />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

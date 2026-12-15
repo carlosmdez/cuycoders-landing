@@ -1,0 +1,71 @@
+---
+import { Pause, Play, Globe } from '@lucide/astro';
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const es = locale === 'es';
+---
+
+<div class="hero-art" data-pixels>
+  <div aria-hidden="true">
+    <Globe class="fallback" stroke-width={1} />
+    <canvas width="1120" height="920" hidden></canvas>
+  </div>
+  <button
+    type="button"
+    hidden
+    data-pause={es ? 'Pausar animación' : 'Pause animation'}
+    data-play={es ? 'Reproducir animación' : 'Play animation'}
+  >
+    <Pause size={16} aria-hidden="true" />
+    <Play size={16} aria-hidden="true" />
+  </button>
+</div>
+<script>
+  import { animatePixels } from '../lib/pixels';
+  document
+    .querySelectorAll<HTMLElement>('[data-pixels]')
+    .forEach(animatePixels);
+</script>
+<style>
+  .hero-art {
+    background: radial-gradient(
+      ellipse closest-side,
+      #dfeafc 0%,
+      #e2f4ee80 67%,
+      transparent 100%
+    );
+  }
+  canvas,
+  .fallback {
+    width: 100%;
+    aspect-ratio: 112/92;
+    height: auto;
+  }
+  .fallback {
+    padding: 20%;
+    color: var(--ink);
+  }
+  div:has(> canvas:not([hidden])) .fallback,
+  button:not(.paused) :global(svg:last-child),
+  button.paused :global(svg:first-child) {
+    display: none;
+  }
+  button:not([hidden]) {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #d2dce3;
+    background: #ffffffb3;
+    color: #435565;
+    cursor: pointer;
+  }
+  button:hover {
+    background: white;
+    border-color: #879aaa;
+  }
+</style>

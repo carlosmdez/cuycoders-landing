@@ -30,6 +30,6 @@ A product can take different forms. Sometimes a web portal for one process is en
 
 A custom project also needs ways to learn after launch. For example, the team can observe whether users complete the intended flow, which questions come up, and which tasks still require manual work. That information can guide later decisions; it is not a promise of a particular result.
 
-Cuy Coders has more than eight years of experience building custom software for international companies. We can help examine the process, compare options, and define a scope the team can evaluate.
+Cuy Coders has more than 10 years of experience building custom software for international companies. We can help examine the process, compare options, and define a scope the team can evaluate.
 
-If you are weighing an existing tool against a custom solution, [let's talk about your case](/en/#contacto).
+If you are weighing an existing tool against a custom solution, [let's talk about your case](/en/contact/).

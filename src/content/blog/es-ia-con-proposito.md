@@ -28,6 +28,6 @@ Según el caso, la IA puede formar parte de una aplicación web, una app Android
 
 Conviene empezar con un alcance acotado y revisar cómo funciona con usuarios y datos representativos antes de ampliarlo. Esa etapa puede mostrar que hace falta cambiar las instrucciones, mejorar las fuentes, agregar una revisión o retirar la función. La decisión de continuar debe depender de evidencia sobre la tarea y de las prioridades del negocio.
 
-Cuy Coders tiene más de ocho años de experiencia creando software a medida para empresas internacionales, y trabaja en productos web, móviles, SaaS y empresariales. Podemos analizar contigo dónde una integración de IA encajaría, qué datos requeriría y cómo incorporarla al flujo existente.
+Cuy Coders tiene más de 10 años de experiencia creando software a medida para empresas internacionales, y trabaja en productos web, móviles, SaaS y empresariales. Podemos analizar contigo dónde una integración de IA encajaría, qué datos requeriría y cómo incorporarla al flujo existente.
 
-Si tienes una tarea concreta en mente, [hablemos de una integración con propósito](/es/#contacto).
+Si tienes una tarea concreta en mente, [conversemos sobre tu proyecto](/es/contacto/).

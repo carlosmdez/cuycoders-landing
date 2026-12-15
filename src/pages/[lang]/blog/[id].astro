@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import { getCopy, type Locale } from '../../../i18n/content';
 import { ArrowLeft } from '@lucide/astro';
+import { routes } from '../../../i18n/catalog';
 import CuyMark from '../../../components/CuyMark.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -86,6 +87,14 @@ const schema = {
     </header>
     <div class="prose">
       <Content />
+      <p>
+        <a href={routes(locale).services}>
+          {locale === 'es'
+            ? 'Explorar servicios y comparar precios'
+            : 'Explore services and compare pricing'}{' '}
+          →
+        </a>
+      </p>
     </div>
   </article>
 </Layout>

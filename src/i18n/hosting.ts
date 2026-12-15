@@ -18,8 +18,8 @@ export function hosting(locale: Locale) {
       gb: 3,
       traffic: 50,
       use: es
-        ? 'Portales de clientes y reservas'
-        : 'Customer portals and bookings',
+        ? 'Portales de clientes y aplicaciones web'
+        : 'Customer portals and web apps',
     },
     {
       name: 'Pro',
@@ -34,8 +34,8 @@ export function hosting(locale: Locale) {
       name: es ? 'Empresarial' : 'Enterprise',
       price: 1500,
       use: es
-        ? 'Capacidad a medida y opción de VPS exclusivo'
-        : 'Custom capacity and optional private VPS',
+        ? 'Proyectos con requisitos específicos'
+        : 'Projects with specific requirements',
     },
   ].map((plan) => ({
     ...plan,

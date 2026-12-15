@@ -16,7 +16,7 @@ Assumption: business owners and product leaders looking for a trusted software p
 
 ## Positioning
 
-Understand the customer's need end to end, continuously review quality and provide maintenance after delivery. More than eight years of experience and work with international companies, as supplied by the owner.
+Understand the customer's need end to end, continuously review quality and provide maintenance after delivery. More than 10 years of experience and work with international companies, as supplied by the owner.
 
 ## Capabilities and Constraints
 
@@ -24,8 +24,8 @@ Static Astro website, Spanish and English, web, Android/iOS, enterprise software
 
 ## Brand Commitments
 
-Orange, approachable and professional. Cuy Coders is the confirmed name. Guinea pigs may be used subtly; placeholders are authorized. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
+Orange, approachable and professional. Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
 
 ## Evidence on Hand
 
-Owner-supplied 8+ years experience. Confirmed production domain: https://cuycoders.com. No customer logos, outcome metrics, mascot images or contact address supplied.
+Owner-supplied 10+ years experience. Confirmed production domain: https://cuycoders.com. No customer logos, outcome metrics, mascot images or contact address supplied.

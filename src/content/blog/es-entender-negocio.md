@@ -32,6 +32,6 @@ Desarrollar un producto no elimina la necesidad de conversar. Compartir avances 
 
 Al acercarse la puesta en marcha, también hay decisiones operativas: quién administrará el sistema, cómo se resolverán incidencias y qué información necesita el equipo para usarlo. Acordar estas responsabilidades forma parte de pensar el producto completo, no solo de entregar código.
 
-Cuy Coders aporta más de ocho años de experiencia creando software a medida para empresas internacionales. Esa experiencia sirve para hacer mejores preguntas y conectar necesidades de negocio con opciones técnicas; cada organización conserva su contexto, sus prioridades y sus decisiones.
+Cuy Coders aporta más de 10 años de experiencia creando software a medida para empresas internacionales. Esa experiencia sirve para hacer mejores preguntas y conectar necesidades de negocio con opciones técnicas; cada organización conserva su contexto, sus prioridades y sus decisiones.
 
-Si estás definiendo un problema que podría resolverse con software, podemos conversar sobre el proceso y las opciones. [Cuéntanos qué necesitas](/es/#contacto).
+Si estás definiendo un problema que podría resolverse con software, podemos conversar sobre el proceso y las opciones. [Cuéntanos qué necesitas](/es/contacto/).

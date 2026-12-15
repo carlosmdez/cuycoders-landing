@@ -8,50 +8,13 @@ const copy = {
       title: 'Software a medida',
       accent: 'para tu negocio.',
       description:
-        'Diseñamos aplicaciones web y móviles, integramos IA y administramos los servidores que mantienen tu proyecto en línea.',
+        'Diseñamos y desarrollamos sitios web, aplicaciones móviles y sistemas empresariales. Podemos crear tu producto desde cero o conectar y mejorar las herramientas que ya usas.',
       primary: 'Cuéntanos tu idea',
-      secondary: 'Ver planes de alojamiento',
-    },
-    services: {
-      title: 'Lo que podemos construir para ti',
-      intro:
-        'Primero entendemos el reto completo; después elegimos la tecnología y el alcance que mejor responden a él.',
-      items: [
-        {
-          title: 'Desarrollo web',
-          description:
-            'Sitios y aplicaciones web rápidos, claros y preparados para crecer con tu negocio.',
-          icon: 'globe',
-        },
-        {
-          title: 'Apps para Android y iOS',
-          description:
-            'Aplicaciones móviles prácticas que conectan a tus clientes y equipos con lo que necesitan hacer.',
-          icon: 'smartphone',
-        },
-        {
-          title: 'Productos SaaS',
-          description:
-            'Plataformas digitales para convertir una buena idea en un producto útil, seguro y fácil de mantener.',
-          icon: 'layers',
-        },
-        {
-          title: 'Software empresarial',
-          description:
-            'Sistemas e integraciones que se adaptan a tus procesos y ayudan a tus equipos a trabajar mejor.',
-          icon: 'building',
-        },
-        {
-          title: 'Inteligencia artificial',
-          description:
-            'Funciones de IA aplicadas a tareas concretas, con una utilidad clara para las personas que las usarán.',
-          icon: 'brain',
-        },
-      ],
+      secondary: 'Ver servicios y precios',
     },
     about: {
       title: 'Un equipo que entiende tu negocio',
-      body: 'Llevamos más de ocho años creando software y colaborando con empresas de distintos países. Nos tomamos el tiempo para entender tus objetivos, tus procesos y las necesidades de quienes usarán el producto antes de definir cómo construirlo.',
+      body: 'Llevamos más de 10 años desarrollando software para empresas de distintos países. Antes de escribir código, hablamos con las personas que usarán el sistema. Les pedimos que nos muestren cómo trabajan, qué les funciona y dónde se atascan. Con esa información definimos contigo qué construir primero.',
       points: [
         'Experiencia trabajando con compañías internacionales.',
         'Revisiones continuas para cuidar la calidad durante el desarrollo.',
@@ -111,11 +74,6 @@ const copy = {
         },
       ],
     },
-    technology: {
-      title: 'La tecnología sigue a la necesidad',
-      description:
-        'Elegimos herramientas según el problema, el equipo y la evolución esperada del producto. Así cada decisión técnica tiene un propósito claro y ayuda a construir algo que se pueda mantener.',
-    },
     blog: {
       title: 'Artículos sobre software',
       description:
@@ -137,14 +95,6 @@ const copy = {
       successTitle: '¡Gracias por escribirnos!',
       success:
         'Recibimos tu mensaje. Nos pondremos en contacto contigo en breve.',
-      services: [
-        'Desarrollo web',
-        'App para Android o iOS',
-        'Producto SaaS',
-        'Software empresarial',
-        'Inteligencia artificial',
-        'Otro proyecto',
-      ],
     },
     footer: {
       tagline: 'Software hecho con atención a lo que importa.',
@@ -164,52 +114,15 @@ const copy = {
   en: {
     hero: {
       title: 'Custom software',
-      accent: 'for your business.',
+      accent: 'built for your business.',
       description:
-        'We design web and mobile apps, integrate AI and manage the servers that keep your project online.',
+        'We design and build websites, mobile apps and business software. We can bring a new product to life or connect and improve the tools you already use.',
       primary: 'Tell us your idea',
-      secondary: 'View hosting plans',
-    },
-    services: {
-      title: 'What we can build for you',
-      intro:
-        'We start by understanding the whole challenge, then choose the technology and scope that fit it best.',
-      items: [
-        {
-          title: 'Web development',
-          description:
-            'Fast, clear websites and web applications built to grow with your business.',
-          icon: 'globe',
-        },
-        {
-          title: 'Android and iOS apps',
-          description:
-            'Practical mobile apps that connect your customers and teams with what they need to do.',
-          icon: 'smartphone',
-        },
-        {
-          title: 'SaaS products',
-          description:
-            'Digital platforms that turn a good idea into a useful product that is secure and easy to maintain.',
-          icon: 'layers',
-        },
-        {
-          title: 'Enterprise software',
-          description:
-            'Systems and integrations shaped around your processes to help your teams work better.',
-          icon: 'building',
-        },
-        {
-          title: 'Artificial intelligence',
-          description:
-            'AI features applied to specific tasks, with clear value for the people who will use them.',
-          icon: 'brain',
-        },
-      ],
+      secondary: 'Services and pricing',
     },
     about: {
       title: 'A team that understands your business',
-      body: 'We have more than eight years of experience building software and working with companies in different countries. Before deciding how to build, we take time to understand your goals, processes, and the needs of the people who will use the product.',
+      body: 'We’ve spent over 10 years building software for companies around the world. Before we write code, we ask the people who will use the software to show us how they work, what works well and where they get stuck. Together, we decide what to build first.',
       points: [
         'Experience working with international companies.',
         'Ongoing reviews to care for quality throughout development.',
@@ -269,11 +182,6 @@ const copy = {
         },
       ],
     },
-    technology: {
-      title: 'Technology follows the need',
-      description:
-        'We choose tools based on the problem, the team, and how the product is expected to evolve. Each technical decision has a clear purpose and helps us build something that can be maintained.',
-    },
     blog: {
       title: 'Articles about software',
       description:
@@ -293,16 +201,7 @@ const copy = {
       error:
         'We couldn’t confirm your submission. Check your connection and try again.',
       successTitle: 'Thank you for reaching out!',
-      success:
-        'We’ve received your message. We’ll contact you shortly.',
-      services: [
-        'Web development',
-        'Android or iOS app',
-        'SaaS product',
-        'Enterprise software',
-        'Artificial intelligence',
-        'Another project',
-      ],
+      success: 'We’ve received your message. We’ll contact you shortly.',
     },
     footer: {
       tagline: 'Software built with care for what matters.',
@@ -321,23 +220,6 @@ const copy = {
   },
 } as const;
 
-const navLabels = {
-  es: ['Servicios', 'Nosotros', 'Proceso', 'Blog', 'Contacto'],
-  en: ['Services', 'About', 'Process', 'Blog', 'Contact'],
-} as const;
-
 export function getCopy(locale: Locale) {
-  const labels = navLabels[locale];
-
-  return {
-    ...copy[locale],
-    nav: [
-      { label: labels[0], href: '#servicios' },
-      { label: locale === 'es' ? 'Alojamiento' : 'Hosting', href: '#alojamiento' },
-      { label: labels[1], href: '#nosotros' },
-      { label: labels[2], href: '#proceso' },
-      { label: labels[3], href: `/${locale}/blog/` },
-      { label: labels[4], href: '#contacto' },
-    ],
-  };
+  return copy[locale];
 }

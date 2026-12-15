@@ -1,4 +1,8 @@
 ---
+import '../styles/catalog.css';
+import CatalogCard from './CatalogCard.astro';
+import ServerArt from './ServerArt.astro';
+import { routes } from '../i18n/catalog';
 import { ArrowUpRight, Check } from '@lucide/astro';
 import type { Locale } from '../i18n/content';
 import { hosting } from '../i18n/hosting';
@@ -22,257 +26,117 @@ const benefits = es
 
 <section
   id="alojamiento"
-  class="section hosting"
+  class="wrap catalog hosting"
   aria-labelledby="hosting-title"
 >
-  <div class="wrap">
-    <header>
-      <h2 id="hosting-title">
-        {es ? 'Alojamiento administrado' : 'Managed hosting'}
-      </h2>
-      <p>
-        {es
-          ? 'Elige la capacidad para tu aplicación. Nosotros administramos el servidor.'
-          : 'Choose the capacity your app needs. We manage the server.'}
-      </p>
-    </header>
-    <div class="comparison">
-      {plans.map((plan, i) => (
-        <a
-          class:list={['tier', { enterprise: !plan.gb }]}
-          href="#contacto"
-          data-service={service}
-        >
-          <div class="identity">
-            <svg
-              width="68"
-              height="70"
-              viewBox="0 0 68 70"
-              aria-hidden="true"
-              stroke="#473b34"
-              stroke-width="1.4"
-              stroke-linejoin="round"
-            >
-              <ellipse
-                cx="34"
-                cy="54"
-                rx="32"
-                ry="10"
-                fill="#30241e0e"
-                stroke="none"
-              />
-              {Array.from({ length: i + 1 }, (_, n) => (
-                <g transform={`translate(0 ${-n * 10})`}>
-                  <path
-                    d="M6 41l28 10 28-10v9L34 61 6 50Z"
-                    fill="var(--panel)"
-                  />
-                  <path d="M34 51v10l28-11v-9Z" fill="#36292221" />
-                  <path d="M6 41l28-10 28 10-28 10Z" fill="var(--panel)" />
-                  <path
-                    d="M9 41l25-9 25 9-25 9Z"
-                    fill="#ffffff55"
-                    stroke="none"
-                  />
-                  <path
-                    d="M11 47l2 .7m3 1.1 2 .7m25 3.4 13-5"
-                    stroke-linecap="round"
-                    fill="none"
-                  />
-                </g>
-              ))}
-            </svg>
-            <div>
-              <h3>{plan.name}</h3>
-              <p>{plan.use}</p>
-            </div>
-          </div>
-          <div class="price">
-            {!plan.gb && <small>{es ? 'Desde' : 'From'}</small>}
-            <strong>{plan.amount}</strong>
-            <small>{es ? 'MXN / mes' : 'MXN / mo'}</small>
-          </div>
-          {plan.gb && (
-            <div class="capacity">
-              <div>
-                {es ? 'Base de datos' : 'Database'} <b>{plan.gb} GB</b>
-              </div>
-              <div>
-                {es ? 'Tráfico de salida mensual' : 'Monthly outbound traffic'}{' '}
-                <b>{plan.traffic} GB</b>
-              </div>
-            </div>
-          )}
-          <span class="quote">
-            {es ? 'Cotizar' : 'Get quote'}{' '}
-            <ArrowUpRight size={17} aria-hidden="true" />
+  <header>
+    <h1 id="hosting-title">
+      {es ? 'Alojamiento administrado' : 'Managed hosting'}
+    </h1>
+  </header>
+  <p class="intro">
+    {es
+      ? 'Elige un plan según el tamaño de tu base de datos y el tráfico mensual de tu aplicación. Nosotros administramos el servidor.'
+      : 'Choose a plan based on your database size and monthly traffic. We manage the server for you.'}
+  </p>
+  <div class="collection">
+    {plans.map((plan, i) => (
+      <CatalogCard
+        variant={(['web', 'mobile', 'systems', 'tech'] as const)[i]}
+        heading="h2"
+        title={plan.name}
+        href={routes(locale).contact + '?service=hosting'}
+        service={service}
+        action={es ? 'Cotizar' : 'Get quote'}
+      >
+        <ServerArt slot="art" layers={i + 1} />
+        {plan.use}
+        {plan.gb && (
+          <span class="capacity">
+            {plan.gb} GB {es ? 'de base de datos' : 'database'} · {plan.traffic}{' '}
+            GB {es ? 'de salida al mes' : 'outbound per month'}
           </span>
-        </a>
-      ))}
-    </div>
-    <p class="billing">
-      {es
-        ? 'Precios por aplicación con impuestos incluidos. Sin plazo forzoso.'
-        : 'Prices per application include taxes. No minimum term.'}
-    </p>
-    <h3>{es ? 'Todos los planes incluyen' : 'Included with every plan'}</h3>
-    <ul>
-      {benefits.map((item) => (
-        <li>
-          <Check size={17} aria-hidden="true" />
-          {item}
-        </li>
-      ))}
-    </ul>
-    <footer>
-      <p>
-        {es
-          ? 'Los tres primeros planes comparten servidor. Si necesitas más recursos, te cotizamos la ampliación antes de cobrarla. Dominio, archivos, CDN y cambios al software se pagan aparte.'
-          : 'The first three plans share a server. We quote upgrades for your approval before charging. Domains, file storage, CDN and software changes cost extra.'}
-      </p>
-      <a href={path}>
-        {terms} <ArrowUpRight aria-hidden="true" size={16} />
-      </a>
-    </footer>
+        )}
+        {!plan.gb && (
+          <span class="capacity">
+            {es
+              ? 'Capacidad a medida y opción de VPS exclusivo'
+              : 'Custom capacity and optional private VPS'}
+          </span>
+        )}
+        <span class="price">
+          {!plan.gb && (es ? 'Desde ' : 'From ')}
+          <strong>{plan.amount}</strong> {es ? 'MXN / mes' : 'MXN / mo'}
+        </span>
+      </CatalogCard>
+    ))}
   </div>
+  <p class="billing">
+    {es
+      ? 'Precios por aplicación con impuestos incluidos. Sin plazo forzoso.'
+      : 'Prices per application include taxes. No minimum term.'}
+  </p>
+  <h2>{es ? 'Todos los planes incluyen' : 'Included with every plan'}</h2>
+  <ul>
+    {benefits.map((item) => (
+      <li>
+        <Check size={17} aria-hidden="true" />
+        {item}
+      </li>
+    ))}
+  </ul>
+  <footer>
+    <p>
+      {es
+        ? 'Los tres primeros planes comparten servidor. Si necesitas más recursos, te cotizamos la ampliación antes de cobrarla. Dominio, archivos, CDN y cambios al software se pagan aparte.'
+        : 'The first three plans share a server. We quote upgrades for your approval before charging. Domains, file storage, CDN and software changes cost extra.'}
+    </p>
+    <a href={path}>
+      {terms} <ArrowUpRight aria-hidden="true" size={16} />
+    </a>
+  </footer>
 </section>
-<script>
-  const select = document.querySelector<HTMLSelectElement>('#contact-service');
-  document
-    .querySelectorAll<HTMLAnchorElement>('[data-service]')
-    .forEach((link) => {
-      link.addEventListener('click', () => {
-        if (select && link.dataset.service) select.value = link.dataset.service;
-      });
-    });
-</script>
 <style>
   .hosting {
-    background: var(--paper);
-    border-block: 1px solid var(--line);
-    padding-block: 76px;
+    padding-bottom: 70px;
   }
-  header,
+  .capacity,
+  .price {
+    display: block;
+  }
+  .capacity {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .price {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .price strong {
+    font: 650 27px var(--display);
+    color: var(--ink);
+    letter-spacing: -0.035em;
+  }
   .billing {
-    text-align: center;
+    font-size: 14px;
+    margin-block: 32px 42px;
   }
-  header p {
-    margin: 14px auto 36px;
-    font-size: 18px;
-    text-wrap: balance;
+  h2 {
+    font-size: 24px;
   }
-  .comparison {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    background: var(--paper-raised);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    box-shadow: 0 14px 38px -26px #52381730;
-  }
-  .tier {
-    --panel: var(--tint-peach);
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    padding: 22px clamp(22px, 2.6vw, 40px) 32px;
-  }
-  .tier:nth-child(2) {
-    --panel: #cddfc6;
-    border-inline: 1px solid var(--line);
-  }
-  .tier:nth-child(3) {
-    --panel: #d7d5f3;
-  }
-  .enterprise {
-    --panel: #c5dfea;
-    grid-column: 1/-1;
-    grid-row: auto;
-    grid-template: auto / 1fr auto auto;
-    align-items: center;
-    gap: 36px;
-    border-top: 1px solid var(--line);
-    padding-block: 18px;
-  }
-  .identity,
-  .price,
-  .quote,
-  li,
+  ul,
   footer,
-  footer a,
-  .capacity div {
+  li,
+  footer a {
     display: flex;
     align-items: center;
     gap: 10px;
   }
-  .identity {
-    justify-content: space-between;
-    flex-direction: row-reverse;
-  }
-  .enterprise .identity {
-    justify-content: start;
-    flex-direction: row;
-    gap: 20px;
-  }
-  h3 {
-    font-size: 24px;
-  }
-  .identity h3 {
-    font-size: 28px;
-  }
-  p,
-  small {
-    font-size: 15px;
-    color: var(--muted);
-  }
-  .price {
-    align-items: baseline;
-    margin: 18px 0 22px;
-    gap: 8px;
-  }
-  strong {
-    font: 650 44px/1 var(--display);
-    letter-spacing: -0.04em;
-  }
-  .enterprise strong {
-    font-size: 36px;
-  }
-  .capacity {
-    border-top: 1px solid var(--line);
-    margin-bottom: 24px;
-    padding-top: 12px;
-  }
-  .capacity div {
-    justify-content: space-between;
-    font-size: 15px;
-    padding-block: 4px;
-    color: var(--muted);
-  }
-  b {
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .quote {
-    padding: 11px 24px;
-    justify-content: center;
-    gap: 12px;
-    border-radius: var(--radius-control);
-    background: var(--accent-soft);
-    font-size: 15px;
-    font-weight: 600;
-    transition: background 0.2s;
-  }
-  .tier:is(:hover, :focus-visible) .quote {
-    background: var(--cuy);
-  }
-  .billing {
-    margin: 16px 0 40px;
-    font-size: 14px;
-  }
   ul,
   footer {
-    display: flex;
     justify-content: space-between;
     gap: 16px;
+    font-size: 15px;
   }
   ul {
     margin-block: 18px 24px;
@@ -302,52 +166,8 @@ const benefits = es
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
-    .identity svg {
-      width: 50px;
-    }
-    .enterprise {
-      gap: 18px;
-    }
-    .tier {
-      padding-inline: 18px;
-    }
-    .identity p {
-      font-size: 14px;
-    }
   }
   @media (max-width: 850px) {
-    .hosting {
-      padding-block: 56px;
-    }
-    .comparison {
-      grid-template-columns: 1fr;
-      max-width: 520px;
-      margin: auto;
-    }
-    .tier,
-    .enterprise {
-      grid-template: none;
-      grid-row: auto;
-      gap: 0;
-      padding: 18px 24px 24px;
-    }
-    .tier:nth-child(2) {
-      border-inline: none;
-      border-block: 1px solid var(--line);
-    }
-    .enterprise .identity {
-      flex-direction: row-reverse;
-      justify-content: space-between;
-    }
-    .identity svg {
-      width: 60px;
-    }
-    .price {
-      margin: 10px 0 16px;
-    }
-    strong {
-      font-size: 36px;
-    }
     footer {
       align-items: start;
       flex-direction: column;
@@ -358,17 +178,12 @@ const benefits = es
       grid-template-columns: 1fr;
       gap: 10px;
     }
-    .tier {
-      padding-inline: 18px;
+    .price strong {
+      font-size: 23px;
     }
-    .enterprise strong {
-      font-size: 30px;
-    }
-    .price small {
+    .price,
+    .capacity {
       font-size: 13px;
-    }
-    .capacity div {
-      font-size: 14px;
     }
   }
 </style>
