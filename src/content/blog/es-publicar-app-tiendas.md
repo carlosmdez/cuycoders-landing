@@ -6,13 +6,21 @@ translationKey: app-stores
 published: 2026-12-22
 category: 'Aplicaciones móviles'
 readTime: 4
+takeaways:
+  - 'Google Play cobra 25 dólares una vez; Apple, 99 dólares al año.'
+  - 'Algunas cuentas personales de Google Play necesitan una prueba de 14 días con 12 personas.'
+  - 'Apple revisa el 90 % de los envíos en menos de 48 horas, pero deja margen para un rechazo.'
 ---
 
 Terminar una app y tenerla en las tiendas son dos momentos distintos. Entre ambos hay cuentas por crear, pruebas obligatorias y revisiones que no dependen de quien la desarrolla. Consultamos las páginas oficiales de Google y Apple en diciembre de 2026 para reunir lo que afecta tu calendario.
 
 ## Las cuentas y su costo
 
-Google Play cobra [25 dólares una sola vez](https://support.google.com/googleplay/android-developer/answer/6112435?hl=es-419). El programa de desarrolladores de Apple cuesta [99 dólares al año](https://developer.apple.com/programs/).
+|                           | Google Play                                                                                             | App Store                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Costo                     | [25 dólares, una vez](https://support.google.com/googleplay/android-developer/answer/6112435?hl=es-419) | [99 dólares al año](https://developer.apple.com/programs/) |
+| Prueba previa             | 14 días en algunas cuentas personales                                                                   | No es obligatoria                                          |
+| Requisito técnico de 2026 | Android 16                                                                                              | Xcode 26 o posterior                                       |
 
 Crea ambas cuentas a nombre de tu negocio. Si quedan a nombre de un proveedor, cambiar de equipo más adelante será más complicado.
 
@@ -20,7 +28,12 @@ Crea ambas cuentas a nombre de tu negocio. Si quedan a nombre de un proveedor, c
 
 Este requisito sorprende a muchas personas. Si tu cuenta de Google Play es personal y se creó después del 13 de noviembre de 2023, debes hacer una prueba cerrada con [al menos 12 personas durante 14 días seguidos](https://support.google.com/googleplay/android-developer/answer/14151465?hl=es-419) antes de solicitar la publicación.
 
-Suma esas dos semanas a tu fecha de lanzamiento e invita a algunas personas de más, por si alguien abandona la prueba.
+<ol class="flow">
+<li><b>Antes de empezar</b> Invita a más de 12 personas, por si alguien abandona</li>
+<li><b>Días 1 a 14</b> Todas siguen inscritas en la prueba</li>
+<li><b>Día 15</b> Solicitas el acceso a producción</li>
+<li><b>Después</b> Google revisa tu solicitud</li>
+</ol>
 
 ## Lo que cambió este año
 

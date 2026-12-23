@@ -6,13 +6,21 @@ translationKey: app-stores
 published: 2026-12-22
 category: 'Mobile apps'
 readTime: 4
+takeaways:
+  - 'Google Play charges 25 US dollars once; Apple charges 99 US dollars a year.'
+  - 'Some personal Google Play accounts need a 14-day test with 12 people.'
+  - 'Apple reviews 90% of submissions in under 48 hours, but leave room for a rejection.'
 ---
 
 Finishing an app and having it in the stores are two separate moments. Between them are accounts to create, mandatory tests and reviews your developers don’t control. We checked the official Google and Apple pages in December 2026 to gather what affects your schedule.
 
 ## The accounts and what they cost
 
-Google Play charges [25 US dollars once](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en). The Apple Developer Program costs [99 US dollars a year](https://developer.apple.com/programs/).
+|                            | Google Play                                                                                         | App Store                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Cost                       | [25 US dollars, once](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) | [99 US dollars a year](https://developer.apple.com/programs/) |
+| Test before launch         | 14 days for some personal accounts                                                                  | Not mandatory                                                 |
+| 2026 technical requirement | Android 16                                                                                          | Xcode 26 or later                                             |
 
 Create both accounts in your business’s name. If they belong to a provider, changing teams later gets harder.
 
@@ -20,7 +28,12 @@ Create both accounts in your business’s name. If they belong to a provider, ch
 
 This one catches many people by surprise. If your Google Play account is personal and was created after November 13, 2023, you must run a closed test with [at least 12 people for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) before you can apply to publish.
 
-Add those two weeks to your launch date and invite a few extra people in case someone drops out.
+<ol class="flow">
+<li><b>Before you start</b> Invite more than 12 people in case someone drops out</li>
+<li><b>Days 1 to 14</b> Everyone stays enrolled in the test</li>
+<li><b>Day 15</b> You apply for production access</li>
+<li><b>Afterwards</b> Google reviews your application</li>
+</ol>
 
 ## What changed this year
 

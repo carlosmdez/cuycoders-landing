@@ -6,30 +6,54 @@ translationKey: custom-software
 published: 2026-10-08
 category: 'Estrategia de software'
 readTime: 3
+takeaways:
+  - 'Si una herramienta existente cubre tu proceso, empieza por ella.'
+  - 'El desarrollo propio conviene cuando tu forma de trabajar no cabe en lo que ya existe.'
+  - 'Compara el costo de varios años, no solo el precio inicial.'
 ---
 
-El software a medida puede encajar mejor con un negocio que una herramienta genérica. También exige tomar decisiones sobre alcance, inversión y operación. La pregunta útil no es si una solución propia puede incluir más funciones, sino si resuelve una necesidad suficientemente importante que las alternativas actuales dejan sin atender.
+Un taller recibe pedidos por WhatsApp, los pasa a una hoja de cálculo y luego los vuelve a escribir en su sistema de facturación. ¿Necesita software propio? Quizá no. Puede bastar con conectar dos herramientas. Esta guía te ayuda a distinguir un caso del otro.
 
-Una herramienta lista para usar suele ser un buen punto de partida cuando el proceso es común, las opciones de configuración alcanzan y el equipo puede trabajar con sus límites. También permite aprender cómo se comporta el proceso antes de comprometerse con un desarrollo. Conviene revisar el costo recurrente, las opciones de exportar información, las integraciones disponibles y las reglas que no se pueden modificar.
+## Tres caminos posibles
 
-En cambio, una solución propia puede tener sentido cuando una parte importante de la operación depende de pasos manuales, el flujo requiere reglas específicas o varios sistemas mantienen información separada. Esas señales merecen análisis; por sí solas no demuestran que haya que construir software. Primero hay que entender cuánto importan para el negocio y qué alternativas existen.
+|                  | Herramienta lista                 | Integración                                  | Software a medida                 |
+| ---------------- | --------------------------------- | -------------------------------------------- | --------------------------------- |
+| Conviene si      | Tu proceso es común               | Tus sistemas funcionan, pero no se comunican | Tus reglas no caben en ninguna    |
+| Empiezas en      | Días                              | Semanas                                      | Semanas o meses                   |
+| Pagas            | Mensualidad, a menudo por usuario | Desarrollo y soporte                         | Desarrollo, alojamiento y soporte |
+| Límite principal | Te adaptas a ella                 | Depende de lo que cada sistema permita       | Alguien debe mantenerlo           |
 
-## Evalúa el proceso, no solo la lista de funciones
+También puedes combinarlos. Por ejemplo, conservas tu sistema de facturación y desarrollas solo el portal donde tus clientes consultan sus pedidos.
 
-Empieza describiendo una tarea completa. ¿Quién la inicia? ¿Qué información se necesita? ¿Quién la revisa? ¿Qué ocurre si falta un dato, cambia una condición o alguien rechaza una solicitud? Dibujar el proceso actual suele revelar trabajo invisible: volver a capturar información, perseguir aprobaciones o buscar en varias fuentes la respuesta correcta.
+## Señales de que lo que usas se quedó corto
 
-Después identifica qué parte merece cambiar. Quizá el problema se resuelva ajustando permisos, conectando herramientas o acordando una responsabilidad. Si el equipo puede retirar pasos innecesarios sin desarrollar una aplicación, esa opción merece compararse con el desarrollo a medida.
+- Dos personas capturan los mismos datos en lugares distintos.
+- Hay una hoja de cálculo que solo una persona entiende.
+- Pagas licencias para funciones que nadie usa.
+- Tus clientes llaman para preguntar algo que podrían consultar.
 
-También conviene considerar el costo completo de cada camino. Una comparación útil incluye licencias, implementación, migración de datos, integraciones, formación, soporte y cambios futuros. En el caso de software propio, el presupuesto inicial es solo una parte: alguien tendrá que administrar accesos, atender incidencias y decidir cuándo actualizarlo. La cifra exacta depende del alcance y del entorno técnico, así que una estimación requiere información del proyecto.
+> Una sola señal no justifica un desarrollo. Primero pregunta si puedes eliminar el paso, cambiar la configuración o asignar un responsable.
 
-## Define un primer alcance que se pueda revisar
+## Haz la cuenta completa
 
-Si desarrollar parece razonable, evita convertir cada solicitud en un requisito para la primera versión. Describe el resultado que el equipo necesita observar y las reglas imprescindibles para alcanzarlo. Luego acuerda qué usuarios participarán en la revisión, qué sistemas deben conectarse y qué riesgos técnicos necesitan resolverse temprano.
+Compara el costo de tres años. Este es un ejemplo con cifras inventadas para mostrar el método:
 
-Un producto puede tomar distintas formas. A veces basta con un portal web para un proceso concreto; otras veces hacen falta aplicaciones Android o iOS, una plataforma SaaS o un sistema empresarial integrado con herramientas existentes. La opción adecuada depende de dónde trabajan las personas, cómo acceden a la información y quién mantendrá el producto.
+| Concepto                | Herramienta con licencia  | Sistema propio                  |
+| ----------------------- | ------------------------- | ------------------------------- |
+| Inicio                  | $5,000                    | $95,000                         |
+| Cada mes                | $6,000 por 12 usuarios    | $4,000 de alojamiento y soporte |
+| Total en 3 años         | $221,000                  | $239,000                        |
+| Si llegas a 24 usuarios | La mensualidad se duplica | La mensualidad puede mantenerse |
 
-Un proyecto a medida también necesita criterios para aprender después del lanzamiento. Por ejemplo, el equipo puede observar si los usuarios completan el flujo previsto, qué dudas aparecen y qué tareas siguen requiriendo trabajo manual. Esa información orienta las siguientes decisiones; no es una promesa de un resultado específico.
+Con 12 usuarios la diferencia es pequeña y la herramienta lista gana por rapidez. Si el equipo va a crecer, el resultado cambia. Haz el ejercicio con tus propios números.
 
-Cuy Coders cuenta con más de 10 años de experiencia creando software a medida para empresas internacionales. Podemos ayudarte a examinar el proceso, comparar opciones y definir un alcance que el equipo pueda evaluar.
+## Si decides desarrollar, empieza por una parte
 
-Si estás valorando una herramienta existente frente a una solución propia, [conversemos sobre tu caso](/es/contacto/).
+<ol class="flow">
+<li><b>1. Elige</b> El paso que más tiempo o dinero cuesta</li>
+<li><b>2. Prueba</b> Úsalo con unas cuantas personas</li>
+<li><b>3. Corrige</b> Ajusta lo que estorba en el trabajo diario</li>
+<li><b>4. Amplía</b> Agrega el siguiente módulo</li>
+</ol>
+
+Consulta las [opciones de sistemas a medida](/es/servicios/sistemas-a-medida/), con su alcance y plazo. Si no sabes qué camino te conviene, [cuéntanos cómo trabajas hoy](/es/contacto/?service=systems).

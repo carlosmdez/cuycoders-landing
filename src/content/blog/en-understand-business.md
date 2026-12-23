@@ -6,32 +6,53 @@ translationKey: understand-business
 published: 2026-10-08
 category: 'Software development'
 readTime: 3
+takeaways:
+  - 'The same request, “I need an app”, can have very different solutions.'
+  - 'Describing one real case clarifies more than a list of features.'
+  - 'Whatever isn’t essential can wait for the second version.'
 ---
 
-When a company asks for software, it often starts with a solution: a mobile app, a customer portal, or a platform that connects several systems. That first idea may not describe the underlying problem. Before choosing technology, it helps to understand what people are trying to do, what gets in their way, and what would change if the process worked better.
+Many conversations start with “I need an app.” When we ask what for, the answer changes the whole project.
 
-At Cuy Coders, we begin with that conversation. We want to learn how the business operates, who will use the product, what information they need, and where decisions happen. We also ask about exceptions: the cases someone handles by email, the tasks that depend on a spreadsheet, and the steps that exist because one current tool cannot communicate with another. Those details often define the actual work.
+## One request, three projects
 
-## Turning a need into a clear scope
+| What happens in the business            | What usually fits                      |
+| --------------------------------------- | -------------------------------------- |
+| Drivers confirm deliveries by phone     | A team app that works without signal   |
+| Customers call to ask about their order | A web portal with nothing to install   |
+| Three departments enter the same data   | An integration between current systems |
 
-A request like “we need an app” can mean different things. Perhaps a team needs to record work away from the office; maybe customers want to look up information without calling; or several departments may be entering the same data separately. Each problem points toward a different solution.
+That’s why we begin with the problem. Technology comes afterwards.
 
-That is why we organize what we learn before estimating an implementation. We identify users and their tasks, the information that comes in and goes out, the business rules, and dependencies on other systems. Then we separate what is essential to explore the idea from what can wait. The goal is a scope that explains what will be built and which practical decision it will support.
+## Tell us about one case, start to finish
 
-That definition can also reveal when new software is not the first step. Configuring an existing tool, changing a process, or building a small integration may address the need. If the problem does require a custom solution, we reach that conclusion through criteria the team can review.
+A list of features leaves out what matters. A real case shows it. Take a maintenance company:
 
-## Designing with the people who do the work
+<ol class="flow">
+<li><b>The customer calls</b> Someone writes the problem in a notebook</li>
+<li><b>It’s assigned</b> The technician gets a WhatsApp message</li>
+<li><b>It’s done</b> The photos stay on their phone</li>
+<li><b>It’s billed</b> The office waits three days for the details</li>
+</ol>
 
-A specification can look complete and still miss how a system is used during a busy day. Reviewing flows and screens with the people who will use them helps check whether the labels, steps, and decisions make sense to them. Design is not decoration for an idea; it helps surface questions while they are still inexpensive to resolve.
+That path already shows the problem: the information stays on the technician’s phone. A first version can solve just that.
 
-Next, we turn the agreed scope into manageable pieces of work. Depending on the project, that may mean a web application, an Android or iOS app, a SaaS product, an enterprise system, or an artificial intelligence integration. Technology follows the context: expected usage, existing systems, security needs, and the team's ability to operate the product.
+## Separate what’s essential
 
-## Learning while building
+| For the first version        | For later           |
+| ---------------------------- | ------------------- |
+| Record the visit with photos | Rate the technician |
+| Notify the office            | Reports by area     |
+| Check the customer’s history | Loyalty program     |
 
-Building a product does not remove the need to talk. Sharing progress lets the team review concrete behavior and correct assumptions. If a rule changes or a new case appears, we can consider its effect on scope and adjust the next step clearly.
+> A good question for deciding: if this feature doesn’t exist on day one, does work stop?
 
-As launch approaches, there are operational decisions too: who will administer the system, how incidents will be handled, and what information the team needs to use it. Agreeing on these responsibilities is part of thinking about the whole product, not just handing over code.
+## What to prepare for the first conversation
 
-Cuy Coders brings more than 10 years of experience building custom software for international companies. That experience helps us ask better questions and connect business needs with technical options; each organization still has its own context, priorities, and decisions.
+1. A recent case, with what went well and what went wrong.
+2. The people involved and what each one decides.
+3. The tools and spreadsheets you use today.
+4. The exceptions, such as an urgent order or a partial payment.
+5. What you want to notice within three months.
 
-If you are defining a problem that software might solve, we can talk through the process and options. [Tell us what you need](/en/contact/).
+We’ve been building software for more than 10 years, and this conversation is still where a project becomes clearest. [Tell us about your case](/en/contact/) or see [how we work](/en/about/).

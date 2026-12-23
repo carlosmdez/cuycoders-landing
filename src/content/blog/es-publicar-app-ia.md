@@ -6,6 +6,10 @@ translationKey: launch-ai-app
 published: 2026-12-22
 category: 'Publicación de apps'
 readTime: 5
+takeaways:
+  - 'Antes de compartir el enlace revisa claves, permisos, base de datos, direcciones locales y pagos.'
+  - 'Puedes alojarla donde la creaste, en la nube o con un servicio administrado.'
+  - 'En muchos casos no hace falta desarrollarla de nuevo.'
 ---
 
 Le describiste tu idea a una herramienta de IA y en una tarde tenías una app funcionando. Antes de que la usen tus clientes conviene resolver algunas dudas: dónde alojarla, cómo conectar tu dominio y cómo proteger los datos.
@@ -14,7 +18,12 @@ En muchos casos puedes publicarla sin desarrollarla de nuevo, pero es necesario 
 
 ## Vista previa y producción son cosas distintas
 
-La vista previa tiene un solo usuario: tú. Usa datos de prueba, corre en condiciones controladas y una interrupción no afecta a nadie. En producción entran varias personas al mismo tiempo, escriben datos que no esperabas y esperan que su información se conserve.
+|                  | Vista previa  | Producción               |
+| ---------------- | ------------- | ------------------------ |
+| Quién entra      | Solo tú       | Varias personas a la vez |
+| Datos            | De prueba     | De tus clientes          |
+| Si se interrumpe | Nadie lo nota | Se detiene tu servicio   |
+| Errores          | Los ves tú    | Los encuentra un cliente |
 
 Por eso una app puede verse terminada y fallar el primer día. Estos son los problemas que conviene revisar primero.
 
@@ -30,13 +39,21 @@ Por eso una app puede verse terminada y fallar el primer día. Estos son los pro
 
 **Los pagos y los correos.** Haz una compra completa en modo de prueba. Comprueba también qué ocurre si la tarjeta se rechaza y si los correos llegan a la bandeja de entrada.
 
+## ¿Conviene conservarla o hacerla de nuevo?
+
+| Conserva la app si                   | Hazla de nuevo si                                |
+| ------------------------------------ | ------------------------------------------------ |
+| La función principal ya funciona     | No puedes exportar el código                     |
+| Los datos están bien organizados     | Los datos no corresponden a lo que hoy necesitas |
+| Las fallas están en partes concretas | Cada corrección descompone otra parte            |
+
 ## Dónde alojar tu app
 
-Tienes tres caminos.
-
-1. **La plataforma donde la creaste.** Es lo más rápido. Revisa el costo mensual, los límites y si puedes exportar tu código y tus datos.
-2. **Un servicio en la nube que configuras tú.** Te da más control. A cambio, debes administrar las variables, la base de datos, los respaldos y una factura que puede cambiar con el uso.
-3. **Un alojamiento administrado.** Pagas una mensualidad fija y otra persona se ocupa del servidor. Tiene sentido si la app es parte de tu negocio y no quieres aprender a administrarlo.
+| Opción           | Ventaja          | Qué debes atender                      | Conviene para    |
+| ---------------- | ---------------- | -------------------------------------- | ---------------- |
+| Donde la creaste | Es lo más rápido | Límites y exportación de datos         | Pruebas          |
+| Nube propia      | Más control      | Servidor, respaldos y factura variable | Equipos técnicos |
+| Administrado     | Mensualidad fija | Elegir bien al proveedor               | Apps de negocio  |
 
 Para una prueba entre amigos, el primero suele bastar. Si vas a cobrar o a guardar datos de clientes, piensa quién va a responder cuando algo falle.
 

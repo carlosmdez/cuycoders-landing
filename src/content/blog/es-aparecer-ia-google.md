@@ -6,6 +6,10 @@ translationKey: google-ai-search
 published: 2026-12-22
 category: 'Páginas web'
 readTime: 4
+takeaways:
+  - 'Para Google, prepararse para la IA sigue siendo SEO.'
+  - 'Ayuda contar algo que solo tú sabes, con casos, fotos y precios reales.'
+  - 'Nadie puede garantizarte un lugar en las respuestas.'
 ---
 
 Muchas búsquedas en Google ya muestran una respuesta redactada con IA antes de los enlaces. Con ellas llegaron servicios que prometen colocar tu negocio ahí. Antes de contratar uno, conviene leer lo que dice la propia Google en su [guía para sitios web](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), que consultamos en diciembre de 2026.
@@ -18,7 +22,13 @@ La guía también aclara que cumplir con todo no garantiza que una página se mu
 
 ## Lo que sí ayuda
 
-**Contar algo que solo tú sabes.** Google distingue entre el contenido que cualquiera podría escribir y el que nace de la experiencia. Un artículo llamado "Cinco consejos para elegir piso" compite con miles. Explicar por qué cambiaste el piso de una cocina a los seis meses, con fotos y costos, es difícil de copiar.
+**Contar algo que solo tú sabes.** Google distingue entre el contenido que cualquiera podría escribir y el que nace de la experiencia. Compara estos títulos:
+
+| Lo puede escribir cualquiera    | Solo lo puede escribir tu negocio                            |
+| ------------------------------- | ------------------------------------------------------------ |
+| Cinco consejos para elegir piso | Por qué cambiamos el piso de esta cocina a los seis meses    |
+| Beneficios de ir al dentista    | Qué sentirás en cada cita de una ortodoncia, semana a semana |
+| Cómo organizar una boda         | Cuánto costó una boda de 80 personas, partida por partida    |
 
 **Mantener los datos al día.** Revisa precios, horarios y servicios. Si tu página tiene un error, la respuesta puede repetirlo.
 
@@ -32,21 +42,24 @@ La guía también aclara que cumplir con todo no garantiza que una página se mu
 
 La misma guía enumera prácticas que no hacen falta para Google:
 
-- Crear un archivo `llms.txt` u otros archivos especiales para IA.
-- Dividir tus textos en fragmentos muy pequeños.
-- Reescribir tus páginas con un estilo pensado para máquinas.
-- Conseguir menciones artificiales en otros sitios.
-- Agregar datos estructurados especiales. Los habituales siguen siendo útiles, pero no son un requisito.
+| Te pueden ofrecer                      | Lo que dice Google                              |
+| -------------------------------------- | ----------------------------------------------- |
+| Un archivo `llms.txt`                  | Su buscador lo ignora                           |
+| Dividir textos en fragmentos           | No es un requisito                              |
+| Reescribir para máquinas               | Entiende sinónimos y el sentido general         |
+| Menciones artificiales en otros sitios | Ayudan menos de lo que parece                   |
+| Datos estructurados especiales         | No existen; los habituales siguen siendo útiles |
 
 Crear decenas de páginas casi iguales para cubrir cada búsqueda posible puede incluso ir contra sus políticas de spam.
 
 ## Por dónde empezar
 
-1. Haz una lista de las diez preguntas que más te hacen tus clientes.
-2. Responde cada una con un caso, una foto o un precio real.
-3. Dedica una página a cada servicio, con lo que incluye y para quién es.
-4. Actualiza tu perfil de Google Business.
-5. Revisa Search Console una vez al mes.
+<ol class="flow">
+<li><b>Semana 1</b> Anota las diez preguntas que más te hacen tus clientes</li>
+<li><b>Semanas 2 y 3</b> Responde cada una con un caso, una foto o un precio real</li>
+<li><b>Semana 4</b> Actualiza tus páginas de servicio y tu perfil de Google Business</li>
+<li><b>Cada mes</b> Revisa Search Console</li>
+</ol>
 
 Estas recomendaciones son de Google y se refieren a su buscador. Otros asistentes de IA pueden funcionar de otra manera.
 

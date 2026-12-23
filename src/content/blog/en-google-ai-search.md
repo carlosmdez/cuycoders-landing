@@ -6,6 +6,10 @@ translationKey: google-ai-search
 published: 2026-12-22
 category: 'Websites'
 readTime: 4
+takeaways:
+  - 'For Google, preparing for AI is still SEO.'
+  - 'It helps to share something only you know, with real cases, photos and prices.'
+  - 'Nobody can guarantee you a place in the answers.'
 ---
 
 Many Google searches now show an AI-written answer above the links. With them came services that promise to place your business there. Before you hire one, read what Google itself says in its [guide for website owners](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), which we checked in December 2026.
@@ -18,7 +22,13 @@ The guide also says that meeting every requirement doesn’t guarantee a page wi
 
 ## What does help
 
-**Share something only you know.** Google separates content anyone could write from content that comes from experience. An article called “Five tips for choosing a floor” competes with thousands. Explaining why you replaced a kitchen floor after six months, with photos and costs, is hard to copy.
+**Share something only you know.** Google separates content anyone could write from content that comes from experience. Compare these titles:
+
+| Anyone could write it            | Only your business could write it                        |
+| -------------------------------- | -------------------------------------------------------- |
+| Five tips for choosing a floor   | Why we replaced this kitchen floor after six months      |
+| Benefits of visiting the dentist | What you’ll feel at each orthodontic visit, week by week |
+| How to plan a wedding            | What an 80-guest wedding cost, item by item              |
 
 **Keep your facts current.** Check prices, hours and services. If your page has a mistake, the answer may repeat it.
 
@@ -32,21 +42,24 @@ The guide also says that meeting every requirement doesn’t guarantee a page wi
 
 The same guide lists practices Google doesn’t need:
 
-- Creating an `llms.txt` file or other special files for AI.
-- Breaking your text into tiny pieces.
-- Rewriting your pages in a style meant for machines.
-- Seeking artificial mentions on other sites.
-- Adding special structured data. The usual kind is still useful, but it isn’t required.
+| You may be offered                 | What Google says                              |
+| ---------------------------------- | --------------------------------------------- |
+| An `llms.txt` file                 | Its search engine ignores it                  |
+| Breaking text into pieces          | It isn’t required                             |
+| Rewriting for machines             | It understands synonyms and general meaning   |
+| Artificial mentions on other sites | They help less than they seem to              |
+| Special structured data            | There is none; the usual kind is still useful |
 
 Creating dozens of near-identical pages to cover every possible search can even violate its spam policies.
 
 ## Where to start
 
-1. List the ten questions customers ask you most.
-2. Answer each one with a real case, photo or price.
-3. Give each service its own page, with what it includes and who it’s for.
-4. Update your Google Business Profile.
-5. Check Search Console once a month.
+<ol class="flow">
+<li><b>Week 1</b> Write down the ten questions customers ask most</li>
+<li><b>Weeks 2 and 3</b> Answer each with a real case, photo or price</li>
+<li><b>Week 4</b> Update your service pages and Google Business Profile</li>
+<li><b>Every month</b> Check Search Console</li>
+</ol>
 
 These recommendations come from Google and apply to its search engine. Other AI assistants may work differently.
 

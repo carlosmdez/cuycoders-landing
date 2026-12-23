@@ -6,9 +6,13 @@ translationKey: privacy-notice
 published: 2026-12-22
 category: 'Datos personales'
 readTime: 4
+takeaways:
+  - 'Si solicitas un correo o un teléfono, necesitas un aviso de privacidad.'
+  - 'Junto al formulario va una versión breve con enlace al aviso completo.'
+  - 'Los datos financieros y sensibles exigen consentimiento expreso.'
 ---
 
-Si tu página tiene un formulario o tu app pide un correo, estás recabando datos personales. En México eso te obliga a informar qué harás con ellos, aunque tu negocio sea pequeño. Este resumen se basa en el [texto vigente de la ley](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) y no sustituye la asesoría de un especialista.
+Si tu página tiene un formulario o tu app solicita un correo, estás recabando datos personales. En México eso te obliga a informar qué harás con ellos, aunque tu negocio sea pequeño. Este resumen se basa en el [texto vigente de la ley](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) y no sustituye la asesoría de un especialista.
 
 ## Qué ley aplica
 
@@ -16,37 +20,46 @@ La Ley Federal de Protección de Datos Personales en Posesión de los Particular
 
 ## Qué debe incluir el aviso
 
-El artículo 15 pide al menos lo siguiente:
+El artículo 15 exige al menos lo siguiente:
 
-1. Quién es responsable de los datos y su domicilio.
-2. Qué datos recabas y cuáles son sensibles.
-3. Para qué los usas, y qué usos requieren consentimiento.
-4. Cómo puede la persona limitar su uso o divulgación.
-5. Cómo puede consultar, corregir o eliminar sus datos, u oponerse a su uso. Son los llamados derechos ARCO.
-6. Cómo avisarás si el aviso cambia.
+| Punto                      | Ejemplo para un consultorio                               | ¿Va en la versión breve? |
+| -------------------------- | --------------------------------------------------------- | ------------------------ |
+| Responsable y domicilio    | Nombre y dirección del consultorio                        | Sí                       |
+| Datos que recabas          | Nombre, teléfono y, como dato sensible, padecimientos     | Sí                       |
+| Para qué los usas          | Agendar citas; enviar promociones requiere consentimiento | Sí                       |
+| Cómo limitar su uso        | Un correo para dejar de recibir promociones               | Sí                       |
+| Cómo ejercer derechos ARCO | Un correo para consultar, corregir, eliminar u oponerse   | No                       |
+| Cómo avisarás de cambios   | Publicación en la página                                  | No                       |
 
 También debe explicar cómo retirar el consentimiento.
 
 ## Dónde colocarlo
 
-Cuando los datos llegan por un medio electrónico, el artículo 16 pide mostrar una versión simplificada con los primeros cuatro puntos y señalar dónde se consulta el aviso completo.
+Cuando los datos llegan por un medio electrónico, el artículo 16 exige mostrar una versión simplificada con los primeros cuatro puntos y señalar dónde se consulta el aviso completo.
 
 En la práctica puedes poner un texto breve junto al botón de enviar, con un enlace al aviso integral. Agrega ese mismo enlace al pie de tu página y a la pantalla de registro de tu app.
 
 ## Cuándo basta con informar
 
-Por regla general, el consentimiento puede ser tácito. Se entiende así cuando la persona tuvo acceso al aviso y no se opuso.
+| Tipo de dato             | Ejemplo                   | Consentimiento                                         |
+| ------------------------ | ------------------------- | ------------------------------------------------------ |
+| General                  | Nombre, correo o teléfono | Puede ser tácito si tuvo acceso al aviso y no se opuso |
+| Financiero o patrimonial | Ingresos o cuentas        | Expreso                                                |
+| Sensible                 | Salud                     | Expreso y por escrito, con firma u otra autenticación  |
 
-Hay dos casos con mayor exigencia, salvo las excepciones de la propia ley:
-
-- **Datos financieros o patrimoniales.** Requieren consentimiento expreso.
-- **Datos sensibles, como los de salud.** Requieren consentimiento expreso y por escrito, con firma u otro mecanismo de autenticación.
+La ley prevé excepciones, por ejemplo cuando el dato es necesario para cumplir un contrato con la persona.
 
 La forma más sencilla de cumplir es pedir menos. Si no necesitas la fecha de nacimiento para dar el servicio, quita ese campo.
 
 ## Qué necesita tu software
 
-- **Una forma de atender solicitudes.** Tienes hasta 20 días para responder una solicitud ARCO y 15 más para aplicarla. Tu sistema debe permitir encontrar, corregir y borrar los datos de una persona.
+<div class="stats">
+<p><b>20 días</b> para responder una solicitud ARCO</p>
+<p><b>15 días</b> más para aplicarla</p>
+<p><b>De inmediato</b> se informa una vulneración que afecte de forma significativa</p>
+</div>
+
+- **Una forma de atender solicitudes.** Tu sistema debe permitir encontrar, corregir y borrar los datos de una persona.
 - **Accesos por persona.** Así sabes quién puede consultar la información.
 - **Un plan ante incidentes.** Si una falla de seguridad afecta de forma significativa a las personas, debes informarles de inmediato.
 

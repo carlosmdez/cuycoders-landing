@@ -6,6 +6,10 @@ translationKey: privacy-notice
 published: 2026-12-22
 category: 'Personal data'
 readTime: 4
+takeaways:
+  - 'If you ask for an email or phone number, you need a privacy notice.'
+  - 'A short version goes next to the form, with a link to the full notice.'
+  - 'Financial and sensitive data require express consent.'
 ---
 
 If your website has a form or your app asks for an email address, you are collecting personal data. In Mexico that means you must explain what you will do with it, even if your business is small. This summary is based on the [current text of the law](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf), in Spanish, and doesn’t replace professional legal advice.
@@ -18,12 +22,16 @@ The Federal Law on Protection of Personal Data Held by Private Parties was publi
 
 Article 15 asks for at least the following:
 
-1. Who is responsible for the data and their address.
-2. Which data you collect and which of it is sensitive.
-3. What you use it for, and which uses require consent.
-4. How people can limit its use or disclosure.
-5. How they can access, correct or delete their data, or object to its use. In Mexico these are called ARCO rights.
-6. How you will announce changes to the notice.
+| Point                          | Example for a clinic                                  | In the short version? |
+| ------------------------------ | ----------------------------------------------------- | --------------------- |
+| Who is responsible and address | Clinic name and address                               | Yes                   |
+| Data you collect               | Name, phone and, as sensitive data, conditions        | Yes                   |
+| What you use it for            | Booking visits; sending offers requires consent       | Yes                   |
+| How to limit its use           | An email address to stop receiving offers             | Yes                   |
+| How to exercise ARCO rights    | An email address to access, correct, delete or object | No                    |
+| How you’ll announce changes    | A notice on the website                               | No                    |
+
+In Mexico, access, correction, deletion and objection are called ARCO rights.
 
 It must also explain how to withdraw consent.
 
@@ -35,18 +43,25 @@ In practice, you can place a short text next to the submit button with a link to
 
 ## When informing is enough
 
-As a general rule, consent can be tacit. That applies when the person had access to the notice and didn’t object.
+| Type of data          | Example              | Consent                                                               |
+| --------------------- | -------------------- | --------------------------------------------------------------------- |
+| General               | Name, email or phone | Can be tacit if the person had access to the notice and didn’t object |
+| Financial or property | Income or accounts   | Express                                                               |
+| Sensitive             | Health               | Express and written, with a signature or other authentication         |
 
-Two cases ask for more, apart from the exceptions in the law:
-
-- **Financial or property data.** Requires express consent.
-- **Sensitive data, such as health information.** Requires express written consent, with a signature or another authentication method.
+The law has exceptions, for example when the data is needed to fulfill a contract with the person.
 
 The simplest way to comply is to ask for less. If you don’t need a date of birth to provide the service, remove that field.
 
 ## What your software needs
 
-- **A way to handle requests.** You have up to 20 days to answer an ARCO request and 15 more to apply it. Your system must let you find, correct and delete one person’s data.
+<div class="stats">
+<p><b>20 days</b> to answer an ARCO request</p>
+<p><b>15 days</b> more to apply it</p>
+<p><b>Immediately</b> is when you report a breach that significantly affects people</p>
+</div>
+
+- **A way to handle requests.** Your system must let you find, correct and delete one person’s data.
 - **Individual access.** That way you know who can view the information.
 - **A plan for incidents.** If a security failure significantly affects people, you must inform them immediately.
 

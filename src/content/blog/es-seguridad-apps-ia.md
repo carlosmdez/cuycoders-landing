@@ -6,11 +6,21 @@ translationKey: ai-app-security
 published: 2026-12-22
 category: 'Inteligencia artificial'
 readTime: 4
+takeaways:
+  - 'Una app puede funcionar bien y dejar datos a la vista.'
+  - 'Con dos cuentas de prueba puedes detectar una de las fallas más serias.'
+  - 'Si aparece una clave secreta, reemplázala. Borrarla no basta.'
 ---
 
 Una app creada con IA puede verse terminada y tener la base de datos abierta. Quien la usa no nota nada, porque las pantallas funcionan. Estas investigaciones muestran con qué frecuencia ocurre y qué puedes revisar en la tuya.
 
 ## Lo que se ha encontrado
+
+<div class="stats">
+<p><b>45 %</b> de las muestras de código no pasó las pruebas de Veracode</p>
+<p><b>400+</b> claves expuestas en el estudio de Escape</p>
+<p><b>175</b> casos de datos personales visibles en ese mismo estudio</p>
+</div>
 
 **Casi la mitad del código evaluado tenía fallas.** Veracode probó más de 100 modelos de IA en 2025 y reportó que [el 45 % de las muestras no pasó las pruebas de seguridad](https://www.veracode.com/blog/genai-code-security-report/). También observó que los modelos más nuevos escribían código que funcionaba mejor, pero no más seguro.
 
@@ -24,16 +34,24 @@ Veracode y Escape venden productos de seguridad, así que toma sus cifras como u
 
 Hazlas solo en tu propia app y con cuentas de prueba.
 
-1. **Crea dos usuarios.** Guarda algo con el primero y busca esa información con el segundo. No debería aparecer.
-2. **Cambia el número en la dirección.** Si ves algo como `/pedidos/15`, prueba con `/pedidos/14`. Debería negarte el acceso si no es tuyo.
-3. **Cierra la sesión y abre un enlace interno.** Debería llevarte al inicio de sesión.
-4. **Busca claves en el navegador.** Abre las herramientas de desarrollador y busca palabras como `secret` o `service_role` en los archivos de la página. Algunas claves son públicas por diseño, pero las secretas nunca deben estar ahí.
-5. **Pregunta por los respaldos.** Averigua dónde se guardan y cuándo se restauró uno por última vez.
+| Prueba       | Qué hacer                                                    | Resultado correcto           |
+| ------------ | ------------------------------------------------------------ | ---------------------------- |
+| Dos usuarios | Guarda algo con uno y búscalo con el otro                    | No aparece                   |
+| Dirección    | Cambia `/pedidos/15` por `/pedidos/14`                       | Acceso negado si no es tuyo  |
+| Sin sesión   | Cierra sesión y abre un enlace interno                       | Te lleva al inicio de sesión |
+| Claves       | Busca `secret` o `service_role` en los archivos de la página | Ninguna clave secreta        |
+| Respaldos    | Pregunta cuándo se restauró uno                              | Hay una fecha reciente       |
+
+> Algunas claves son públicas por diseño. Las secretas nunca deben llegar al navegador.
 
 ## Si algo falla
 
-Primero reemplaza cualquier clave secreta que haya quedado visible. Borrarla del código no basta, porque alguien pudo copiarla. Después corrige los permisos en la base de datos, además de los de la pantalla.
+<ol class="flow">
+<li><b>1. Reemplaza</b> Cambia toda clave secreta que haya quedado visible</li>
+<li><b>2. Corrige</b> Ajusta los permisos en la base de datos y en la pantalla</li>
+<li><b>3. Repite</b> Haz otra vez las cinco pruebas</li>
+</ol>
 
-Puedes pedirle a la misma herramienta de IA que lo arregle. Repite después las cinco pruebas, porque una corrección puede abrir otro problema.
+Puedes pedirle a la misma herramienta de IA que lo arregle. Repite las pruebas de todos modos, porque una corrección puede abrir otro problema.
 
 Si tu app cobra o guarda datos de otras personas, conviene que alguien más la revise. En Cuy Coders hacemos [una revisión con informe y presupuesto](/es/publicar-app-ia/) antes de publicar. También puedes leer [cómo publicar tu app paso a paso](/es/blog/es-publicar-app-ia/).

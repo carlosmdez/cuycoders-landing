@@ -6,30 +6,54 @@ translationKey: custom-software
 published: 2026-10-08
 category: 'Software strategy'
 readTime: 3
+takeaways:
+  - 'If an existing tool covers your process, start there.'
+  - 'Custom development makes sense when your way of working doesn’t fit what exists.'
+  - 'Compare the cost over several years instead of the starting price alone.'
 ---
 
-Custom software may fit a business better than a general-purpose tool. It also requires decisions about scope, investment, and ongoing operation. The useful question is not whether a custom solution can include more features, but whether it addresses a need important enough that current alternatives leave unmet.
+A workshop takes orders on WhatsApp, copies them into a spreadsheet and types them again into its invoicing system. Does it need custom software? Maybe not. Connecting two tools could be enough. This guide helps you tell one case from the other.
 
-A ready-made tool is often a good starting point when the process is common, configuration is sufficient, and the team can work within its limits. It can also help you learn how a process behaves before committing to development. Check recurring costs, ways to export information, available integrations, and rules you cannot change.
+## Three possible paths
 
-By contrast, a custom solution may make sense when a significant part of the operation depends on manual steps, a workflow needs specific rules, or several systems keep separate versions of information. These signs deserve analysis; on their own, they do not prove that software should be built. First, understand how much they matter to the business and what alternatives are available.
+|              | Ready-made tool               | Integration                        | Custom software                  |
+| ------------ | ----------------------------- | ---------------------------------- | -------------------------------- |
+| Fits when    | Your process is common        | Your systems work but don’t talk   | Your rules fit no existing tool  |
+| You start in | Days                          | Weeks                              | Weeks or months                  |
+| You pay      | A monthly fee, often per user | Development and support            | Development, hosting and support |
+| Main limit   | You adapt to it               | Depends on what each system allows | Someone must maintain it         |
 
-## Evaluate the process, not only the feature list
+You can also combine them. For example, you keep your invoicing system and build only the portal where customers check their orders.
 
-Start by describing one complete task. Who begins it? What information is needed? Who reviews it? What happens if information is missing, a condition changes, or someone rejects a request? Mapping the current process often reveals invisible work: entering the same information again, chasing approvals, or searching several sources for the right answer.
+## Signs you’ve outgrown what you use
 
-Then identify which part needs to change. Perhaps the issue can be resolved by adjusting permissions, connecting tools, or agreeing on an owner. If the team can remove unnecessary steps without building an application, compare that option with custom development.
+- Two people enter the same data in different places.
+- There’s a spreadsheet only one person understands.
+- You pay for licenses with features nobody uses.
+- Customers call to ask something they could look up.
 
-Consider the full cost of each path as well. A useful comparison includes licenses, implementation, data migration, integrations, training, support, and future changes. For custom software, the initial budget is only one part: someone will need to manage access, respond to issues, and decide when to update it. Exact costs depend on scope and the technical environment, so an estimate needs project information.
+> One sign alone doesn’t justify development. First ask whether you can remove the step, change the settings or assign an owner.
 
-## Define a first scope the team can review
+## Do the full math
 
-If building looks reasonable, avoid turning every request into a first-release requirement. Describe the outcome the team needs to see and the essential rules for reaching it. Then agree on which users will review it, which systems must connect, and which technical risks need early attention.
+Compare three years of costs. This example uses made-up figures, in Mexican pesos, to show the method:
 
-A product can take different forms. Sometimes a web portal for one process is enough; in other cases, a team may need Android or iOS apps, a SaaS platform, or an enterprise system connected to existing tools. The right option depends on where people work, how they access information, and who will maintain the product.
+| Item                  | Licensed tool           | Your own system                   |
+| --------------------- | ----------------------- | --------------------------------- |
+| Start                 | $5,000                  | $95,000                           |
+| Every month           | $6,000 for 12 users     | $4,000 for hosting and support    |
+| 3-year total          | $221,000                | $239,000                          |
+| If you reach 24 users | The monthly fee doubles | The monthly fee may stay the same |
 
-A custom project also needs ways to learn after launch. For example, the team can observe whether users complete the intended flow, which questions come up, and which tasks still require manual work. That information can guide later decisions; it is not a promise of a particular result.
+With 12 users the difference is small, and the ready-made tool wins on speed. If the team will grow, the result changes. Run the exercise with your own numbers.
 
-Cuy Coders has more than 10 years of experience building custom software for international companies. We can help examine the process, compare options, and define a scope the team can evaluate.
+## If you decide to build, start with one part
 
-If you are weighing an existing tool against a custom solution, [let's talk about your case](/en/contact/).
+<ol class="flow">
+<li><b>1. Choose</b> The step that costs the most time or money</li>
+<li><b>2. Test</b> Use it with a few people</li>
+<li><b>3. Fix</b> Adjust what gets in the way of daily work</li>
+<li><b>4. Expand</b> Add the next module</li>
+</ol>
+
+See the [custom system options](/en/services/custom-software/), with scope and timeline. If you’re not sure which path fits, [tell us how you work today](/en/contact/?service=systems).

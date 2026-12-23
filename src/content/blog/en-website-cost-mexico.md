@@ -6,33 +6,54 @@ translationKey: website-cost
 published: 2026-12-22
 category: 'Pricing'
 readTime: 4
+takeaways:
+  - 'A landing page usually costs $6,000 to $45,000 MXN and a full website starts around $8,000.'
+  - 'Content, design, connections and editing drive the price.'
+  - 'Compare the cost of the whole first year instead of development alone.'
 ---
 
 You can find websites in Mexico for two thousand pesos and quotes above one hundred thousand. Both can be reasonable, because they describe different work. This guide helps you see what you’re comparing.
 
 ## Published price ranges in Mexico
 
-We checked prices published by Mexican providers in December 2026. These come from companies that sell the service, so treat them as references. Many exclude VAT.
+In December 2026 we reviewed prices published by several Mexican providers. They are commercial references, not official rates, and many exclude VAT. All figures are in Mexican pesos.
 
-- **Landing page.** [Nebugrama](https://www.nebugrama.com/blog/cuanto-cuesta-landing-page-mexico) puts the typical range at $6,000 to $45,000 MXN, depending on design and integrations. [BastianSoft](https://bastiansoft.com/blog/precios-paginas-web-mexico-2026) lists its own from $5,990 plus VAT.
-- **Full website.** Nebugrama estimates $25,000 to $150,000 MXN or more. BastianSoft sells packages from $7,990 to $24,990 plus VAT.
-- **Mobile app.** [Nebugrama’s app guide](https://www.nebugrama.com/blog/cuanto-cuesta-app-movil-mexico) places projects between $80,000 and $800,000 MXN, and higher for complex platforms.
+<div class="ranges" role="group" aria-label="Price ranges in Mexican pesos">
+<p style="--from:3%;--to:22.5%"><b>Landing page</b> <span>$6,000 to $45,000</span></p>
+<p style="--from:4%;--to:75%"><b>Full website</b> <span>$8,000 to $150,000 or more</span></p>
+<p style="--from:40%;--to:100%"><b>Mobile app</b> <span>$80,000 to $800,000 or more</span></p>
+</div>
 
-At Cuy Coders, a landing page starts at $9,900 MXN and a website with up to five pages at $16,900 MXN, taxes included. See [all website options](/en/services/websites/).
+The chart stops at $200,000. Complex apps go beyond that figure.
+
+| What you need              | With us, from | Estimated time |
+| -------------------------- | ------------- | -------------- |
+| Landing page               | $9,900        | 1 to 2 weeks   |
+| Website with up to 5 pages | $16,900       | 2 to 4 weeks   |
+| Website you can edit       | $29,000       | 4 to 6 weeks   |
+| First version of an app    | $79,000       | 6 to 10 weeks  |
+
+These prices include taxes. See [what each option includes](/en/services/websites/).
 
 ## What raises the price
 
-**The amount of content.** Every page needs copy, images and review. Having that material ready reduces the work.
-
-**Design.** Adapting a template takes less time than designing from scratch for your brand.
-
-**Connections.** Taking payments, booking appointments or sending leads to a CRM means setting up and testing each service.
-
-**Editing.** Publishing articles or changing prices yourself requires an editor and someone to show you how it works.
+| Factor      | Costs less               | Costs more                   |
+| ----------- | ------------------------ | ---------------------------- |
+| Content     | You have copy and photos | They need to be produced     |
+| Design      | A template is adapted    | It’s designed for your brand |
+| Connections | Form and WhatsApp        | Payments, bookings or CRM    |
+| Editing     | We make the changes      | Your own editor and training |
 
 ## Costs that arrive later
 
-Ask about the domain, hosting, email and maintenance. They can look small next to the initial cost, but you pay them every month or year. Ask for them separately so you can compare the whole first year instead of development alone.
+They look small next to the initial cost, but they repeat. Ask for them separately in the quote.
+
+| Cost        | How often         | What to confirm                     |
+| ----------- | ----------------- | ----------------------------------- |
+| Domain      | Yearly            | It’s registered in your name        |
+| Hosting     | Monthly or yearly | Backups and limits                  |
+| Email       | Monthly or yearly | How many accounts are included      |
+| Maintenance | Monthly, optional | How many hours of changes it covers |
 
 ## What to ask before you pay
 
@@ -47,6 +68,11 @@ Get the answers in writing. A higher quote can cost less overall if it includes 
 
 ## Which one do you need?
 
-If you’re promoting a single service, start with a landing page. If customers look for several services, give each one its own page. If you’re still testing your idea, spend little, see whether customers arrive and improve from there.
+| Your situation                      | Start with                               |
+| ----------------------------------- | ---------------------------------------- |
+| You’re promoting one service        | A landing page                           |
+| Customers look for several services | A site with a page for each one          |
+| You publish or change prices often  | A site you can edit                      |
+| You’re still testing your idea      | The simplest option, and measure results |
 
 Want a figure for your project? [Tell us what you need](/en/contact/?service=web) and we’ll send a written proposal.
