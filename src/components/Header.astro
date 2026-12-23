@@ -11,8 +11,44 @@ const { locale, alternatePath = `/${locale === 'es' ? 'en' : 'es'}/` } =
   Astro.props;
 const c = getCopy(locale);
 const links = routes(locale);
-const nav = navigation(locale);
 const es = locale === 'es';
+const home = es ? 'Inicio' : 'Home';
+// Publishing and hosting live under Services, so the bar keeps five entries.
+const inServices = [links.launch, links.hosting];
+const [services, ...rest] = navigation(locale);
+const pages = rest.filter((item) => !inServices.includes(item.href));
+const groups = [
+  {
+    title: es ? 'Desarrollo a la medida' : 'Custom development',
+    items: catalog(locale).map((s) => ({
+      label: s.name,
+      href: s.href,
+      hint: s.hint,
+    })),
+  },
+  {
+    title: es ? 'Tu app en línea' : 'Your app online',
+    items: [
+      {
+        label: es ? 'Publicar una app creada con IA' : 'Launch an AI-built app',
+        href: links.launch,
+        hint: es
+          ? 'Revisión, dominio y base de datos'
+          : 'Review, domain and database',
+      },
+      {
+        label: es ? 'Alojamiento' : 'Hosting',
+        href: links.hosting,
+        hint: es
+          ? 'Servidor con mantenimiento incluido'
+          : 'Server with maintenance included',
+      },
+    ],
+  },
+];
+const within = groups.some((group) =>
+  group.items.some((item) => item.href === Astro.url.pathname),
+);
 const active = (href: string) =>
   Astro.url.pathname === href ? 'page' : undefined;
 ---
@@ -23,31 +59,43 @@ const active = (href: string) =>
     class="desktop-nav"
     aria-label={locale === 'es' ? 'Navegación principal' : 'Main navigation'}
   >
+    <a href={links.home} aria-current={active(links.home)}>
+      {home}
+    </a>
     <div class="service-nav">
-      <a href={links.services} aria-current={active(links.services)}>
-        {nav[0].label}
+      <a
+        href={links.services}
+        aria-current={active(links.services)}
+        class:list={{ within }}
+      >
+        {services.label}
       </a>
       <details class="service-menu">
-        <summary
-          aria-label={es ? 'Categorías de servicios' : 'Service categories'}
-        >
+        <summary aria-label={es ? 'Ver los servicios' : 'Browse services'}>
           <ChevronDown size={16} />
         </summary>
         <div class="flyout">
-          {catalog(locale).map((s) => (
-            <a href={s.href} aria-current={active(s.href)}>
-              {s.name}
-              <ArrowUpRight size={16} />
-            </a>
+          {groups.map((group) => (
+            <div>
+              <p>{group.title}</p>
+              {group.items.map((item) => (
+                <a href={item.href} aria-current={active(item.href)}>
+                  {item.label}
+                  <small>{item.hint}</small>
+                </a>
+              ))}
+            </div>
           ))}
-          <a href={links.services}>
-            {es ? 'Todos los servicios' : 'All services'}{' '}
+          <a class="all" href={links.services}>
+            {es
+              ? 'Comparar servicios y precios'
+              : 'Compare services and pricing'}
             <ArrowUpRight size={16} />
           </a>
         </div>
       </details>
     </div>
-    {nav.slice(1, -1).map((n) => (
+    {pages.slice(0, -1).map((n) => (
       <a href={n.href} aria-current={active(n.href)}>
         {n.label}
       </a>
@@ -80,13 +128,23 @@ const active = (href: string) =>
       <Menu size={24} />
     </summary>
     <nav aria-label={c.common.menu}>
-      <a href={links.services}>{nav[0].label}</a>
-      {catalog(locale).map((s) => (
-        <a class="sub" href={s.href} aria-current={active(s.href)}>
-          {s.name}
-        </a>
+      <a href={links.home} aria-current={active(links.home)}>
+        {home}
+      </a>
+      <a href={links.services} aria-current={active(links.services)}>
+        {services.label}
+      </a>
+      {groups.map((group) => (
+        <div class="group">
+          <p>{group.title}</p>
+          {group.items.map((item) => (
+            <a href={item.href} aria-current={active(item.href)}>
+              {item.label}
+            </a>
+          ))}
+        </div>
       ))}
-      {nav.slice(1).map((n) => (
+      {pages.map((n) => (
         <a href={n.href} aria-current={active(n.href)}>
           {n.label}
         </a>
@@ -150,25 +208,50 @@ const active = (href: string) =>
   .flyout {
     position: absolute;
     z-index: 40;
-    top: 100%;
-    left: -18px;
-    width: 270px;
-    padding: 10px;
+    top: calc(100% + 8px);
+    left: -140px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    width: 600px;
+    padding: 18px;
     background: var(--paper-raised);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 18px;
     box-shadow: 0 16px 36px -16px #30241e38;
   }
+  .flyout p {
+    padding: 4px 12px 8px;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
   .flyout a {
-    padding: 12px;
-    justify-content: space-between;
-    border-radius: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    line-height: 1.35;
+  }
+  .flyout div a {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .flyout small {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--muted);
   }
   .flyout a:hover {
-    background: var(--paper);
+    background: var(--tint-sand);
   }
-  .flyout a:last-child {
-    border-top: 1px solid var(--line);
+  .flyout .all {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-block: 14px;
+    background: var(--tint-sand);
+    color: var(--accent-hover);
+  }
+  .within {
     color: var(--accent-hover);
   }
   [aria-current='page'] {
@@ -179,10 +262,23 @@ const active = (href: string) =>
     max-height: calc(100dvh - 105px);
     overflow: auto;
   }
-  .mobile-menu .sub {
-    font-size: 14px;
-    padding-left: 32px;
-    color: var(--muted);
+  .mobile-menu .group {
+    margin: 2px 0 8px 16px;
+    padding-left: 4px;
+    border-left: 1px solid var(--line);
+  }
+  .mobile-menu .group p {
+    padding: 6px 12px 2px;
+    font-size: var(--text-sm);
+  }
+  .mobile-menu .group a {
+    padding: 8px 12px;
+    font-size: var(--text-button);
+  }
+  @media (max-width: 1000px) {
+    .flyout {
+      left: -220px;
+    }
   }
   @media (max-width: 800px) {
     .desktop-nav {

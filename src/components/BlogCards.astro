@@ -1,5 +1,6 @@
 ---
-import { ArrowUpRight, ArrowRight, Brain } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import BlogCover from './BlogCover.astro';
 import type { CollectionEntry } from 'astro:content';
 import { getCopy, type Locale } from '../i18n/content';
 interface Props {
@@ -9,13 +10,6 @@ interface Props {
 }
 const { locale, posts, standalone = false } = Astro.props;
 const c = getCopy(locale);
-// Cover illustration by article identity: 0 sage/custom software, 1 peach/business discovery, 2 lilac/AI.
-const coverByKey: Record<string, number> = {
-  'custom-software': 0,
-  'purposeful-ai': 2,
-  'understand-business': 1,
-};
-const variant = (key: string, i: number) => coverByKey[key] ?? i % 3;
 const Title = standalone ? 'h2' : 'h3';
 ---
 
@@ -31,7 +25,7 @@ const Title = standalone ? 'h2' : 'h3';
     )}
   </div>
   <div class="blog-grid">
-    {posts.map((post, i) => (
+    {posts.map((post) => (
       <article class="blog-card">
         <a
           href={`/${locale}/blog/${post.id}/`}
@@ -39,34 +33,7 @@ const Title = standalone ? 'h2' : 'h3';
           tabindex="-1"
           aria-label={post.data.title}
         >
-          <span class:list={['cover-art', `cover-${variant(post.data.translationKey, i)}`]} aria-hidden="true">
-            {variant(post.data.translationKey, i) === 0 ? (
-              <div class="cv-custom">
-                <b class="cv-q q1">?</b>
-                <b class="cv-q q2">?</b>
-                <b class="cv-q q3">?</b>
-                <b class="cv-q q4">?</b>
-                <div class="cv-window">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <i class="bar"></i>
-                  <i class="block"></i>
-                </div>
-              </div>
-            ) : variant(post.data.translationKey, i) === 2 ? (
-              <div class="cv-ai">
-                <span class="cv-brain"><Brain size={44} stroke-width={1.8} /></span>
-              </div>
-            ) : (
-              <div class="cv-biz">
-                <div class="cv-doc back"><i></i><i></i><i></i><i class="accent"></i></div>
-                <div class="cv-doc front"><i></i><i></i><i></i><i class="accent"></i></div>
-                <div class="cv-lens"><i></i></div>
-                <span class="cv-handle"></span>
-              </div>
-            )}
-          </span>
+          <BlogCover id={post.data.translationKey} />
         </a>
         <div class="article-meta">
           <span>{post.data.category}</span>
@@ -89,3 +56,51 @@ const Title = standalone ? 'h2' : 'h3';
     ))}
   </div>
 </section>
+<style>
+  /* The newest article leads the index at full width, the rest pair up below it. */
+  .blog-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px 34px;
+  }
+  @media (min-width: 801px) {
+    .blog-cover {
+      height: 240px;
+    }
+    .blog-card:first-child {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: 1fr auto auto auto 1fr;
+      column-gap: 48px;
+    }
+    .blog-card:first-child > * {
+      grid-column: 2;
+    }
+    .blog-card:first-child .blog-cover {
+      grid-column: 1;
+      grid-row: 1/-1;
+      height: 340px;
+    }
+    .blog-card:first-child .article-meta {
+      align-self: end;
+      justify-content: flex-start;
+    }
+    .blog-card:first-child .blog-card-title {
+      font-size: var(--text-headline-sm);
+      line-height: 1.2;
+    }
+    .blog-card:first-child > p {
+      font-size: var(--text-body);
+    }
+    .blog-card:first-child .text-link {
+      align-self: start;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 800px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+  }
+</style>

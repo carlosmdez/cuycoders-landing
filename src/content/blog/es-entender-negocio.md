@@ -6,32 +6,53 @@ translationKey: understand-business
 published: 2026-10-08
 category: 'Desarrollo de software'
 readTime: 3
+takeaways:
+  - 'La misma solicitud, "necesito una app", puede tener soluciones muy distintas.'
+  - 'Describir un caso real aclara más que una lista de funciones.'
+  - 'Lo que no es indispensable puede esperar a la segunda versión.'
 ---
 
-Cuando una empresa pide software, suele empezar por una solución: una aplicación móvil, un portal para clientes o una plataforma que conecte varios sistemas. Pero esa primera idea no siempre describe el problema de fondo. Antes de elegir tecnología, conviene entender qué intenta hacer la gente, qué se interpone y qué cambiaría si el proceso funcionara mejor.
+Muchas conversaciones empiezan con "necesito una app". Cuando preguntamos para qué, la respuesta cambia el proyecto por completo.
 
-En Cuy Coders comenzamos con esa conversación. Queremos conocer cómo opera el negocio, quién usará el producto, qué información necesita y dónde se toman decisiones. También preguntamos por las excepciones: los casos que alguien resuelve por correo, las tareas que dependen de una hoja de cálculo y los pasos que existen porque una herramienta actual no se comunica con otra. Esos detalles suelen definir el trabajo real.
+## La misma solicitud, tres proyectos
 
-## De una necesidad a un alcance claro
+| Lo que pasa en el negocio                        | Lo que suele convenir                          |
+| ------------------------------------------------ | ---------------------------------------------- |
+| Los repartidores confirman entregas por teléfono | Una app para el equipo, que funcione sin señal |
+| Los clientes llaman para saber cómo va su pedido | Un portal web, sin instalar nada               |
+| Tres áreas capturan el mismo dato                | Una integración entre los sistemas actuales    |
 
-Una solicitud como “necesitamos una app” puede significar cosas distintas. Tal vez el equipo necesita registrar trabajo fuera de la oficina; quizá sus clientes quieren consultar información sin llamar; o puede que varias áreas capturen el mismo dato por separado. Cada problema conduce a una solución diferente.
+Por eso empezamos con el problema. La tecnología se elige después.
 
-Por eso ordenamos lo que aprendemos antes de estimar una implementación. Identificamos a los usuarios y sus tareas, los datos que entran y salen, las reglas del negocio y las dependencias con otros sistemas. Después distinguimos lo indispensable para probar la idea de lo que puede esperar. El objetivo es que el alcance explique qué se construirá y qué decisión práctica permitirá tomar.
+## Cuéntanos un caso, de principio a fin
 
-Esa definición también ayuda a reconocer cuándo el software nuevo no es el primer paso. Una configuración de una herramienta existente, un cambio de proceso o una integración pequeña pueden resolver la necesidad. Si el problema sí requiere una solución propia, llegamos a esa conclusión con criterios que el equipo puede revisar.
+Una lista de funciones deja fuera lo importante. Un caso real lo muestra. Por ejemplo, en una empresa de mantenimiento:
 
-## Diseñar con quienes harán el trabajo
+<ol class="flow">
+<li><b>El cliente llama</b> Alguien anota la falla en un cuaderno</li>
+<li><b>Se asigna</b> El técnico recibe un mensaje de WhatsApp</li>
+<li><b>Se atiende</b> Las fotos quedan en su teléfono</li>
+<li><b>Se cobra</b> Administración espera tres días por los datos</li>
+</ol>
 
-Una especificación puede parecer completa y aun así pasar por alto la forma en que se usa un sistema durante una jornada ocupada. Revisar flujos y pantallas con las personas usuarias permite comprobar si los nombres, los pasos y las decisiones tienen sentido para ellas. El diseño no busca decorar una idea; ayuda a descubrir dudas mientras todavía son baratas de resolver.
+Con ese recorrido ya se nota dónde está el problema: la información se queda en el teléfono del técnico. Una primera versión puede resolver solo eso.
 
-Luego convertimos el alcance acordado en entregas manejables. Según el proyecto, podemos trabajar en una aplicación web, una app para Android o iOS, un producto SaaS, un sistema empresarial o una integración de inteligencia artificial. La tecnología depende del contexto: del volumen de uso, los sistemas existentes, la seguridad y la capacidad del equipo para operar el producto.
+## Separa lo indispensable
 
-## Aprender durante la construcción
+| Para la primera versión            | Para después         |
+| ---------------------------------- | -------------------- |
+| Registrar la visita con fotos      | Calificar al técnico |
+| Avisar a administración            | Reportes por zona    |
+| Consultar el historial del cliente | Programa de lealtad  |
 
-Desarrollar un producto no elimina la necesidad de conversar. Compartir avances permite que el equipo revise comportamientos concretos y corrija supuestos. Si una regla cambia o aparece un caso que no se había considerado, podemos valorar su efecto sobre el alcance y ajustar el siguiente paso con claridad.
+> ¿Qué trabajo se detendría el primer día sin esta función? Si el técnico puede completar la visita y administración puede cobrarla, quizá la función pueda esperar.
 
-Al acercarse la puesta en marcha, también hay decisiones operativas: quién administrará el sistema, cómo se resolverán incidencias y qué información necesita el equipo para usarlo. Acordar estas responsabilidades forma parte de pensar el producto completo, no solo de entregar código.
+## Qué preparar para la primera conversación
 
-Cuy Coders aporta más de 10 años de experiencia creando software a medida para empresas internacionales. Esa experiencia sirve para hacer mejores preguntas y conectar necesidades de negocio con opciones técnicas; cada organización conserva su contexto, sus prioridades y sus decisiones.
+1. Un caso reciente, con lo que salió bien y lo que salió mal.
+2. Las personas que participan y qué decide cada una.
+3. Las herramientas y hojas de cálculo que usan hoy.
+4. Las excepciones, como un pedido urgente o un pago incompleto.
+5. Lo que quieres notar distinto dentro de tres meses.
 
-Si estás definiendo un problema que podría resolverse con software, podemos conversar sobre el proceso y las opciones. [Cuéntanos qué necesitas](/es/contacto/).
+Llevamos más de 10 años desarrollando software y esta conversación sigue siendo donde más se aclara un proyecto. [Cuéntanos tu caso](/es/contacto/) o consulta [cómo trabajamos](/es/nosotros/).

@@ -17,13 +17,13 @@ const es = locale === 'es';
       </h2>
       <p>
         {es
-          ? 'Somos un equipo de ingeniería con más de 10 años de experiencia desarrollando software para empresas de distintos países. Nos apasiona resolver los problemas que le quitan tiempo a tu equipo.'
-          : 'We’re a team of software engineers with over 10 years of experience building software for companies around the world. We love solving the everyday problems that cost your team time.'}
+          ? 'Primero conocemos tu negocio: qué hace cada persona, dónde se pierde tiempo y qué sistemas ya utilizas. Después te proponemos una solución y su costo.'
+          : 'First we learn how your business runs: what each person does, where time gets lost and which systems you already use. Then we propose a solution and its cost.'}
       </p>
       <p>
         {es
-          ? 'Te mostramos avances que puedes probar con tareas reales de tu negocio. Así podemos ajustar juntos lo que haga falta antes de poner el software en manos de tus usuarios.'
-          : 'We share working versions you can try with real tasks from your business. Your feedback helps us refine the software before we put it in your users’ hands.'}
+          ? 'Pruebas cada avance con tareas reales de tu negocio y solicitas los ajustes antes de que el software llegue a tus usuarios.'
+          : 'You try each version with real tasks from your business and request changes before the software reaches your users.'}
       </p>
       <a class="text-link" href={routes(locale).about}>
         {es ? 'Conoce cómo trabajamos' : 'See how we work'}{' '}
@@ -36,7 +36,7 @@ const es = locale === 'es';
 <style>
   .studio {
     margin-block: 36px 20px;
-    background: var(--tint-sage);
+    background: var(--light), var(--tint-sage);
   }
   .wrap {
     display: grid;

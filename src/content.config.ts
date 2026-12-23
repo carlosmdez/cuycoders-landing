@@ -12,6 +12,8 @@ const blog = defineCollection({
     published: z.coerce.date(),
     category: z.string(),
     readTime: z.number(),
+    /** Key points shown before the article. */
+    takeaways: z.array(z.string()).min(2).max(4),
   }),
 });
 

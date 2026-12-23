@@ -2,30 +2,16 @@
 import { ArrowUpRight } from '@lucide/astro';
 import type { Category } from '../i18n/catalog';
 interface Props {
-  variant: Category | 'hosting';
+  variant: Category;
   title: string;
   href: string;
   heading: 'h2' | 'h3';
   action: string;
-  service?: string;
-  wide?: boolean;
 }
-const {
-  variant,
-  title,
-  href,
-  heading: Heading,
-  action,
-  service,
-  wide,
-} = Astro.props;
+const { variant, title, href, heading: Heading, action } = Astro.props;
 ---
 
-<a
-  class:list={['category', variant, { wide, tier: !!service }]}
-  href={href}
-  data-service={service}
->
+<a class:list={['category', variant]} href={href}>
   <div class="art">
     <slot name="art" />
   </div>
@@ -47,30 +33,27 @@ const {
   }
   .category {
     gap: 24px;
-    --panel: #fab278;
+    --panel: var(--panel-peach);
     --tile: var(--tint-peach);
   }
   .mobile {
-    --panel: #abd8ed;
-    --tile: #dfedf3;
+    --panel: var(--panel-sky);
+    --tile: var(--tint-sky);
   }
   .systems {
-    --panel: #b4b0df;
-    --tile: #e8e5f5;
+    --panel: var(--panel-lilac);
+    --tile: var(--tint-lilac);
   }
   .tech {
-    --panel: #b9d7c4;
+    --panel: var(--panel-sage);
     --tile: var(--tint-sage);
-  }
-  .hosting {
-    --panel: #a4cfcf;
-    --tile: var(--tint-sky);
   }
   .art {
     width: 35%;
     flex: none;
     border-radius: 16px;
-    background: var(--tile);
+    background: var(--light), var(--tile);
+    box-shadow: var(--edge);
     display: grid;
     place-items: center;
     min-height: 164px;
@@ -96,17 +79,8 @@ const {
     font-weight: 600;
     gap: 8px;
   }
-  .wide {
-    grid-column: 1/-1;
-  }
-  .wide .art {
-    width: calc((100% - 44px) * 0.175);
-  }
-  .wide p {
-    max-width: 54ch;
-  }
   @media (max-width: 970px) {
-    .category:not(.wide) {
+    .category {
       flex-direction: column;
       align-items: stretch;
       gap: 16px;
@@ -117,13 +91,9 @@ const {
     .art :global(svg) {
       width: 192px;
     }
-    .wide .art {
-      width: 30%;
-    }
   }
   @media (max-width: 690px) {
-    .category,
-    .category:not(.wide) {
+    .category {
       flex-direction: row;
       align-items: center;
       gap: 16px;
@@ -131,8 +101,7 @@ const {
     .category p {
       font-size: 14px;
     }
-    .art,
-    .wide .art {
+    .art {
       width: 31%;
       min-height: 120px;
     }

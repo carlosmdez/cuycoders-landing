@@ -1,656 +1,457 @@
 ---
+import { getImage } from 'astro:assets';
+import ccLogo from '../assets/cc-logo.png';
+const logo = await getImage({ src: ccLogo, width: 120, format: 'webp' });
+import Playback from './Playback.astro';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
-const es = locale === 'es';
-
-// Five scenes of 4s each in a 20s loop (see .scene keyframes).
-// The backend dev covers scenes 1, 2 and 5; the frontend dev 3 and 4.
-const labels = es
-  ? [
-      'Bases de datos',
-      'Inteligencia artificial',
-      'Diseño de interfaces',
-      'Apps móviles',
-      'Servidores y nube',
-    ]
-  : [
-      'Databases',
-      'Artificial intelligence',
-      'Interface design',
-      'Mobile apps',
-      'Servers & cloud',
-    ];
-
-const sparkle = (cx: number, cy: number, s: number) =>
-  `M${cx} ${cy - s}Q${cx} ${cy} ${cx + s} ${cy}Q${cx} ${cy} ${cx} ${cy + s}Q${cx} ${cy} ${cx - s} ${cy}Q${cx} ${cy} ${cx} ${cy - s}Z`;
-
-// Neural network layers for the AI scene.
-const layers = [
-  { x: 256, ys: [96, 146, 196] },
-  { x: 340, ys: [80, 121, 162, 203] },
-  { x: 424, ys: [121, 162] },
-];
-const links = layers
-  .slice(0, -1)
-  .flatMap((layer, li) =>
-    layer.ys.flatMap((y1) =>
-      layers[li + 1].ys.map(
-        (y2) => `M${layer.x} ${y1}L${layers[li + 1].x} ${y2}`,
-      ),
-    ),
-  );
-const nodeFills = ['#f5a567', '#a1bba6', '#96bdcc'];
 ---
 
-<div class="team-art" aria-hidden="true">
-  <svg
-    viewBox="0 0 540 430"
-    fill="none"
-    stroke="#403a36"
-    stroke-width="2.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  >
-    <!-- Thought window -->
-    <g class="float">
-      <rect x="232" y="27" width="296" height="250" rx="26" fill="#a1bba6" />
-      <rect x="226" y="20" width="296" height="250" rx="26" fill="#fffdf9" />
-      <path d="M226 60H522" />
-      {
-        ['#f5a567', '#f7dfcb', '#a1bba6'].map((fill, i) => (
-          <circle
-            cx={250 + i * 16}
-            cy="40"
-            r="4.5"
-            fill={fill}
-            stroke-width="1.6"
-          />
-        ))
-      }
-      {
-        labels.map((label, i) => (
-          <text class={`scene s${i + 1} label`} x="300" y="45">
-            {label}
-          </text>
-        ))
-      }
+<div data-team>
+  {['morning', 'coast', 'evening'].map((id) => {
+    const night = id === 'evening';
+    const coast = id === 'coast';
+    const skin = coast ? '#e29d6d' : night ? '#c77d52' : '#ffbe8e';
+    const shirt = coast
+      ? 'var(--panel-sky)'
+      : night
+        ? 'var(--panel-sage)'
+        : 'var(--panel-peach)';
 
-      <g transform="translate(12 14)">
-        <!-- 1 · Databases -->
-        <g class="scene s1">
-          <path d="M242 96V176A38 12 0 0 0 318 176V96" fill="#dce5e6" />
-          <ellipse cx="280" cy="96" rx="38" ry="12" fill="#f4f6ef" />
-          <path d="M242 123A38 12 0 0 0 318 123M242 150A38 12 0 0 0 318 150" />
-          {
-            [114, 141, 168].map((y, i) => (
-              <circle
-                class="led"
-                style={`animation-delay:${i * 0.35}s`}
-                cx="300"
-                cy={y}
-                r="3.5"
-                fill={i === 1 ? '#f5a567' : '#538068'}
-                stroke="none"
-              />
-            ))
-          }
+    return (
+      <svg data-panel viewBox="0 0 500 380" fill="#30282c" aria-hidden="true">
+        <defs>
+          <linearGradient id={id} x2="0" y2="1">
+            <stop
+              stop-color={
+                coast ? 'var(--panel-sky)' : night ? '#29233e' : '#ffac66'
+              }
+            />
+            <stop
+              offset="1"
+              stop-color={coast ? '#fff4da' : night ? '#b489a4' : '#fff4cc'}
+            />
+          </linearGradient>
+          <clipPath id={id + '-frame'}>
+            <path d="M205 274V140a119 119 0 0 1 238 0v134Z" />
+          </clipPath>
+        </defs>
+        <g
+          transform={night ? 'translate(500 0) scale(-1 1)' : undefined}
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
           <path
-            class="flow"
-            d="M322 136C334 136 336 140 348 140"
-            stroke="#538068"
-          />
-          <rect x="350" y="86" width="140" height="110" rx="10" fill="#333a34" />
-          <path d="M364 104l7 6-7 6" stroke="#ffba80" stroke-width="3" />
-          {
-            [
-              { d: 'M380 110h56', c: '#bad6bf' },
-              { d: 'M366 130h34m10 0h46', c: '#ffba80' },
-              { d: 'M366 150h62', c: '#bad6bf' },
-              { d: 'M366 170h28m10 0h22', c: '#96bdcc' },
-            ].map((line, i) => (
-              <path
-                class="type"
-                style={`animation-delay:${i * 0.45}s`}
-                d={line.d}
-                pathLength="100"
-                stroke={line.c}
-                stroke-width="5"
-              />
-            ))
-          }
-        </g>
-
-        <!-- 2 · AI -->
-        <g class="scene s2">
-          <g stroke="#cfd6cc" stroke-width="1.6">
-            {links.map((d) => <path d={d} />)}
-          </g>
-          <g stroke="#e3964f" stroke-width="2.5">
-            {
-              links.map((d, i) => (
-                <path
-                  class="signal"
-                  style={`animation-delay:${(i % 5) * 0.3}s`}
-                  d={d}
-                  pathLength="100"
-                />
-              ))
-            }
-          </g>
-          {
-            layers.map((layer, li) =>
-              layer.ys.map((y) => (
-                <circle
-                  class="node"
-                  style={`animation-delay:${li * 0.4}s`}
-                  cx={layer.x}
-                  cy={y}
-                  r="10"
-                  fill={nodeFills[li]}
-                />
-              )),
-            )
-          }
-          <path class="twinkle" d={sparkle(474, 92, 18)} fill="#e3964f" />
-          <path class="twinkle late" d={sparkle(486, 190, 9)} fill="#f5a567" />
-        </g>
-
-        <!-- 3 · Interface design -->
-        <g class="scene s3">
-          <rect x="236" y="76" width="150" height="140" rx="10" fill="#f4f6ef" />
-          <path d="M236 94H386" />
-          <rect
-            class="pop"
-            x="248"
-            y="104"
-            width="126"
-            height="40"
-            rx="6"
-            fill="#f7dfcb"
-            stroke="none"
-          />
-          <path class="pop d1" d="M248 160h70" stroke-width="6" />
-          <path
-            class="pop d1"
-            d="M248 174h50"
-            stroke="#a8a39b"
-            stroke-width="4"
-          />
-          <rect
-            class="pop d2"
-            x="248"
-            y="188"
-            width="46"
-            height="16"
-            rx="8"
-            fill="#e3964f"
-          />
-          <rect
-            class="pop d2"
-            x="302"
-            y="188"
-            width="40"
-            height="16"
-            rx="8"
-            fill="#fffdf9"
-          />
-          {
-            ['#e3964f', '#538068', '#96bdcc', '#f7dfcb'].map((fill, i) => (
-              <circle
-                class="pop"
-                style={`animation-delay:${0.2 + i * 0.15}s`}
-                cx={420 + (i % 2) * 38}
-                cy={92 + Math.floor(i / 2) * 36}
-                r="14"
-                fill={fill}
-              />
-            ))
-          }
-          <path
-            class="draw"
-            d="M410 204C428 160 466 222 488 172"
-            pathLength="100"
-            stroke="#538068"
+            d="M197 279V140a127 127 0 0 1 254 0v139Z"
+            fill="#fff4df"
+            stroke="#44353a"
             stroke-width="3"
           />
-          <path
-            d="M410 204l-6-18M488 172l12-14"
-            stroke="#a8a39b"
-            stroke-width="1.6"
-          />
-          <rect
-            x="406"
-            y="200"
-            width="8"
-            height="8"
-            rx="1.5"
-            fill="#fffdf9"
-            stroke-width="1.8"
-          />
-          <rect
-            x="484"
-            y="168"
-            width="8"
-            height="8"
-            rx="1.5"
-            fill="#fffdf9"
-            stroke-width="1.8"
-          />
-          <path
-            class="cursor"
-            d="M440 116l14 34 4-13 13-4z"
-            fill="#fffdf9"
-            stroke-width="2"
-          />
-        </g>
-
-        <!-- 4 · Mobile apps -->
-        <g class="scene s4">
-          <rect x="268" y="76" width="92" height="152" rx="16" fill="#96bdcc" />
-          <rect x="262" y="70" width="92" height="152" rx="16" fill="#fffdf9" />
-          <path d="M296 82h24" stroke-width="3" />
-          <rect
-            class="pop"
-            x="272"
-            y="94"
-            width="72"
-            height="46"
-            rx="8"
-            fill="#dcecf2"
-            stroke="none"
-          />
-          <path class="pop d1" d="M274 156h50" stroke-width="5" />
-          <path
-            class="pop d1"
-            d="M274 170h36"
-            stroke="#a8a39b"
-            stroke-width="4"
-          />
-          <rect
-            class="pop d2"
-            x="272"
-            y="190"
-            width="72"
-            height="16"
-            rx="8"
-            fill="#e3964f"
-          />
-          <g class="pop d1">
-            <rect x="372" y="86" width="126" height="44" rx="10" fill="#f4f6ef" />
-            <circle cx="392" cy="108" r="9" fill="#f5a567" />
-            <path d="M410 101h62" stroke-width="5" />
-            <path d="M410 115h40" stroke="#a8a39b" stroke-width="4" />
-          </g>
-          <rect x="380" y="152" width="50" height="26" rx="13" fill="#dee5d8" />
-          <rect
-            class="toggle-on"
-            x="380"
-            y="152"
-            width="50"
-            height="26"
-            rx="13"
-            fill="#538068"
-          />
-          <circle class="knob" cx="393" cy="165" r="9" fill="#fffdf9" />
-          <path
-            class="node"
-            d="M472 176l-12-12a7 7 0 0 1 12-8a7 7 0 0 1 12 8z"
-            fill="#e3964f"
-          />
-        </g>
-
-        <!-- 5 · Servers & cloud -->
-        <g class="scene s5">
-          <rect x="244" y="76" width="110" height="140" rx="10" fill="#333a34" />
-          {
-            [86, 128, 170].map((y, i) => (
+          <g clip-path={'url(#' + id + '-frame)'}>
+            <rect x="200" width="250" height="280" fill={'url(#' + id + ')'} />
+            {coast ? (
               <g>
-                <rect
-                  x="254"
-                  y={y}
-                  width="90"
-                  height="34"
-                  rx="6"
-                  fill="#4a524b"
-                  stroke="none"
-                />
-                <circle
-                  class="led"
-                  style={`animation-delay:${i * 0.5}s`}
-                  cx="268"
-                  cy={y + 17}
-                  r="4"
-                  fill="#bad6bf"
-                  stroke="none"
-                />
-                <circle
-                  class="led"
-                  style={`animation-delay:${0.25 + i * 0.5}s`}
-                  cx="282"
-                  cy={y + 17}
-                  r="4"
-                  fill="#ffba80"
-                  stroke="none"
+                <path
+                  class="cloud"
+                  d="M258 82q7-16 24-13a24 24 0 0 1 45 1q15-2 22 12Z"
+                  fill="#fffcf3"
                 />
                 <path
-                  d={`M300 ${y + 12}h32m-32 10h22`}
-                  stroke="#8f9a90"
+                  d="M355 111q7-10 15 0 6-11 15-4m-88 11q5-7 11 0 6-9 12-4"
+                  fill="none"
+                  stroke="#51474b"
+                  stroke-width="3"
+                />
+                <path
+                  d="M200 178L275 135 365 183 421 156 450 162V270H200"
+                  fill="#7ca4a0"
+                />
+                <rect x="200" y="172" width="250" height="106" fill="#498594" />
+                <g class="boat">
+                  <path d="M343 209h63l-12 12h-39Z" fill="#30282c" />
+                  <path d="M374 155v50h-30Z" fill="#fff4db" />
+                  <path d="M378 168v37h25Z" fill="var(--cuy)" />
+                </g>
+                <path
+                  d="M312 192h29m61-8h28m-84 44h54m-86 19h32m39 4h32"
+                  fill="none"
+                  stroke="#b6d9dc"
                   stroke-width="3"
                 />
               </g>
-            ))
-          }
-          <path
-            class="flow"
-            d="M358 132C384 132 384 112 398 112"
-            stroke="#538068"
-          />
-          <path
-            d="M404 128h64a18 18 0 0 0 0-36a26 26 0 0 0-48-6a18 18 0 0 0-16 42z"
-            fill="#dcecf2"
-          />
-          <path d="M398 212H496" stroke="#dee5d8" stroke-width="1.5" />
-          <path
-            class="draw"
-            d="M398 196l16-6 14 8 16-18 14 6 16-16 22-4"
-            pathLength="100"
-            stroke="#538068"
-            stroke-width="3.5"
-          />
-        </g>
-      </g>
-    </g>
-
-    <!-- Thought bubbles -->
-    <circle class="bubble" cx="207" cy="234" r="5" fill="#fffdf9" />
-    <circle class="bubble late" cx="214" cy="214" r="8" fill="#fffdf9" />
-
-    <!-- Desk props -->
-    <g class="steam" stroke="#a8a39b" stroke-width="2">
-      <path d="M270 366q-5-7 0-13q5-6 0-12" />
-      <path class="late" d="M284 366q-5-7 0-13q5-6 0-12" />
-    </g>
-    <path d="M292 384q12 0 12 9t-12 9" />
-    <path d="M262 376h30v28q0 8-8 8h-14q-8 0-8-8z" fill="#f5a567" />
-    <path
-      d="M462 352q-22-14-30-40q24 6 30 40zm4 0q4-36 30-44q-6 30-30 44zm-2 0q-10-30 2-56q12 26-2 56z"
-      fill="#a1bba6"
-    />
-    <path d="M444 352h40l-5 60h-30z" fill="#f7dfcb" />
-
-    <!-- Frontend dev: glasses, hoodie with the hood down -->
-    <g class="who who-design">
-      <g transform="translate(25 42)">
-        <path
-          d="M21 375L34 307Q41 276 98 268L131 269Q172 274 196 314L210 375Z"
-          fill="#f9b77d"
-        />
-        <path d="M97 237V272Q116 302 135 272L132 232Z" fill="#dea27e" />
-        <g class="head">
-          <g transform="rotate(-8 117 212)">
+            ) : night ? (
+              <g>
+                <path
+                  fill="#ffdb9b"
+                  d="M370 56a23 23 0 1 0 23 32 25 25 0 0 1-23-32"
+                />
+                {Array.from({ length: 24 }, (_, i) => (
+                  <circle
+                    class="star"
+                    cx={223 + ((i * 47) % 213)}
+                    cy={36 + ((i * 39) % 105)}
+                    r={i % 3 === 0 ? 2 : 1}
+                    fill="white"
+                  />
+                ))}
+                <image href="/team-city.svg" x="190" width="270" height="280" />
+              </g>
+            ) : (
+              <g>
+                <image
+                  href="/team-mountains.svg"
+                  x="190"
+                  width="270"
+                  height="280"
+                />
+                <path
+                  class="cloud"
+                  d="M223 111q8-17 29-14a24 24 0 0 1 46-4q19-1 25 18Z"
+                  fill="#fff7db"
+                />
+              </g>
+            )}
             <path
-              d="M82 211Q67 197 67 216Q68 230 84 230C95 270 161 270 159 217V181L114 168L78 188Z"
-              fill="#f1bc94"
-            />
-            <path
-              d="M102 216q5-8 11 0m23 0q5-8 10 0m-19 0 2 9h-4m-11 7q10 13 22 0"
-              stroke-width="3"
-            />
-            <path d="M99 204l11-3m27 0 8 3" />
-            <g fill="#fffdf9" fill-opacity=".42">
-              <rect x="95" y="205" width="25" height="20" rx="8" />
-              <rect x="130" y="205" width="25" height="20" rx="8" />
-            </g>
-            <path d="M120 213h10M95 212l-11-1" />
-            <path
-              d="M74 206Q57 173 87 165Q99 145 127 151Q151 158 164 147Q177 181 145 186Q119 191 99 181L92 213L84 215Q82 206 74 206Z"
-              fill="#403a36"
+              d="M324 10V280M200 145H450"
+              stroke="#fff2dc"
+              stroke-width="7"
             />
           </g>
-        </g>
-        <path d="M83 273Q110 320 149 274" />
-      </g>
-    </g>
-
-    <!-- Backend dev: wavy hair, glasses, collared shirt -->
-    <g class="who who-back">
-      <g transform="translate(-127 42)">
-        <path
-          d="M185 375L198 305Q207 267 260 258L289 256Q345 266 355 313L367 375Z"
-          fill="#a9cfdc"
-        />
-        <path d="M252 225L249 262Q274 296 298 261L293 220Z" fill="#d9a07a" />
-        <g class="head">
-          <g transform="rotate(8 269 201)">
-            <path
-              d="M230 176V211C234 259 300 254 304 216Q323 215 320 196Q317 187 304 194L297 159H237Z"
-              fill="#ecb892"
-            />
-            <path
-              d="M229 194Q214 172 224 152Q232 131 262 129Q296 126 311 147Q324 168 306 198L299 207H295L291 170Q276 160 262 170Q250 177 236 168Z"
-              fill="#333a38"
-            />
-            <path d="M246 142q12-6 24 0m10-2q10 2 16 10" stroke="#59605c" stroke-width="2" />
-            <g fill="#fffdf9" fill-opacity=".42">
-              <rect x="225" y="187" width="29" height="22" rx="9" />
-              <rect x="263" y="187" width="29" height="22" rx="9" />
+          <path
+            d="M205 274V140a119 119 0 0 1 238 0v134Z"
+            fill="none"
+            stroke="#44353a"
+            stroke-width="3"
+          />
+          <rect
+            x="190"
+            y="273"
+            width="270"
+            height="10"
+            rx="5"
+            fill="#fff1d9"
+            stroke="#44353a"
+            stroke-width="3"
+          />
+          {coast ? (
+            <g stroke="#30282c" stroke-width="4">
+              <circle cx="88" cy="67" r="35" fill="var(--paper)" />
+              <path d="M88 46v21l16 8" fill="none" />
+              <circle cx="88" cy="67" r="4" fill="var(--cuy)" stroke="none" />
             </g>
-            <path d="M254 196h9m29-1 14-3m-48 12-2 8h5" />
+          ) : night ? (
+            <g transform="translate(-18 0)">
+              <path d="M83 4V84" stroke="#30282c" stroke-width="3" />
+              <circle cx="83" cy="111" r="17" fill="#ffbc6b" />
+              <path d="M42 111a41 38 0 0 1 82 0Z" />
+              <path d="M48 116L4 307H154L118 116" fill="#ffba5528" />
+            </g>
+          ) : (
+            <g transform="translate(-16 -26)">
+              <rect x="46" y="95" width="121" height="8" rx="4" />
+              {['#ed8748', '#fff4df', '#69918a', '#332d32'].map((color, i) => (
+                <rect
+                  x={57 + i * 14}
+                  y={45 + (i % 2) * 9}
+                  width="12"
+                  height={50 - (i % 2) * 9}
+                  rx="2"
+                  stroke="#30282c"
+                  stroke-width="2"
+                  fill={color}
+                />
+              ))}
+              <path
+                d="M137 75q-25-4-22-25 18 1 22 25Q132 45 150 37q6 21-13 38 10-22 26-15-8 16-26 15"
+                fill="#437866"
+              />
+              <path d="M121 73h31l-4 22h-23Z" fill="#eea165" />
+            </g>
+          )}
+          <rect
+            x="66"
+            y="218"
+            width="141"
+            height="126"
+            rx="38"
+            fill="#51464a"
+          />
+
+          <path
+            d="M101 340Q95 240 155 220L193 215Q228 218 247 276L272 340"
+            fill={shirt}
+            stroke="#30282c"
+            stroke-width="4"
+          />
+          <path
+            d="M154 178L151 225Q165 250 197 233L195 193"
+            fill={skin}
+            stroke="#30282c"
+            stroke-width="3"
+          />
+          <g class="head">
             <path
-              d="M235 199q5-7 10 0m26 0q5-7 10 0m-34 21q12 12 24-1"
+              d="M145 145Q146 92 202 107Q242 111 235 164L243 177Q244 183 234 183Q234 219 199 217Q149 212 145 145Z"
+              fill={skin}
+              stroke="#30282c"
               stroke-width="3"
             />
+            {coast ? (
+              <g>
+                <path d="M138 187Q117 151 131 124L211 121L183 149L176 172Z" />
+                <path
+                  d="M124 136Q126 82 179 83Q231 84 235 130Z"
+                  fill="#495563"
+                  stroke="#30282c"
+                  stroke-width="4"
+                />
+                <path
+                  d="M181 134Q240 116 267 128Q271 138 189 142Z"
+                  fill="var(--cuy)"
+                  stroke="#30282c"
+                  stroke-width="3"
+                />
+                <path d="M199 192q11-13 21-7 9-4 14 4l-3 3-12-2Z" />
+                <path d="M177 183Q193 213 233 201Q231 225 199 220Q181 214 177 183" />
+                <ellipse
+                  cx="162"
+                  cy="168"
+                  rx="12"
+                  ry="15"
+                  fill={skin}
+                  stroke="#30282c"
+                  stroke-width="3"
+                />
+                <path
+                  d="M156 166q5-7 10 0v10"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="5"
+                />
+              </g>
+            ) : night ? (
+              <g>
+                <path d="M141 183Q121 167 125 130Q129 85 190 91Q243 80 245 126Q235 150 178 138L169 180Z" />
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <circle
+                    cx={140 + i * 22}
+                    cy={115 - Math.sin(i * 0.8) * 17}
+                    r="21"
+                  />
+                ))}
+                <path
+                  d="M185 162l21 2m0-8h26v12q0 13-14 13t-12-25Z"
+                  fill="none"
+                  stroke="#30282c"
+                  stroke-width="3"
+                />
+                <path d="M183 190Q209 212 234 191Q237 221 205 221Q183 215 183 190" />
+              </g>
+            ) : (
+              <g>
+                <path d="M137 183Q114 148 133 116L120 111L143 103L136 89L165 95Q199 75 239 93L231 103L251 105Q237 135 195 129L181 165L164 183Z" />
+                <path
+                  d="M185 190q12 19 43 13l-5 11q-21 10-32-3Z"
+                  fill="#51474b"
+                />
+              </g>
+            )}
+            <path
+              d="M211 150q6-4 12 0M215 191q6 4 12-1"
+              stroke="#30282c"
+              stroke-width="3"
+              fill="none"
+            />
+            <ellipse cx="220" cy="166" rx="3" ry="4.5" />
+            {!coast && (
+              <g>
+                <path
+                  d="M155 169Q135 76 208 97"
+                  fill="none"
+                  stroke="#30282c"
+                  stroke-width="12"
+                />
+                <path
+                  d="M155 169Q135 76 208 97"
+                  fill="none"
+                  stroke="#ecded4"
+                  stroke-width="5"
+                />
+                <rect
+                  x="140"
+                  y="144"
+                  width="39"
+                  height="49"
+                  rx="18"
+                  stroke="#30282c"
+                  stroke-width="4"
+                  fill="#f9e1c5"
+                />
+                <rect
+                  x="148"
+                  y="153"
+                  width="21"
+                  height="31"
+                  rx="10"
+                  fill="#52464b"
+                />
+              </g>
+            )}
           </g>
+          <path
+            d="M139 248Q114 269 142 319Q150 337 181 337H255L254 305L190 298L176 269"
+            stroke="#30282c"
+            stroke-width="4"
+            fill={shirt}
+          />
+          <path
+            class="hand"
+            d="M234 311L266 297Q282 295 298 320H234Z"
+            fill={skin}
+            stroke="#30282c"
+            stroke-width="3"
+          />
+          <path
+            d="M260 331L284 245Q285 239 292 239H397Q405 239 402 248L378 331Z"
+            stroke="#30282c"
+            stroke-width="4"
+            fill="#dce1e6"
+          />
+          <g transform={night ? 'translate(662 0) scale(-1 1)' : undefined}>
+            <image
+              href={logo.src}
+              transform="translate(331 285) skewX(-15)"
+              x="-20"
+              y="-20"
+              width="40"
+              height="40"
+            />
+          </g>
+          <rect x="217" y="330" width="164" height="10" rx="5" />
+          <path
+            d="M427 305h27q23 17-6 23h-18"
+            stroke="#30282c"
+            stroke-width="4"
+            fill="none"
+          />
+          <rect
+            x="404"
+            y="296"
+            width="42"
+            height="44"
+            rx="9"
+            fill={night ? '#ef975b' : '#fff4db'}
+            stroke="#30282c"
+            stroke-width="3"
+          />
+          <path
+            class="steam"
+            d="M420 286q-6-7 0-13t0-13m12 26q-6-7 0-13t0-13"
+            fill="none"
+            stroke="#93614c"
+            stroke-width="3"
+          />
+          <path d="M22 342H478" stroke="#30282c" stroke-width="5" />
         </g>
-        <path d="M240 263l11 26 21-12 20 11 13-28m19 53 5 35h-47" />
-      </g>
-    </g>
-
-    <!-- Laptop lid; its sticker follows the current scene -->
-    <path
-      d="M74 410L60 362Q58 354 67 354H209Q217 354 219 362L230 410Z"
-      fill="#fffdf9"
-    />
-    <g transform="translate(0 12)">
-    <path
-      class="scene s1"
-      d="M131 362l10 9-10 9m15 0h15"
-      stroke="#55668a"
-      stroke-width="5"
-    />
-    <path class="scene s2" d={sparkle(143, 371, 14)} fill="#e3964f" />
-    <path
-      class="scene s3"
-      d="M134 363l-9 8 9 8m24-16 9 8-9 8m-9-19-6 22"
-      stroke="#588776"
-      stroke-width="5"
-    />
-    <g class="scene s4">
-      <rect x="132" y="356" width="22" height="32" rx="5" fill="#dcecf2" />
-      <path d="M139 382h8" />
-    </g>
-    <path
-      class="scene s5"
-      d="M130 380h28a8 8 0 0 0 0-16a12 12 0 0 0-22-3a8 8 0 0 0-6 19z"
-      fill="#dcecf2"
-    />
-    </g>
-    <rect x="62" y="408" width="182" height="9" rx="4" fill="#bdd7c8" />
-    <path d="M14 417H526" stroke-width="4" />
-  </svg>
+      </svg>
+    );
+  })}
+  <Playback es={locale === 'es'} />
 </div>
+<script>
+  import { playback } from '../lib/playback';
+  document
+    .querySelectorAll<HTMLElement>('[data-team]')
+    .forEach((root) =>
+      playback(root, root.querySelectorAll('[data-panel]').length, 5500),
+    );
+</script>
 <style>
-  .team-art {
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
-    padding-block: 12px;
+  [data-team] {
+    position: relative;
+    display: grid;
   }
   svg {
     width: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 16px 12px #36452d18);
+    grid-area: 1/1;
+    transition:
+      opacity 0.38s,
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .label {
-    font: 600 15px var(--body);
-    fill: #403a36;
-    stroke: none;
-  }
-
-  /* Scene rotation: five slots of 4s each. */
-  .scene {
+  svg:not(:first-child),
+  .ready svg:not(.current) {
     opacity: 0;
-    animation: scene 20s var(--ease-out) infinite both;
+    transform: translateY(7px);
   }
-  .s2 { animation-delay: 4s; }
-  .s3 { animation-delay: 8s; }
-  .s4 { animation-delay: 12s; }
-  .s5 { animation-delay: 16s; }
-  @keyframes scene {
-    0% { opacity: 0; transform: translateY(8px); }
-    4%, 19% { opacity: 1; transform: none; }
-    21%, 100% { opacity: 0; transform: translateY(-6px); }
+  .ready svg.current {
+    opacity: 1;
+    transform: none;
   }
-
-  /* Character swap: backend for scenes 5, 1, 2 (12s), frontend for 3, 4 (8s). */
-  .who {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
+  [data-team] :global(button) {
+    position: absolute;
+    right: 0;
+    bottom: -18px;
   }
-  .who-back {
-    animation: who-back 20s var(--ease-out) infinite both;
-    animation-delay: -4s;
-  }
-  .who-design {
-    opacity: 0;
-    animation: who-design 20s var(--ease-out) infinite both;
-    animation-delay: 8s;
-  }
-  @keyframes who-back {
-    0% { opacity: 0; transform: translateY(14px) scale(0.96); }
-    4%, 57% { opacity: 1; transform: none; }
-    60%, 100% { opacity: 0; transform: translateY(14px) scale(0.96); }
-  }
-  @keyframes who-design {
-    0% { opacity: 0; transform: translateY(14px) scale(0.96); }
-    4%, 37% { opacity: 1; transform: none; }
-    40%, 100% { opacity: 0; transform: translateY(14px) scale(0.96); }
-  }
-
-  /* Ambient motion */
-  .float { animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-4px); } }
-
   .head {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: tilt 8s ease-in-out infinite;
+    transform-origin: 175px 210px;
+    animation: nod 3s ease-in-out infinite;
   }
-  @keyframes tilt { 50% { transform: rotate(-3deg); } }
-
-  .bubble {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bubble 3s ease-in-out infinite;
+  .hand {
+    animation: type 0.38s ease-in-out infinite alternate;
   }
-  @keyframes bubble { 50% { transform: scale(1.15); } }
-
-  .steam path { animation: steam 2.6s ease-in-out infinite; }
-  @keyframes steam {
-    0% { opacity: 0; transform: translateY(4px); }
-    40% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-8px); }
+  .steam {
+    animation: rise 2.8s infinite;
   }
-  .late { animation-delay: 1.2s; }
-  .bubble.late { animation-delay: 0.5s; }
-
-  /* Scene details */
-  .led { animation: led 1.4s steps(1) infinite; }
-  @keyframes led { 50% { opacity: 0.25; } }
-
-  .flow {
-    stroke-dasharray: 5 5;
-    animation: flow 0.9s linear infinite;
+  .star {
+    animation: shine 2s infinite alternate;
   }
-  @keyframes flow { to { stroke-dashoffset: -20; } }
-
-  .type {
-    stroke-dasharray: 100;
-    animation: type 3.6s var(--ease-out) infinite both;
+  .boat {
+    animation: sail 6s linear infinite alternate;
+  }
+  @keyframes sail {
+    to {
+      transform: translate(23px, 2px);
+    }
+  }
+  .cloud {
+    animation: drift 8s linear infinite alternate;
+  }
+  svg[data-panel] * {
+    animation-play-state: paused;
+  }
+  svg.current[data-panel] * {
+    animation-play-state: var(--play-state, paused);
+  }
+  @keyframes nod {
+    50% {
+      transform: rotate(4deg);
+    }
   }
   @keyframes type {
-    0% { stroke-dashoffset: 100; }
-    30%, 90% { stroke-dashoffset: 0; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
-  }
-
-  .signal {
-    stroke-dasharray: 14 86;
-    animation: signal 1.6s linear infinite;
-  }
-  @keyframes signal {
-    from { stroke-dashoffset: 100; }
-    to { stroke-dashoffset: 0; }
-  }
-
-  .node {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse { 30% { transform: scale(1.25); } 60% { transform: none; } }
-
-  .twinkle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: twinkle 2.4s ease-in-out infinite;
-  }
-  @keyframes twinkle { 50% { transform: rotate(45deg) scale(0.75); } }
-
-  .pop {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: pop 4s var(--ease-out) infinite both;
-  }
-  .pop.d1 { animation-delay: 0.3s; }
-  .pop.d2 { animation-delay: 0.6s; }
-  @keyframes pop {
-    0% { opacity: 0; transform: scaleX(0.3); }
-    15%, 100% { opacity: 1; transform: none; }
-  }
-
-  .draw {
-    stroke-dasharray: 100;
-    animation: draw 4s var(--ease-in-out) infinite both;
-  }
-  @keyframes draw {
-    0% { stroke-dashoffset: 100; }
-    45%, 100% { stroke-dashoffset: 0; }
-  }
-
-  .cursor { animation: cursor 4s var(--ease-in-out) infinite; }
-  @keyframes cursor {
-    0%, 100% { transform: none; }
-    30% { transform: translate(-22px, -30px); }
-    60% { transform: translate(16px, 4px); }
-  }
-
-  .knob { animation: knob 2s var(--ease-in-out) infinite; }
-  @keyframes knob { 40%, 90% { transform: translateX(24px); } }
-  .toggle-on { animation: toggle 2s var(--ease-in-out) infinite; }
-  @keyframes toggle {
-    0%, 100% { opacity: 0; }
-    40%, 90% { opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .team-art * {
-      animation: none !important;
+    to {
+      transform: translateY(5px);
     }
-    .scene,
-    .who-design,
-    .toggle-on { opacity: 0; }
-    .s1,
-    .who-back { opacity: 1; }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.65;
+    }
+    to {
+      transform: translateY(-12px);
+      opacity: 0;
+    }
+  }
+  @keyframes shine {
+    to {
+      opacity: 0.4;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(38px);
+    }
   }
 </style>

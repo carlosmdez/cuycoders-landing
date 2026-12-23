@@ -1,0 +1,238 @@
+---
+import Playback from './Playback.astro';
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/clients/*.{svg,png,webp,jpg}',
+  { eager: true },
+);
+const logos = new Map(
+  Object.entries(files).map(([path, file]) => [
+    path
+      .split('/')
+      .pop()!
+      .replace(/\.\w+$/, '')
+      .replaceAll('-', ' ')
+      .normalize('NFC'),
+    file.default,
+  ]),
+);
+const featured = [
+  'SECTUR',
+  'Horizon',
+  'NRL Consultores',
+  'Consultores Jurídico y Pericial',
+  'La Sandía Financiera',
+  'FG2G',
+];
+const clients = [...new Set([...featured, ...logos.keys()])];
+---
+
+<div class="clients" id="clientes">
+  <h3>{locale === 'es' ? 'Nuestros clientes' : 'Our clients'}</h3>
+  <Playback es={locale === 'es'} />
+  <div class="window">
+    <div class="track">
+      <ul>
+        {clients.map((name) => {
+          const logo = logos.get(name);
+          const tourism = name === 'SECTUR';
+          return (
+            <li data-client={name}>
+              {logo ? (
+                <Image
+                  src={logo}
+                  alt={tourism ? 'SECTUR — Secretaría de Turismo' : name}
+                  width={Math.min(logo.width, 600)}
+                  quality={95}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span>{name}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</div>
+<style>
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: var(--text-title);
+    text-align: center;
+  }
+  h3::before,
+  h3::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+  ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    row-gap: 24px;
+  }
+  li {
+    display: grid;
+    place-items: center;
+    flex: 0 0 16.666%;
+    min-width: 0;
+    overflow: hidden;
+    height: 90px;
+    mix-blend-mode: multiply;
+  }
+  img {
+    width: 76%;
+    max-width: 162px;
+    height: auto;
+    max-height: 80px;
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.15);
+  }
+  [data-client='SECTUR'] img {
+    width: 94%;
+    max-width: 210px;
+    max-height: none;
+    grid-area: 1/1;
+    align-self: center;
+    filter: grayscale(1) brightness(0.83) contrast(1.85);
+  }
+  [data-client='SECTUR'] {
+    grid-template-rows: 100%;
+  }
+  [data-client='NRL Consultores'] img {
+    max-width: 132px;
+  }
+  [data-client='Consultores Jurídico y Pericial'] img {
+    width: 93%;
+    max-width: 200px;
+    filter: grayscale(1) invert(1) contrast(0.78);
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #403c3e;
+    font: 800 italic clamp(26px, 2.75vw, 38px)/1 var(--display);
+    letter-spacing: -0.055em;
+  }
+  [data-client='La Sandía Financiera'] img {
+    transform: scale(1.6) translateY(-4%);
+  }
+  @media (max-width: 980px) {
+    li {
+      flex-basis: 33.33%;
+    }
+    ul {
+      justify-content: center;
+    }
+  }
+  @media (max-width: 590px) {
+    li {
+      flex-basis: 50%;
+      height: 74px;
+    }
+    img {
+      max-height: 70px;
+    }
+    ul {
+      margin-top: 20px;
+      row-gap: 14px;
+    }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.clients').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const copy = track.querySelector('ul')!.cloneNode(true) as HTMLUListElement;
+    copy.setAttribute('aria-hidden', 'true');
+    track.append(copy);
+    const button = root.querySelector<HTMLButtonElement>('[data-playback]')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      button.hidden = motion.matches;
+      root.classList.toggle('scrolling', !motion.matches);
+      button.setAttribute(
+        'aria-label',
+        (button.classList.contains('paused')
+          ? button.dataset.play
+          : button.dataset.pause)!,
+      );
+    }
+    button.addEventListener('click', () => {
+      button.classList.toggle('paused');
+      sync();
+    });
+    motion.addEventListener('change', sync);
+    sync();
+  });
+</script>
+<style>
+  .clients {
+    position: relative;
+  }
+  .clients :global([data-playback]) {
+    position: absolute;
+    right: 0;
+    top: -5px;
+    box-shadow: 0 0 0 8px var(--paper);
+  }
+  ul[aria-hidden] {
+    display: none;
+  }
+  .scrolling .window {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 5%,
+      black 95%,
+      transparent
+    );
+    mix-blend-mode: multiply;
+  }
+  .scrolling .track {
+    display: flex;
+    width: max-content;
+    animation: slide 52s linear infinite;
+  }
+  .scrolling ul {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .scrolling li {
+    flex: none;
+    width: clamp(174px, 19vw, 232px);
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .clients :global(.paused) + .window .track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .scrolling .window:hover .track {
+      animation-play-state: paused;
+    }
+  }
+  @media (max-width: 590px) {
+    h3 {
+      gap: 12px;
+      font-size: 20px;
+    }
+  }
+</style>

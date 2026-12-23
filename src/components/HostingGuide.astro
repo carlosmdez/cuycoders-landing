@@ -1,0 +1,268 @@
+---
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const es = locale === 'es';
+const limits = es
+  ? [
+      [
+        'Base de datos',
+        'Es el espacio donde se guardan tus registros. En 1 GB suelen caber cientos de miles de clientes o pedidos. Las fotos y los documentos se guardan aparte.',
+      ],
+      [
+        'Tráfico mensual',
+        'Son los datos que tu app envía a quienes la usan. Si cada visita descarga 2 MB, 20 GB alcanzan para unas 10,000 visitas al mes.',
+      ],
+      [
+        'Horas para ajustes',
+        'Es tiempo de nuestro equipo para corregir un error, cambiar un texto o modificar una pantalla de tu app. Las funciones nuevas se cotizan aparte.',
+      ],
+    ]
+  : [
+      [
+        'Database',
+        'The space where your records live. 1 GB usually fits hundreds of thousands of customers or orders. Photos and documents are stored separately.',
+      ],
+      [
+        'Monthly traffic',
+        'The data your app sends to the people using it. If each visit downloads 2 MB, 20 GB covers about 10,000 visits a month.',
+      ],
+      [
+        'Hours for app changes',
+        'Time from our team to fix a bug, edit copy or change a screen in your app. New features are quoted separately.',
+      ],
+    ];
+const heads = es
+  ? ['Tarea', 'Servidor por tu cuenta', 'Con Cuy Coders']
+  : ['Task', 'Your own server', 'With Cuy Coders'];
+const rows = es
+  ? [
+      [
+        'Configuración',
+        'Instalas y conectas todo',
+        'La dejamos lista y publicada',
+      ],
+      [
+        'Actualizaciones de seguridad',
+        'Las aplicas tú',
+        'Las aplicamos nosotros',
+      ],
+      [
+        'Respaldos',
+        'Los programas y compruebas tú',
+        'Son automáticos, con la frecuencia indicada en tu cotización',
+      ],
+      [
+        'Si la app falla',
+        'Buscas la causa por tu cuenta',
+        'La atendemos en el horario acordado',
+      ],
+      [
+        'Cambios en tu app',
+        'Contratas a alguien',
+        '1 hora al mes en Plus y 3 en Pro',
+      ],
+      [
+        'Costo',
+        'Suele cobrarse en dólares',
+        'Precio mensual o anual en pesos, con impuestos incluidos',
+      ],
+      [
+        'Si decides irte',
+        'Haces la migración tú',
+        'Te entregamos una copia de tu base de datos',
+      ],
+    ]
+  : [
+      [
+        'Setup',
+        'You install and connect everything',
+        'We leave it configured and live',
+      ],
+      ['Security updates', 'You apply them', 'We apply them'],
+      [
+        'Backups',
+        'You schedule and check them',
+        'Automated, at the frequency stated in your quote',
+      ],
+      [
+        'If the app fails',
+        'You find the cause yourself',
+        'We handle it during agreed hours',
+      ],
+      [
+        'Changes to your app',
+        'You hire someone',
+        '1 hour a month on Plus and 3 on Pro',
+      ],
+      [
+        'Cost',
+        'Usually billed in US dollars',
+        'Monthly or annual pricing in Mexican pesos, taxes included',
+      ],
+      [
+        'If you leave',
+        'You handle the migration',
+        'We hand over a copy of your database',
+      ],
+    ];
+---
+
+<section class="wrap limits" aria-labelledby="limits-title">
+  <h2 id="limits-title">
+    {es ? 'Qué significa cada límite' : 'What each limit means'}
+  </h2>
+  <dl>
+    {limits.map(([name, text]) => (
+      <div>
+        <dt>{name}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="compare" aria-labelledby="compare-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="compare-title">
+        {es
+          ? '¿Por qué no solo rentar un servidor?'
+          : 'Why not just rent a server?'}
+      </h2>
+      <p>
+        {es
+          ? 'Un servidor por tu cuenta cuesta menos, pero alguien tiene que mantenerlo. En nuestros planes ese trabajo ya está incluido.'
+          : 'A server of your own costs less, but someone has to maintain it. Our plans already include that work.'}
+      </p>
+    </div>
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          {heads.map((head) => (
+            <th role="columnheader" scope="col">
+              {head}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rows.map(([task, own, ours]) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">
+              {task}
+            </th>
+            <td role="cell">{own}</td>
+            <td role="cell">{ours}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .limits {
+    padding-block: 56px 72px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    margin: 32px 0 0;
+  }
+  dt {
+    font: 650 var(--text-title-sm) / 1.3 var(--display);
+    letter-spacing: -0.02em;
+  }
+  dd {
+    margin: 8px 0 0;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .compare {
+    background: var(--tint-sand);
+  }
+  .compare p {
+    margin-top: 16px;
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    line-height: 1.45;
+  }
+  th,
+  td {
+    padding: 15px 20px 15px 0;
+    border-bottom: 1px solid #211d1f1a;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 600;
+  }
+  tbody th {
+    width: 27%;
+  }
+  td {
+    color: var(--muted);
+  }
+  td:last-child {
+    width: 40%;
+    padding-right: 0;
+    color: var(--ink);
+  }
+  thead th {
+    padding-top: 0;
+  }
+  thead th:first-child {
+    font-size: 0;
+  }
+  thead th:last-child {
+    color: var(--accent-hover);
+  }
+  @media (max-width: 800px) {
+    .limits {
+      padding-block: 32px 48px;
+    }
+    dl {
+      grid-template-columns: 1fr;
+      margin-top: 22px;
+    }
+  }
+  @media (max-width: 600px) {
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+      padding-block: 14px;
+      border-bottom: 1px solid #211d1f1a;
+    }
+    th,
+    td,
+    td:last-child {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    tbody th {
+      width: auto;
+      grid-column: 1 / -1;
+    }
+    thead th:first-child {
+      display: none;
+    }
+    thead th {
+      font-size: var(--text-ui);
+    }
+    td {
+      font-size: var(--text-button);
+    }
+  }
+</style>

@@ -26,7 +26,7 @@ const pages = new Map(
   ),
 );
 const localized = [...pages].filter(([path]) => /^\/(es|en)\//.test(path));
-assert.equal(localized.length, 28, 'Fourteen public pages in each language');
+assert.equal(localized.length, 42, 'Twenty-one public pages in each language');
 const origin = process.env.SITE_URL || 'https://cuycoders.com';
 const titles = new Set();
 const descriptions = new Set();
@@ -78,16 +78,28 @@ for (const [path, html] of localized) {
         `${path}: missing anchor ${url.hash}`,
       );
   }
-  const schema = html.match(
-    /<script type="application\/ld\+json">(.*?)<\/script>/s,
-  );
-  if (schema)
+  const schemas = [
+    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+  ].map(([, json]) => JSON.parse(json));
+  for (const schema of schemas) {
+    if (schema['@type'] === 'BreadcrumbList') {
+      const last = schema.itemListElement.at(-1).item;
+      assert.equal(new URL(last).pathname, path, `${path}: breadcrumb`);
+      continue;
+    }
     assert.equal(
-      JSON.parse(schema[1]).author?.name ||
-        JSON.parse(schema[1]).provider?.name ||
-        JSON.parse(schema[1]).name,
+      schema.author?.name || schema.provider?.name || schema.name,
       'Cuy Coders',
     );
+    // Prices sent to search engines must match the ones visitors read.
+    for (const offer of schema.hasOfferCatalog?.itemListElement ?? []) {
+      const { price, minPrice } = offer.priceSpecification;
+      assert.ok(
+        html.includes('$' + (price ?? minPrice).toLocaleString('en-US')),
+        `${path}: ${offer.name} price is not visible`,
+      );
+    }
+  }
   const alternative =
     html.match(/class="language"[^>]*href="([^"]+)"/) ||
     html.match(/href="([^"]+)"[^>]*class="language"/);
@@ -157,13 +169,35 @@ for (const locale of ['es', 'en']) {
   assert.match(contact, /data-contact-success/);
   assert.match(plans, /id="alojamiento"/);
   const service = locale === 'es' ? 'Alojamiento' : 'Hosting';
-  assert.equal(plans.split(`data-service="${service}"`).length - 1, 4);
+  const planLinks = (plans.match(/<a\b[^>]*>/g) ?? []).filter((tag) =>
+    tag.includes(`data-service="${service}"`),
+  );
+  for (const period of ['monthly', 'annual']) {
+    const chosen = planLinks.filter((tag) =>
+      tag.includes(`data-period="${period}"`),
+    );
+    assert.equal(chosen.length, 4);
+    const ids = chosen.map((tag) => {
+      const href = tag.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+      const target = new URL(href, 'https://cuycoders.com');
+      assert.equal(target.pathname, es ? '/es/contacto/' : '/en/contact/');
+      assert.equal(target.searchParams.get('service'), 'hosting');
+      assert.equal(target.searchParams.get('billing'), period);
+      return target.searchParams.get('plan');
+    });
+    assert.deepEqual(ids.sort(), ['empresarial', 'inicial', 'plus', 'pro']);
+  }
   assert.equal(contact.split(`value="${service}"`).length - 1, 1);
   assert.doesNotMatch(
     contact,
     /Cancelar alojamiento|Cancel hosting|(?:Alojamiento|Hosting) ·/,
   );
+  assert.ok(contact.includes('data-id="launch"'));
   assert.ok(pages.has(`/${locale}/hosting/`));
+  assert.ok(
+    home.includes(es ? '/es/publicar-app-ia/' : '/en/launch-ai-app/'),
+    `${locale}: home links to the launch offer`,
+  );
   assert.equal(
     (home.match(/rel="preload"[^>]*as="font"/g) || []).length,
     2,

@@ -1,7 +1,8 @@
 ---
 import { catalog } from '../i18n/catalog';
-import { ArrowUpRight, ChevronDown, CircleCheck } from '@lucide/astro';
+import { Send, ChevronDown, CircleCheck } from '@lucide/astro';
 import { hosting } from '../i18n/hosting';
+import { launch } from '../i18n/launch';
 import { getCopy, type Locale } from '../i18n/content';
 
 interface Props {
@@ -9,9 +10,50 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { service } = hosting(locale);
+const { service, plans } = hosting(locale);
+const offer = launch(locale);
 const copy = getCopy(locale);
 const isSpanish = locale === 'es';
+// Plan buttons link here with ?plan=…, which prefills the message.
+const interest = Object.fromEntries([
+  ...plans.map((plan) => [
+    plan.id,
+    isSpanish
+      ? `Me interesa el plan de alojamiento ${plan.name}. `
+      : `I’m interested in the ${plan.name} hosting plan. `,
+  ]),
+  ...plans.flatMap(({ id, name }) => [
+    [
+      id + '-annual',
+      isSpanish
+        ? `Me interesa el plan de alojamiento ${name} con pago anual. `
+        : `I’m interested in the ${name} hosting plan with annual billing. `,
+    ],
+    [
+      id + '-monthly',
+      isSpanish
+        ? `Me interesa el plan de alojamiento ${name} con pago mensual. `
+        : `I’m interested in the ${name} hosting plan with monthly billing. `,
+    ],
+  ]),
+  ...offer.packages.map((item) => [
+    item.id,
+    isSpanish
+      ? `Me interesa el paquete ${item.name} para mi app. `
+      : `I’m interested in the ${item.name} package for my app. `,
+  ]),
+]);
+const next = isSpanish
+  ? [
+      'Revisamos tu mensaje y respondemos al correo que nos indiques.',
+      'Si es necesario, agendamos una llamada para resolver dudas.',
+      'Te enviamos una propuesta con alcance, precio y fechas.',
+    ]
+  : [
+      'We read your message and reply to the email you provide.',
+      'If needed, we schedule a call to answer questions.',
+      'We send a proposal with scope, price and dates.',
+    ];
 const placeholders = isSpanish
   ? {
       name: 'Tu nombre',
@@ -40,8 +82,8 @@ const placeholders = isSpanish
           <p class="section-intro">{copy.contact.description}</p>
           <p class="contact-hint">
             {isSpanish
-              ? 'Si ya tienes un sistema, describe qué usas hoy y qué te gustaría cambiar. Evita incluir contraseñas o datos de clientes.'
-              : 'If you already have a system, describe what you use and what you want to change. Leave out passwords and customer data.'}
+              ? 'Si ya tienes una app o un sistema, agrega el enlace e indícanos qué te gustaría cambiar. No incluyas contraseñas ni datos de clientes.'
+              : 'If you already have an app or system, add the link and tell us what you want to change. Leave out passwords and customer data.'}
           </p>
         </div>
       </div>
@@ -55,6 +97,7 @@ const placeholders = isSpanish
             method="POST"
             data-sending={copy.contact.sending}
             data-error={copy.contact.error}
+            data-interest={JSON.stringify(interest)}
           >
             <input type="hidden" name="language" value={locale} />
             <input type="hidden" name="_fs_loaded_at" data-loaded-at />
@@ -103,6 +146,9 @@ const placeholders = isSpanish
                       {s.name}
                     </option>
                   ))}
+                  <option data-id="launch" value={offer.service}>
+                    {offer.service}
+                  </option>
                   <option data-id="hosting" value={service}>
                     {service}
                   </option>
@@ -127,7 +173,7 @@ const placeholders = isSpanish
 
             <button class="button button-primary" type="submit">
               <span data-submit-label>{copy.contact.button}</span>
-              <ArrowUpRight size={18} stroke-width={1.8} aria-hidden="true" />
+              <Send size={18} stroke-width={1.8} aria-hidden="true" />
             </button>
             <p
               class="form-note"
@@ -150,6 +196,15 @@ const placeholders = isSpanish
           </div>
         </div>
       </div>
+
+      <div class="contact-next">
+        <h2>{isSpanish ? 'Próximos pasos' : 'What happens next'}</h2>
+        <ol>
+          {next.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -157,7 +212,24 @@ const placeholders = isSpanish
 <script>
   import { initContactForms } from '../lib/contact-form';
   const select = document.querySelector<HTMLSelectElement>('#contact-service');
-  const requested = new URLSearchParams(location.search).get('service');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('service');
+  const plan = params.get('plan');
+  const billing = params.get('billing');
+  const period =
+    requested === 'hosting' && (billing === 'annual' || billing === 'monthly')
+      ? billing
+      : null;
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const message =
+    document.querySelector<HTMLTextAreaElement>('#contact-message');
+  if (plan && form && message && !message.value) {
+    const interest: Record<string, string> = JSON.parse(
+      form.dataset.interest ?? '{}',
+    );
+    const key = period ? plan + '-' + period : plan;
+    if (Object.hasOwn(interest, key)) message.value = interest[key];
+  }
   if (select && requested) {
     const match = Array.from(select.options).find(
       (option) => option.dataset.id === requested,
@@ -168,11 +240,42 @@ const placeholders = isSpanish
   function syncLanguageLink() {
     if (!language || !select) return;
     const service = select.selectedOptions[0]?.dataset.id;
-    language.search = service
-      ? new URLSearchParams({ service }).toString()
-      : '';
+    const next = new URLSearchParams();
+    if (service) next.set('service', service);
+    if (service === requested && plan) {
+      next.set('plan', plan);
+      if (period) next.set('billing', period);
+    }
+    language.search = next.toString();
   }
   syncLanguageLink();
   select?.addEventListener('change', syncLanguageLink);
   initContactForms();
 </script>
+<style>
+  h2 {
+    margin-top: 12px;
+    font-size: var(--text-title);
+  }
+  ol {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding-left: 20px;
+    list-style: decimal;
+    color: var(--muted);
+  }
+  li {
+    max-width: 46ch;
+    padding-left: 6px;
+  }
+  li::marker {
+    color: var(--accent);
+    font-weight: 650;
+  }
+  /* The confirmation heading keeps its own scale. */
+  .contact-success h2 {
+    margin-top: 0;
+    font-size: var(--text-success-title);
+  }
+</style>

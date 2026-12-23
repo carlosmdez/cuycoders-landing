@@ -1,0 +1,232 @@
+---
+import { ArrowUpRight, Check, Minus } from '@lucide/astro';
+import type { Locale } from '../i18n/content';
+interface Plan {
+  id: string;
+  name: string;
+  amount: string;
+  yearly?: { amount: string; equivalent: string; savings: string };
+  detail: string;
+  features: string[];
+  /** Something this plan does not cover, listed last without a check. */
+  excluded?: string;
+  href: string;
+  from?: boolean;
+}
+interface Props {
+  locale: Locale;
+  plans: Plan[];
+  action: string;
+  service?: string;
+}
+const { locale, plans, action, service } = Astro.props;
+const es = locale === 'es';
+const tints = ['peach', 'sky', 'lilac', 'sage'];
+---
+
+<div class:list={['plans', { three: plans.length === 3 }]}>
+  {plans.map((plan, i) => (
+    <article class={tints[i]}>
+      <h3>{plan.name}</h3>
+      <p>{plan.detail}</p>
+      <p class="price" data-period={plan.yearly && 'monthly'}>
+        <span>{plan.from && (es ? 'Desde' : 'From')}</span>
+        <strong>{plan.amount}</strong>{' '}
+        {plan.yearly ? (es ? 'MXN al mes' : 'MXN per month') : 'MXN'}
+      </p>
+      {plan.yearly && (
+        <p class="price" data-period="annual">
+          <span>{plan.from && (es ? 'Desde' : 'From')}</span>
+          <strong>{plan.yearly.amount}</strong>{' '}
+          {es ? 'MXN al año' : 'MXN per year'}
+          <small>
+            {es ? 'Equivale a ' : 'Equivalent to '}
+            {plan.yearly.equivalent}
+            {es ? ' al mes' : ' per month'}
+          </small>
+          <b>
+            {es ? 'Ahorras ' : 'Save '}
+            {plan.yearly.savings}
+            {es ? ' al año' : ' a year'}
+          </b>
+        </p>
+      )}
+      <ul>
+        {plan.features.map((feature) => (
+          <li>
+            <Check size={17} aria-hidden="true" />
+            {feature}
+          </li>
+        ))}
+        {plan.excluded && (
+          <li class="excluded">
+            <Minus size={17} aria-hidden="true" />
+            {plan.excluded}
+          </li>
+        )}
+      </ul>
+      {(plan.yearly ? ['monthly', 'annual'] : [undefined]).map((period) => (
+        <a
+          class="button button-secondary"
+          data-period={period}
+          href={period ? `${plan.href}&billing=${period}` : plan.href}
+          data-service={service}
+          aria-label={`${action}: ${plan.name}`}
+        >
+          {action}
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      ))}
+    </article>
+  ))}
+</div>
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  article {
+    display: grid;
+    /* Shared rows keep prices, lists and buttons aligned across plans. */
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    gap: 0;
+    padding: 28px 24px 24px;
+    border-radius: var(--radius-panel);
+    background: var(--light), var(--tint);
+    box-shadow: var(--edge), var(--lift);
+  }
+  .peach {
+    --tint: var(--tint-peach);
+  }
+  .sky {
+    --tint: var(--tint-sky);
+  }
+  .lilac {
+    --tint: var(--tint-lilac);
+  }
+  .sage {
+    --tint: var(--tint-sage);
+  }
+  h3 {
+    font-size: 25px;
+  }
+  article > p:not(.price) {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .price {
+    margin-top: 20px;
+    font-size: var(--text-ui);
+  }
+  .price span {
+    display: block;
+    min-height: 1.65em;
+  }
+  .price strong {
+    font: 650 34px/1.1 var(--display);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .price[data-period] strong {
+    display: block;
+  }
+  .price small,
+  .price b {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .price small {
+    margin-top: 8px;
+  }
+  .price b {
+    color: var(--accent-hover);
+    font-weight: 650;
+  }
+  ul {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    margin: 22px 0 26px;
+    padding: 22px 0 0;
+    border-top: 1px solid #211d1f1a;
+    list-style: none;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  li {
+    display: flex;
+    gap: 10px;
+  }
+  li :global(svg) {
+    margin-top: 2px;
+    color: var(--accent-hover);
+  }
+  .excluded,
+  .excluded :global(svg) {
+    color: var(--muted);
+  }
+  .button {
+    width: 100%;
+    justify-content: space-between;
+    padding-inline: 20px;
+  }
+  /* All plans look alike at rest; the one being considered lights up. */
+  .button:focus-visible {
+    background: var(--cuy);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    article {
+      transition:
+        box-shadow var(--duration-hover) ease,
+        transform var(--duration-hover) var(--ease-out);
+    }
+    article:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        var(--edge),
+        0 26px 40px -26px #211d1f73;
+    }
+    article:hover .button {
+      background: var(--cuy);
+      box-shadow: none;
+    }
+    article .button:hover {
+      background: var(--cuy-hover);
+    }
+    .button :global(svg) {
+      transition: transform var(--duration-hover) var(--ease-out);
+    }
+    article:hover .button :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (max-width: 1050px) {
+    .plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .three {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .plans,
+    .three {
+      grid-template-columns: 1fr;
+    }
+    .price span {
+      min-height: 0;
+    }
+    ul {
+      margin-block: 18px 22px;
+    }
+  }
+</style>

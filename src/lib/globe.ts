@@ -71,15 +71,15 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.translate(56, 46);
   ctx.rotate(-0.16);
   const ocean = ctx.createRadialGradient(-16, -21, 1, 0, 0, radius);
-  ocean.addColorStop(0, '#4862ad');
-  ocean.addColorStop(0.65, '#20366a');
-  ocean.addColorStop(0.95, '#142653');
-  ocean.addColorStop(1, '#5478bb');
+  ocean.addColorStop(0, '#5a5257');
+  ocean.addColorStop(0.65, '#2b2629');
+  ocean.addColorStop(0.95, '#171416');
+  ocean.addColorStop(1, '#7d7176');
   circle(0, 0, radius, ocean);
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#c8e8ff');
-  light.addColorStop(0.55, '#89b8ff');
-  light.addColorStop(1, '#6887db');
+  light.addColorStop(0, '#fff6ec');
+  light.addColorStop(0.55, '#ffdcbc');
+  light.addColorStop(1, '#f0a469');
   ctx.fillStyle = light;
   ctx.beginPath();
   for (const p of dots) {
@@ -99,7 +99,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? '#72ffcf' : '#ffb879';
+    const color = i % 2 ? '#ffe3c8' : '#ff9d4d';
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);
@@ -118,8 +118,25 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   }
   for (const { x, y, z } of nodes) {
     if (z <= 0) continue;
-    circle(x, y, 1.8, '#77ffdd44');
-    circle(x, y, 1, '#70fdd6');
+    circle(x, y, 1.8, '#ff9d4d55');
+    circle(x, y, 1, '#ffa75e');
     circle(x, y, 0.55, 'white');
+  }
+  // Only the near half of the satellite trail crosses the globe.
+  ctx.rotate(-0.28);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 49, 14, 0, -0.48, Math.PI + 0.48);
+  ctx.strokeStyle = '#ed944c';
+  ctx.lineWidth = 0.32;
+  ctx.stroke();
+  const orbit = seconds * 1.4;
+  for (const offset of [0, Math.PI]) {
+    const a = orbit + offset;
+    const x = 49 * Math.cos(a),
+      y = 14 * Math.sin(a);
+    if (y < 0 && Math.hypot(x, y) < radius) continue;
+    circle(x, y, 2.6, '#ff9d4d45');
+    circle(x, y, 1.25, '#ed8433');
+    circle(x, y, 0.65, 'white');
   }
 }

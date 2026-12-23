@@ -3,7 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import ProjectBenefits from '../../components/ProjectBenefits.astro';
 import Hero from '../../components/Hero.astro';
 import Services from '../../components/Services.astro';
+import Values from '../../components/Values.astro';
+import Experience from '../../components/Experience.astro';
 import Studio from '../../components/Studio.astro';
+import Closing from '../../components/Closing.astro';
 import Advisor from '../../components/Advisor.astro';
 import { locales, type Locale } from '../../i18n/content';
 import { routes } from '../../i18n/catalog';
@@ -16,14 +19,15 @@ const title = es
   ? 'Desarrollo de software a la medida en México | Cuy Coders'
   : 'Custom software development in Mexico | Cuy Coders';
 const description = es
-  ? 'Diseñamos páginas web, aplicaciones para Android y iOS y sistemas empresariales en México. Explora precios y solicita una cotización para tu proyecto.'
-  : 'We build websites, Android and iOS apps and custom business software in Mexico. Compare starting prices and request a project quote.';
+  ? 'Crea tu página web, app o sistema a la medida con un equipo de ingeniería en México. Consulta los precios y solicita una cotización sin costo.'
+  : 'Build your website, app or custom business system with an engineering team in Mexico. See published prices and request a free quote.';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Cuy Coders',
   description,
   url: Astro.site?.href,
+  areaServed: { '@type': 'Country', name: 'México' },
   logo: new URL('/icon-192.png', Astro.site).href,
 };
 const links = routes(locale);
@@ -44,6 +48,9 @@ const legacy = {
   <Hero locale={locale} />
   <ProjectBenefits locale={locale} />
   <Services locale={locale} />
+  <Values locale={locale} />
+  <Experience locale={locale} />
   <Studio locale={locale} />
   <Advisor locale={locale} />
+  <Closing locale={locale} />
 </Layout>

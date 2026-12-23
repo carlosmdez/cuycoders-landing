@@ -8,6 +8,7 @@ export function routes(locale: Locale) {
     services: home + (es ? 'servicios/' : 'services/'),
     hosting: home + (es ? 'alojamiento/' : 'managed-hosting/'),
     about: home + (es ? 'nosotros/' : 'about/'),
+    launch: home + (es ? 'publicar-app-ia/' : 'launch-ai-app/'),
     contact: home + (es ? 'contacto/' : 'contact/'),
     blog: home + 'blog/',
   };
@@ -37,6 +38,7 @@ export function catalog(locale: Locale) {
     web: {
       slug: tr('paginas-web', 'websites'),
       name: tr('Páginas web', 'Websites'),
+      hint: tr('Para darte a conocer', 'To introduce your business'),
       title: tr(
         'Diseño y desarrollo de páginas web en México',
         'Website design and development in Mexico',
@@ -46,44 +48,44 @@ export function catalog(locale: Locale) {
         'I want to reach new customers online',
       ),
       summary: tr(
-        'Presenta tus servicios y recibe solicitudes de clientes desde tu propio sitio.',
-        'Showcase your services and receive inquiries through your own website.',
+        'Date a conocer con un sitio donde se entienda quién eres, qué ofreces y qué trabajos has hecho.',
+        'Introduce yourself with a site that explains who you are, what you offer and the work you’ve done.',
       ),
       advice: tr(
-        'Una sola página funciona para una campaña con un objetivo concreto. Si ofreces varios servicios, conviene dedicar una página a cada uno para que tus clientes encuentren lo que buscan.',
-        'One page works well for a campaign with a single goal. If you offer several services, give each one its own page so visitors can find the right information.',
+        'Una sola página basta para presentar lo esencial de tu negocio o un servicio. Si ofreces varios, conviene dedicar una página a cada uno para que tus clientes encuentren lo que buscan.',
+        'One page is enough to present the essentials of your business or a single service. If you offer several, give each one its own page so visitors can find the right information.',
       ),
       items: [
         item(
-          7500,
-          'Página de campaña',
+          9900,
+          'Página informativa',
           'Landing page',
-          'Una página para promocionar un servicio, con formulario o enlace a WhatsApp.',
-          'A single page for one offer, with an inquiry form or WhatsApp link.',
+          'Todo lo esencial en una sola página, con formulario o enlace a WhatsApp. También se conoce como landing page.',
+          'The essentials on a single page, with an inquiry form or WhatsApp link.',
         ),
         item(
-          12000,
+          16900,
           'Sitio profesional',
           'Professional website',
           'Hasta cinco páginas para presentar tu negocio, tus servicios y tus datos de contacto.',
           'Up to five pages covering your business, services and contact details.',
         ),
         item(
-          20000,
-          'Sitio corporativo',
-          'Corporate website',
-          'Secciones por área de negocio, navegación personalizada y formularios por departamento.',
-          'Dedicated business areas, custom navigation and department-specific forms.',
-        ),
-        item(
-          25000,
+          29000,
           'Sitio autoadministrable',
           'Editable website',
           'Un editor para publicar artículos o actualizar servicios sin modificar el código.',
           'An editor to publish articles or update services without changing code.',
         ),
         item(
-          8000,
+          34000,
+          'Sitio corporativo',
+          'Corporate website',
+          'Secciones por área de negocio, navegación personalizada y formularios por departamento.',
+          'Dedicated business areas, custom navigation and department-specific forms.',
+        ),
+        item(
+          14000,
           'Rediseño',
           'Website redesign',
           'Revisión del sitio actual y actualización de la navegación y el diseño móvil.',
@@ -110,14 +112,15 @@ export function catalog(locale: Locale) {
     mobile: {
       slug: tr('aplicaciones-moviles', 'mobile-apps'),
       name: tr('Aplicaciones móviles', 'Mobile apps'),
+      hint: tr('Para Android y iOS', 'For Android and iOS'),
       title: tr(
         'Desarrollo de aplicaciones para Android y iOS',
         'Android and iOS app development',
       ),
       goal: tr('Quiero una aplicación para celular', 'I need a mobile app'),
       summary: tr(
-        'Crea una app para tus clientes o dale a tu equipo acceso a sus herramientas desde el celular.',
-        'Build an app for your customers or give your team mobile access to the tools they use.',
+        'Crea una app para vender, recibir reservaciones o registrar el trabajo de tu equipo.',
+        'Build an app to sell, take bookings or log your team’s work.',
       ),
       advice: tr(
         'Para probar una idea, empieza con una sola tarea y una plataforma. Si tu equipo necesita administrar usuarios o revisar reportes desde una computadora, considera incluir un panel web.',
@@ -125,28 +128,28 @@ export function catalog(locale: Locale) {
       ),
       items: [
         item(
-          40000,
+          79000,
           'Primera versión (MVP)',
           'First release (MVP)',
           'Un flujo principal en una plataforma para validar la idea con usuarios reales.',
           'One core workflow on a single platform to test your idea with real users.',
         ),
         item(
-          50000,
+          98000,
           'Android o iOS',
           'Android or iOS',
           'Diseño personalizado para una plataforma y conexión a un servicio existente.',
           'A custom interface on one platform connected to an existing service.',
         ),
         item(
-          70000,
+          135000,
           'Android e iOS',
           'Android and iOS',
           'Una base de código compartida con pruebas en ambos sistemas.',
           'One shared codebase tested on both platforms.',
         ),
         item(
-          90000,
+          195000,
           'Aplicación con administración',
           'App with administration',
           'Aplicación, servidor de datos y panel web para administrar usuarios y contenido.',
@@ -176,6 +179,10 @@ export function catalog(locale: Locale) {
     systems: {
       slug: tr('sistemas-a-medida', 'custom-software'),
       name: tr('Sistemas a medida', 'Custom systems'),
+      hint: tr(
+        'Clientes, inventario y reportes',
+        'Customers, inventory and reports',
+      ),
       title: tr(
         'Aplicaciones web y sistemas empresariales a medida',
         'Custom web apps and business software',
@@ -185,44 +192,44 @@ export function catalog(locale: Locale) {
         'I need to manage business operations',
       ),
       summary: tr(
-        'Reúne la información de tus clientes, asigna tareas y consulta el avance de cada proyecto.',
-        'Keep customer information in one place, assign tasks and track progress on each project.',
+        'Reemplaza las hojas de cálculo que ya se quedaron cortas por un sistema con tus clientes, tu inventario y tus reportes.',
+        'Replace the spreadsheets you’ve outgrown with one system for your customers, inventory and reports.',
       ),
       advice: tr(
-        'Empieza por el proceso que más tiempo te quita. Por ejemplo, si recibes solicitudes por correo y las asignas en una hoja de cálculo, un portal puede reunir la captura, la asignación y el seguimiento.',
+        'Empieza por el proceso que más tiempo consume. Por ejemplo, si recibes solicitudes por correo y las asignas en una hoja de cálculo, un portal puede reunir la captura, la asignación y el seguimiento.',
         'Start with the most time-consuming process. If requests arrive by email and assignments live in a spreadsheet, a portal can handle intake, assignments and tracking.',
       ),
       items: [
         item(
-          30000,
+          48000,
           'Aplicación web',
           'Web application',
           'Un proceso principal con acceso de usuarios, base de datos y un panel sencillo.',
           'One workflow with user sign-in, a database and a basic dashboard.',
         ),
         item(
-          35000,
+          58000,
           'Portal de clientes',
           'Customer portal',
           'Acceso privado para consultar el estado de solicitudes o documentos.',
           'Private access to documents or request status.',
         ),
         item(
-          60000,
+          95000,
           'Gestión empresarial y CRM',
           'Business management and CRM',
           'Seguimiento de clientes, tareas por responsable y reportes para tu equipo.',
           'Track customer relationships, assign tasks and report on team activity.',
         ),
         item(
-          100000,
+          165000,
           'Plataforma por suscripción (SaaS)',
           'Subscription platform (SaaS)',
           'Espacios separados por cliente, usuarios y administración de planes.',
           'Separate customer workspaces, user accounts and plan management.',
         ),
         item(
-          150000,
+          260000,
           'Gestión de recursos (ERP)',
           'Resource planning (ERP)',
           'Módulos conectados para compras, inventario y operación, con entregas por etapas.',
@@ -252,6 +259,10 @@ export function catalog(locale: Locale) {
     tech: {
       slug: tr('servicios-tecnologicos', 'technical-services'),
       name: tr('Servicios tecnológicos', 'Technical services'),
+      hint: tr(
+        'Backend, integraciones y soporte',
+        'Backend, integrations and support',
+      ),
       title: tr(
         'Backend, integraciones y mantenimiento de software',
         'Backend development, integrations and maintenance',
@@ -261,8 +272,8 @@ export function catalog(locale: Locale) {
         'I need help with an existing system',
       ),
       summary: tr(
-        'Conecta herramientas, mueve tus datos o mantén en funcionamiento el software que ya usas.',
-        'Connect tools, migrate data or maintain software you already use.',
+        'Conecta tu tienda con tu facturación, migra tus datos o contrata mantenimiento para un sistema que ya tienes.',
+        'Connect your store to your invoicing, migrate your data or get maintenance for a system you already have.',
       ),
       advice: tr(
         'Si dos sistemas ya ofrecen una forma de intercambiar datos, suele bastar con una integración. Cuando hay que crear las reglas, permisos y almacenamiento, conviene cotizar un backend propio.',
@@ -270,54 +281,54 @@ export function catalog(locale: Locale) {
       ),
       items: [
         item(
-          8000,
+          14000,
           'Integraciones',
           'Integrations',
           'Conexión de dos herramientas mediante una interfaz existente y documentada.',
           'Connect two tools using an existing documented interface.',
         ),
         item(
-          20000,
+          32000,
           'Desarrollo de API REST',
           'REST API development',
           'Una interfaz documentada para consultar y actualizar datos desde otras aplicaciones.',
           'A documented interface for reading and updating records from other apps.',
         ),
         item(
-          30000,
+          48000,
           'Backend a medida',
           'Custom backend',
           'Reglas de negocio, acceso a datos y permisos para tu aplicación.',
           'Business logic, data access and permissions for your app.',
         ),
         item(
-          12000,
+          18000,
           'Migración de datos',
           'Data migration',
           'Mapeo, traslado y comprobación de registros entre dos bases de datos.',
           'Map, move and verify records across two databases.',
         ),
         item(
-          3500,
+          7500,
           'Despliegue de aplicaciones',
           'Application deployment',
-          'Configuración y publicación de una aplicación existente en tu servidor.',
-          'Configure and deploy an existing app to your server.',
+          'Configuración y publicación de una aplicación existente, incluidas las creadas con IA.',
+          'Setup and deployment of an existing app, including apps built with AI.',
         ),
         item(
-          900,
+          1900,
           'Mantenimiento web',
           'Website maintenance',
-          'Revisiones programadas y ajustes menores dentro del tiempo contratado.',
-          'Scheduled reviews and minor changes within agreed hours.',
+          'Revisión mensual, actualizaciones y hasta 1 hora de ajustes en tu sitio.',
+          'A monthly review, updates and up to 1 hour of changes to your website.',
           true,
         ),
         item(
-          1500,
+          3900,
           'Soporte de aplicaciones',
           'Application support',
-          'Diagnóstico, correcciones y pruebas según el alcance mensual acordado.',
-          'Diagnosis, fixes and testing within the monthly scope.',
+          'Diagnóstico, correcciones y pruebas, con hasta 3 horas de trabajo al mes.',
+          'Diagnosis, fixes and testing, with up to 3 hours of work per month.',
           true,
         ),
       ],
@@ -338,8 +349,8 @@ export function catalog(locale: Locale) {
             'How does maintenance differ from hosting?',
           ),
           tr(
-            'El alojamiento cubre el servidor. El mantenimiento cubre el código y las funciones existentes. Cotizamos las nuevas funciones por separado.',
-            'Hosting covers the server. Maintenance covers code and existing features. We quote new features separately.',
+            'Nuestros planes de alojamiento cubren la administración del servidor e incluyen horas para ajustes en tu aplicación desde el plan Plus. El mantenimiento por separado es adecuado si tu proyecto está en otro servidor. Las funciones nuevas se cotizan aparte.',
+            'Our hosting plans look after the server and include hours for app changes from the Plus plan up. Standalone maintenance suits projects hosted elsewhere. New features are quoted separately.',
           ),
         ],
       ],
@@ -358,6 +369,7 @@ export function navigation(locale: Locale) {
   const es = locale === 'es';
   return [
     { label: es ? 'Servicios' : 'Services', href: links.services },
+    { label: es ? 'Publica tu app' : 'Launch your app', href: links.launch },
     { label: es ? 'Alojamiento' : 'Hosting', href: links.hosting },
     { label: es ? 'Nosotros' : 'About', href: links.about },
     { label: 'Blog', href: links.blog },

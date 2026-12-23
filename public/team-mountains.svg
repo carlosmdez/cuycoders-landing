@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="190 0 270 280">
+<circle cx="375" cy="93" r="43" fill="#fff2c755">
+</circle>
+<circle cx="375" cy="93" r="32" fill="#fff4ce">
+</circle>
+<path d="M195 177L286 121 364 172 430 115 455 149V280H195Z" fill="#ca8662">
+</path>
+<path d="M198 205Q277 139 361 185L450 135V280H198Z" fill="#738373">
+</path>
+<path d="M193 208Q321 250 460 164V280H193Z" fill="#395957">
+</path>
+<path transform="translate(260 197)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(280 204)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(300 211)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(320 188)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(340 195)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(360 202)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(380 179)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(400 186)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(420 193)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+<path transform="translate(440 170)" d="M0 0l-11 29h5l-10 20h32L6 29h5Z" fill="#284344">
+</path>
+</svg>

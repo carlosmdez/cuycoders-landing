@@ -12,7 +12,7 @@ Present custom software services and help prospective clients describe their pro
 
 ## Users
 
-Assumption: business owners and product leaders looking for a trusted software partner.
+Business owners and product leaders looking for a software partner, and people who built an app with AI tools (Lovable, Cursor, Bolt, Replit, Claude Code) and need help launching and maintaining it.
 
 ## Positioning
 
@@ -20,11 +20,11 @@ Understand the customer's need end to end, continuously review quality and provi
 
 ## Capabilities and Constraints
 
-Static Astro website, Spanish and English, web, Android/iOS, enterprise software, SaaS and practical AI integrations. Contact form sends to the owner-provided Formserve endpoint, with localized loading/error states and an animated confirmation after successful delivery. Prices and guarantee terms are agreed per project. No verified case studies or testimonials supplied; use illustrative use cases.
+Static Astro website, Spanish and English, web, Android/iOS, enterprise software, SaaS and practical AI integrations. Contact form sends to the owner-provided Formserve endpoint, with localized loading/error states and an animated confirmation after successful delivery. Starting prices are published in MXN with taxes included; the final price and guarantee terms are agreed per project. Managed hosting includes server maintenance, plus monthly hours for app changes from the Plus plan up. See docs/pricing-research-2026-12.md. No verified case studies or testimonials supplied; use illustrative use cases.
 
 ## Brand Commitments
 
-Orange, approachable and professional. Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
+Orange with violet and pastel support, approachable and professional. Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
 
 ## Evidence on Hand
 

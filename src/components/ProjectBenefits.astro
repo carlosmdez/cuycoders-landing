@@ -1,29 +1,32 @@
 ---
 import { FileText, PanelsTopLeft, LifeBuoy } from '@lucide/astro';
 import type { Locale } from '../i18n/content';
+import { supportDays } from '../i18n/values';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const benefits = [
   {
     Icon: FileText,
-    title: es ? 'Presupuesto por escrito' : 'A written quote',
+    title: es ? 'Costo claro desde el inicio' : 'Know the cost upfront',
     body: es
-      ? 'Antes de empezar, sabes qué incluye cada etapa, cuánto cuesta y cuándo se entrega.'
-      : 'Before work starts, you know what each phase covers, what it costs and when it’s due.',
+      ? 'Recibes por escrito qué incluye cada etapa, cuánto cuesta y cuándo se entrega.'
+      : 'You get it in writing: what each phase covers, what it costs and when it’s due.',
   },
   {
     Icon: PanelsTopLeft,
-    title: es ? 'Revisiones por etapa' : 'Early hands-on reviews',
+    title: es ? 'Pruebas cada avance' : 'Try every delivery',
     body: es
-      ? 'Tu equipo prueba cada entrega y puede pedir ajustes antes de pasar a la siguiente etapa.'
-      : 'Your team tests each delivery and can request changes before the next phase.',
+      ? 'Tu equipo usa cada entrega y solicita ajustes antes de pasar a la siguiente etapa.'
+      : 'Your team uses each delivery and requests changes before the next phase.',
   },
   {
     Icon: LifeBuoy,
-    title: es ? 'Garantía y soporte' : 'Warranty and support',
+    title: es
+      ? `${supportDays} días de soporte`
+      : `${supportDays} days of support`,
     body: es
-      ? 'Definimos la garantía y puedes contratar mantenimiento después del lanzamiento.'
-      : 'We agree on warranty coverage. You can add ongoing maintenance separately.',
+      ? 'Si falla algo de lo que entregamos, lo corregimos sin costo. Después puedes contratar mantenimiento mensual.'
+      : 'If something we delivered fails, we fix it at no cost. Monthly maintenance is available afterwards.',
   },
 ];
 ---

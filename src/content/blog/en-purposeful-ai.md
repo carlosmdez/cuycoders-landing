@@ -6,28 +6,50 @@ translationKey: purposeful-ai
 published: 2026-10-08
 category: 'Artificial intelligence'
 readTime: 3
+takeaways:
+  - 'Choose one specific, repetitive task whose result is easy to review.'
+  - 'Test it with real cases, including the hard ones.'
+  - 'A person should approve anything that affects a customer.'
 ---
 
-Artificial intelligence can summarize text, classify requests, and help retrieve information. The fact that a task could use AI does not mean it should. A useful integration starts with a specific need: a piece of work that takes attention, has identifiable inputs, and could improve if a system offers a suggestion or prepares a first draft.
+“We want to add AI” doesn’t say what will change. “We want a summary of each email so Laura can reply faster” does. You know the task, who reviews it and how you’ll notice whether it works.
 
-The first question is which task or decision the system should support. “Add AI” does not define what should change. “Prepare a summary for a person to review before replying to a customer” describes a task, an output, and a checkpoint. That precision makes it possible to discuss whether a model is suitable and how to judge its responses.
+## Tasks that suit it
 
-## Check the task and the data
+| Task              | What AI does                        | What the person does      |
+| ----------------- | ----------------------------------- | ------------------------- |
+| Customer email    | Summarizes and drafts a reply       | Corrects and sends        |
+| Supplier invoices | Extracts date, total and item       | Confirms doubtful data    |
+| Support requests  | Suggests topic and urgency          | Responds and reclassifies |
+| Internal manuals  | Finds the answer and cites the page | Checks the source         |
 
-Before choosing a model or connecting an API, gather representative examples of the task. Include common cases, difficult cases, and situations the system should recognize as uncertain. Review what the data contains, who may use it, and whether personal or confidential information needs additional controls.
+## When to use something else
 
-Define a reference point for comparing AI assistance with the current process. It might be the time a person spends, the number of corrections required, or the ability to find relevant information. The right measure depends on the work. Examples can reveal errors, but a small sample does not automatically represent every real case.
+| If the task                                     | Better use                          |
+| ----------------------------------------------- | ----------------------------------- |
+| Follows a fixed rule, such as calculating a tax | A formula or an ordinary program    |
+| Allows no errors and no review                  | A process with a responsible person |
+| Happens three times a year                      | The method you already have         |
 
-You also need to understand the limits. A model may produce a convincing answer while missing context, misreading an instruction, or varying across attempts. If the system searches documents, it matters whether it finds the right source and whether a person can check where the information came from. When an output affects an important decision, a responsible person should be able to review and correct it.
+> If AI summarizes orders, show the original message beside the summary. The person approving the order can then check quantities, dates and addresses before confirming.
 
-## Fit AI into the workflow
+## A simple test before you invest
 
-A demo can work with prepared data and still be hard to operate. A production integration needs to connect with tools the team already uses, control who can access it, record relevant failures, and provide a way forward when the model cannot answer. The design should make clear what the system does, what the person should verify, and how to continue if the response is not useful.
+<ol class="flow">
+<li><b>1. Gather</b> Collect 30 real cases without personal data</li>
+<li><b>2. Sort</b> Include difficult and incomplete ones</li>
+<li><b>3. Compare</b> Check each result against what your team would do</li>
+<li><b>4. Decide</b> Continue only if correcting takes less than starting from zero</li>
+</ol>
 
-Depending on the use case, AI can be part of a web application, an Android or iOS app, a SaaS platform, or an enterprise system. The interface matters because a suggestion only helps if it appears where the task happens and with enough context to evaluate it. Usage cost, response time, permissions, and possible changes from the model provider matter too.
+Thirty cases don’t guarantee the result with thousands, but they soon show whether the idea makes sense.
 
-It is sensible to start with a limited scope and review how it works with representative users and data before expanding it. That stage may show that instructions need to change, sources need improvement, a review step should be added, or the feature should be removed. The decision to continue should depend on evidence about the task and the business's priorities.
+## What to ask before you launch it
 
-Cuy Coders has more than 10 years of experience building custom software for international companies, including web, mobile, SaaS, and enterprise products. We can help examine where an AI integration might fit, what data it would need, and how it could join the existing workflow.
+1. What data leaves your company, and which provider receives it?
+2. What does each use cost, and what if usage multiplies?
+3. What does the user see when AI can’t answer?
+4. Who reviews the errors?
+5. What will you do if the provider changes the model or the price?
 
-If you have a specific task in mind, [let's discuss your project](/en/contact/).
+If you have a task in mind, [tell us how it’s done today](/en/contact/). We can also [connect AI to a system you already use](/en/services/technical-services/).

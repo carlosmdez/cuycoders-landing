@@ -1,3 +1,5 @@
+import { supportDays } from './values';
+
 export type Locale = 'es' | 'en';
 
 export const locales = ['es', 'en'] as const;
@@ -5,85 +7,81 @@ export const locales = ['es', 'en'] as const;
 const copy = {
   es: {
     hero: {
-      title: 'Software a medida',
-      accent: 'para tu negocio.',
+      title: 'Crea tu app, tu sistema',
+      accent: 'o tu página web.',
       description:
-        'Diseñamos y desarrollamos sitios web, aplicaciones móviles y sistemas empresariales. Podemos crear tu producto desde cero o conectar y mejorar las herramientas que ya usas.',
+        'Date a conocer, vende desde el celular u organiza la operación de tu negocio. Desarrollamos tu idea o mejoramos la app que ya creaste con IA.',
       primary: 'Cuéntanos tu idea',
       secondary: 'Ver servicios y precios',
     },
     about: {
-      title: 'Un equipo que entiende tu negocio',
-      body: 'Llevamos más de 10 años desarrollando software para empresas de distintos países. Antes de escribir código, hablamos con las personas que usarán el sistema. Les pedimos que nos muestren cómo trabajan, qué les funciona y dónde se atascan. Con esa información definimos contigo qué construir primero.',
+      title: 'Primero entendemos tu negocio',
+      body: 'Antes de escribir código, hablamos con las personas que usarán el sistema y observamos cómo trabajan. Así sabes qué conviene construir primero y qué funciones pueden esperar.',
       points: [
         'Experiencia trabajando con compañías internacionales.',
-        'Revisiones continuas para cuidar la calidad durante el desarrollo.',
-        'Mantenimiento y garantías definidos de acuerdo con el alcance de cada proyecto.',
-        'Precios competitivos y transparentes, explicados desde el inicio.',
+        'Pruebas cada avance y solicitas ajustes durante el desarrollo.',
+        `El código es tuyo al liquidar el proyecto, e incluimos ${supportDays} días de soporte.`,
+        'Consultas los precios en el sitio y recibes un presupuesto por escrito antes de empezar.',
       ],
     },
     process: {
       title: 'Así trabajamos, paso a paso',
       intro:
-        'Cada proyecto tiene su propio alcance. Mantenemos las decisiones y prioridades visibles para avanzar con confianza.',
+        'En todo momento conoces la etapa de tu proyecto, los siguientes pasos y la información que necesitamos.',
       steps: [
         {
-          title: 'Entendemos la necesidad',
+          title: 'Nos cuentas qué necesitas',
           description:
-            'Conversamos sobre tus objetivos, usuarios, procesos y restricciones para comprender el problema completo.',
+            'Hablamos de tus objetivos, de quién usará el software y de lo que hoy le quita tiempo a tu equipo.',
         },
         {
-          title: 'Definimos el alcance',
+          title: 'Apruebas el alcance y el costo',
           description:
-            'Acordamos una solución, etapas y presupuesto claros antes de comenzar a construir.',
+            'Recibes una propuesta con la solución, las etapas y el presupuesto antes de comenzar.',
         },
         {
-          title: 'Construimos y revisamos',
+          title: 'Pruebas cada avance',
           description:
-            'Desarrollamos por etapas, compartimos avances y revisamos la calidad de forma continua.',
+            'Usas el software al terminar cada etapa y solicitas ajustes antes de pasar a la siguiente.',
         },
         {
-          title: 'Lanzamos y acompañamos',
-          description:
-            'Preparamos la salida y acordamos el soporte, mantenimiento y garantías según el alcance.',
+          title: 'Lanzas con nuestro apoyo',
+          description: `Preparamos el lanzamiento, te entregamos el código y te acompañamos con ${supportDays} días de soporte.`,
         },
       ],
     },
     cases: {
       title: 'Ejemplos de lo que podemos hacer',
       intro:
-        'Estos ejemplos ilustrativos muestran algunos retos que podemos abordar junto contigo.',
+        'Son ejemplos ilustrativos, no proyectos de clientes. Si el tuyo se parece a alguno, ya tienes por dónde empezar.',
       items: [
         {
-          title: 'Operaciones logísticas más visibles',
+          title: 'Seguimiento de entregas',
           description:
-            'Una plataforma para reunir información de entregas, facilitar el seguimiento y dar a cada equipo una vista más clara de la operación.',
-          category: 'Logística',
+            'El almacén registra la salida, el repartidor confirma la entrega y el cliente consulta dónde va su pedido.',
         },
         {
-          title: 'Un SaaS pensado para crecer',
+          title: 'Plataforma por suscripción',
           description:
-            'Un producto web con cuentas, suscripciones y herramientas de administración, diseñado alrededor de las necesidades de sus usuarios.',
-          category: 'SaaS',
+            'Cada empresa tiene su propio espacio, invita a sus usuarios y paga un plan mensual. Tú administras todo desde un panel.',
         },
         {
-          title: 'Una app que acerca el servicio',
+          title: 'App de reservaciones',
           description:
-            'Una experiencia móvil para que las personas puedan consultar información y completar tareas cotidianas desde Android o iOS.',
-          category: 'Móvil',
+            'El cliente elige un horario desde su celular y recibe un recordatorio antes de su cita.',
         },
       ],
     },
     blog: {
       title: 'Artículos sobre software',
       description:
-        'Compartimos perspectivas prácticas sobre desarrollo, productos digitales y decisiones tecnológicas.',
+        'Lecturas para decidir qué construir, cuánto presupuestar y qué revisar antes de publicar.',
       link: 'Visita el blog',
     },
     contact: {
       title: 'Hablemos de tu proyecto',
       description:
-        'Cuéntanos qué necesitas resolver. Te ayudaremos a entender las opciones y definir un alcance adecuado para tu proyecto.',
+        'Cuéntanos qué necesitas y te recomendaremos una opción, con su costo y los primeros pasos.',
       name: 'Nombre',
       email: 'Correo electrónico',
       service: '¿En qué podemos ayudarte?',
@@ -97,7 +95,8 @@ const copy = {
         'Recibimos tu mensaje. Nos pondremos en contacto contigo en breve.',
     },
     footer: {
-      tagline: 'Software hecho con atención a lo que importa.',
+      tagline:
+        'Páginas web, aplicaciones y sistemas a medida para negocios en México y otros países.',
       rights: 'Todos los derechos reservados.',
     },
     common: {
@@ -113,85 +112,81 @@ const copy = {
   },
   en: {
     hero: {
-      title: 'Custom software',
-      accent: 'built for your business.',
+      title: 'Build your website,',
+      accent: 'app or business system.',
       description:
-        'We design and build websites, mobile apps and business software. We can bring a new product to life or connect and improve the tools you already use.',
+        'Introduce your business, sell from a phone or organize your operations. We turn your idea into software or improve the app you already built with AI.',
       primary: 'Tell us your idea',
       secondary: 'Services and pricing',
     },
     about: {
-      title: 'A team that understands your business',
-      body: 'We’ve spent over 10 years building software for companies around the world. Before we write code, we ask the people who will use the software to show us how they work, what works well and where they get stuck. Together, we decide what to build first.',
+      title: 'We start by understanding your business',
+      body: 'Before we write code, we ask the people who will use the software to show us how they work. That tells you what to build first and which features can wait.',
       points: [
         'Experience working with international companies.',
-        'Ongoing reviews to care for quality throughout development.',
-        'Maintenance and guarantees defined according to each project’s scope.',
-        'Competitive, transparent pricing explained from the start.',
+        'You try each delivery and request changes during development.',
+        `You own the code once the project is paid in full, with ${supportDays} days of support included.`,
+        'You see prices on this site and get a written quote before work begins.',
       ],
     },
     process: {
       title: 'How we work, step by step',
       intro:
-        'Every project has its own scope. We keep decisions and priorities visible so we can move forward with confidence.',
+        'You always know which stage your project is in, what comes next and what we need from you.',
       steps: [
         {
-          title: 'Understand the need',
+          title: 'Tell us what you need',
           description:
-            'We discuss your goals, users, processes, and constraints to understand the whole problem.',
+            'We talk about your goals, who will use the software and what costs your team time today.',
         },
         {
-          title: 'Define the scope',
+          title: 'Approve the scope and cost',
           description:
-            'We agree on a solution, stages, and a clear budget before development begins.',
+            'You get a proposal with the solution, phases and budget before development begins.',
         },
         {
-          title: 'Build and review',
+          title: 'Try each delivery',
           description:
-            'We develop in stages, share progress, and review quality continuously.',
+            'You use the software at the end of each phase and request changes before the next one.',
         },
         {
-          title: 'Launch and support',
-          description:
-            'We prepare for launch and agree on support, maintenance, and guarantees based on the scope.',
+          title: 'Launch with our support',
+          description: `We prepare the launch, hand over the code and stay with you for ${supportDays} days of support.`,
         },
       ],
     },
     cases: {
       title: 'Examples of what we can do',
       intro:
-        'These illustrative examples show some of the challenges we can take on together.',
+        'These are illustrative examples, not client projects. If yours looks like one of them, you have a place to start.',
       items: [
         {
-          title: 'Clearer logistics operations',
+          title: 'Delivery tracking',
           description:
-            'A platform that brings delivery information together, makes tracking easier, and gives each team a clearer view of operations.',
-          category: 'Logistics',
+            'The warehouse logs each shipment, the driver confirms the delivery and the customer checks where their order is.',
         },
         {
-          title: 'A SaaS product ready to grow',
+          title: 'Subscription platform',
           description:
-            'A web product with accounts, subscriptions, and admin tools, designed around the needs of its users.',
-          category: 'SaaS',
+            'Each company has its own workspace, invites its users and pays a monthly plan. You manage everything from one dashboard.',
         },
         {
-          title: 'An app that brings the service closer',
+          title: 'Booking app',
           description:
-            'A mobile experience that lets people check information and complete everyday tasks on Android or iOS.',
-          category: 'Mobile',
+            'Customers pick a time on their phone and get a reminder before the appointment.',
         },
       ],
     },
     blog: {
       title: 'Articles about software',
       description:
-        'We share practical perspectives on development, digital products, and technology decisions.',
+        'Reading to help you decide what to build, how much to budget and what to check before launch.',
       link: 'Visit the blog',
     },
     contact: {
       title: 'Let’s talk about your project',
       description:
-        'Tell us what you need to solve. We’ll help you understand the options and define a scope that fits your project.',
+        'Tell us what you need. We’ll explain which option fits, what it costs and where to start.',
       name: 'Name',
       email: 'Email address',
       service: 'How can we help?',
@@ -204,7 +199,8 @@ const copy = {
       success: 'We’ve received your message. We’ll contact you shortly.',
     },
     footer: {
-      tagline: 'Software built with care for what matters.',
+      tagline:
+        'Websites, apps and custom systems for businesses in Mexico and abroad.',
       rights: 'All rights reserved.',
     },
     common: {
