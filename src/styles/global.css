@@ -817,19 +817,75 @@ textarea {
   gap: 8px;
 }
 .field label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   font-size: var(--text-ui);
   font-weight: 600;
+}
+.field:focus-within label {
+  color: var(--violet-deep);
+}
+.field label::after {
+  content: '';
+  flex: none;
+  width: 17px;
+  height: 16px;
+  background: var(--violet);
+  clip-path: polygon(
+    35% 15%,
+    46% 47%,
+    75% 58%,
+    46% 69%,
+    35% 100%,
+    24% 69%,
+    0 58%,
+    24% 47%,
+    35% 15%,
+    80% 0,
+    86% 15%,
+    100% 21%,
+    86% 27%,
+    80% 43%,
+    74% 27%,
+    60% 21%,
+    74% 15%,
+    80% 0
+  );
+  opacity: 0;
+}
+.field:focus-within label::after {
+  opacity: 1;
 }
 .field input,
 .field select,
 .field textarea {
   background: var(--paper-raised);
-  border: 1px solid #94899d;
-  border-radius: var(--radius-field);
+  border: 1px solid #9c93ac;
+  border-radius: 10px;
   padding: 12px 14px;
   font-size: var(--text-body);
   width: 100%;
   color: var(--ink);
+  caret-color: var(--violet);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.field :is(input, select, textarea):focus {
+  border-color: var(--violet);
+  outline: 1px solid var(--violet);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #6b57b01c;
+}
+.field:focus-within .select-wrap > svg {
+  color: var(--violet);
+}
+@media (forced-colors: active) {
+  .field :is(input, select, textarea):focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 .field input::placeholder,
 .field textarea::placeholder {
@@ -841,6 +897,53 @@ textarea {
 }
 .contact-form .button {
   width: fit-content;
+  position: relative;
+  overflow: hidden;
+}
+.contact-form .button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .field:focus-within label::after {
+    animation: contact-spark 380ms var(--ease-out);
+  }
+  .contact-form:valid .button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      #fff6 50%,
+      transparent 65%
+    );
+    animation: contact-shine 800ms ease-out both;
+  }
+  .contact-form .button svg {
+    transition: transform 200ms var(--ease-out);
+  }
+  .contact-form .button:is(:hover, :focus-visible):enabled svg {
+    transform: translate(2px, -2px) rotate(6deg);
+  }
+}
+@keyframes contact-spark {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+  }
+  65% {
+    transform: scale(1.14);
+  }
+}
+@keyframes contact-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }
 .form-note {
   font-size: var(--text-xs);

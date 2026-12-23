@@ -1,6 +1,6 @@
 ---
 import { catalog } from '../i18n/catalog';
-import { ArrowUpRight, ChevronDown, CircleCheck } from '@lucide/astro';
+import { Send, ChevronDown, CircleCheck } from '@lucide/astro';
 import { hosting } from '../i18n/hosting';
 import { launch } from '../i18n/launch';
 import { getCopy, type Locale } from '../i18n/content';
@@ -21,6 +21,20 @@ const interest = Object.fromEntries([
     isSpanish
       ? `Me interesa el plan de alojamiento ${plan.name}. `
       : `I’m interested in the ${plan.name} hosting plan. `,
+  ]),
+  ...plans.flatMap(({ id, name }) => [
+    [
+      id + '-annual',
+      isSpanish
+        ? `Me interesa el plan de alojamiento ${name} con pago anual. `
+        : `I’m interested in the ${name} hosting plan with annual billing. `,
+    ],
+    [
+      id + '-monthly',
+      isSpanish
+        ? `Me interesa el plan de alojamiento ${name} con pago mensual. `
+        : `I’m interested in the ${name} hosting plan with monthly billing. `,
+    ],
   ]),
   ...offer.packages.map((item) => [
     item.id,
@@ -159,7 +173,7 @@ const placeholders = isSpanish
 
             <button class="button button-primary" type="submit">
               <span data-submit-label>{copy.contact.button}</span>
-              <ArrowUpRight size={18} stroke-width={1.8} aria-hidden="true" />
+              <Send size={18} stroke-width={1.8} aria-hidden="true" />
             </button>
             <p
               class="form-note"
@@ -201,6 +215,11 @@ const placeholders = isSpanish
   const params = new URLSearchParams(location.search);
   const requested = params.get('service');
   const plan = params.get('plan');
+  const billing = params.get('billing');
+  const period =
+    requested === 'hosting' && (billing === 'annual' || billing === 'monthly')
+      ? billing
+      : null;
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
   const message =
     document.querySelector<HTMLTextAreaElement>('#contact-message');
@@ -208,7 +227,8 @@ const placeholders = isSpanish
     const interest: Record<string, string> = JSON.parse(
       form.dataset.interest ?? '{}',
     );
-    if (Object.hasOwn(interest, plan)) message.value = interest[plan];
+    const key = period ? plan + '-' + period : plan;
+    if (Object.hasOwn(interest, key)) message.value = interest[key];
   }
   if (select && requested) {
     const match = Array.from(select.options).find(
@@ -220,9 +240,13 @@ const placeholders = isSpanish
   function syncLanguageLink() {
     if (!language || !select) return;
     const service = select.selectedOptions[0]?.dataset.id;
-    language.search = service
-      ? new URLSearchParams({ service }).toString()
-      : '';
+    const next = new URLSearchParams();
+    if (service) next.set('service', service);
+    if (service === requested && plan) {
+      next.set('plan', plan);
+      if (period) next.set('billing', period);
+    }
+    language.search = next.toString();
   }
   syncLanguageLink();
   select?.addEventListener('change', syncLanguageLink);

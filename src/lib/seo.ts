@@ -27,6 +27,7 @@ interface PricedItem {
   /** Starting price instead of a fixed one. */
   from?: boolean;
   monthly?: boolean;
+  annual?: boolean;
 }
 
 /** Service with its published prices, which already include taxes. */
@@ -47,15 +48,16 @@ export function serviceSchema(
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: service.name,
-      itemListElement: items.map(({ name, price, from, monthly }) => ({
+      itemListElement: items.map(({ name, price, from, monthly, annual }) => ({
         '@type': 'Offer',
         name,
         priceSpecification: {
-          '@type': monthly ? 'UnitPriceSpecification' : 'PriceSpecification',
+          '@type':
+            monthly || annual ? 'UnitPriceSpecification' : 'PriceSpecification',
           [from ? 'minPrice' : 'price']: price,
           priceCurrency: 'MXN',
           valueAddedTaxIncluded: true,
-          ...(monthly ? { unitCode: 'MON' } : {}),
+          ...(monthly || annual ? { unitCode: annual ? 'ANN' : 'MON' } : {}),
         },
       })),
     },

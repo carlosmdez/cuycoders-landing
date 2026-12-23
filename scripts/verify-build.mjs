@@ -169,7 +169,24 @@ for (const locale of ['es', 'en']) {
   assert.match(contact, /data-contact-success/);
   assert.match(plans, /id="alojamiento"/);
   const service = locale === 'es' ? 'Alojamiento' : 'Hosting';
-  assert.equal(plans.split(`data-service="${service}"`).length - 1, 4);
+  const planLinks = (plans.match(/<a\b[^>]*>/g) ?? []).filter((tag) =>
+    tag.includes(`data-service="${service}"`),
+  );
+  for (const period of ['monthly', 'annual']) {
+    const chosen = planLinks.filter((tag) =>
+      tag.includes(`data-period="${period}"`),
+    );
+    assert.equal(chosen.length, 4);
+    const ids = chosen.map((tag) => {
+      const href = tag.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+      const target = new URL(href, 'https://cuycoders.com');
+      assert.equal(target.pathname, es ? '/es/contacto/' : '/en/contact/');
+      assert.equal(target.searchParams.get('service'), 'hosting');
+      assert.equal(target.searchParams.get('billing'), period);
+      return target.searchParams.get('plan');
+    });
+    assert.deepEqual(ids.sort(), ['empresarial', 'inicial', 'plus', 'pro']);
+  }
   assert.equal(contact.split(`value="${service}"`).length - 1, 1);
   assert.doesNotMatch(
     contact,

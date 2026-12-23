@@ -1,5 +1,12 @@
 import { catalog, type Category } from './catalog';
 import type { Locale } from './content';
+import { hosting } from './hosting';
+
+const starter = hosting('es').plans[0];
+const hostingCost = {
+  es: `Desde ${starter.amount} al mes o ${starter.yearly.amount} al año`,
+  en: `From ${starter.amount} a month or ${starter.yearly.amount} a year`,
+};
 
 /** What a client compares between options. Listed in the same order as the catalog items. */
 interface Offer {
@@ -79,7 +86,7 @@ const es: Record<Category, Offers> = {
     ],
     extras: [
       ['Dominio', 'Cada año', 'Lo cobra el registrador, a tu nombre'],
-      ['Alojamiento', 'Cada mes', 'Con nosotros, desde $690'],
+      ['Alojamiento', 'Mensual o anual', hostingCost.es],
       ['Correos con tu dominio', 'Cada mes o año', 'Según el proveedor'],
       [
         'Mantenimiento web',
@@ -137,8 +144,8 @@ const es: Record<Category, Offers> = {
       ['Cuenta de Google Play', 'Una sola vez', '25 dólares'],
       [
         'Servidor y base de datos',
-        'Cada mes, si la app los usa',
-        'Con nosotros, desde $690',
+        'Mensual o anual, si la app los usa',
+        hostingCost.es,
       ],
       [
         'Soporte mensual',
@@ -204,7 +211,7 @@ const es: Record<Category, Offers> = {
       },
     ],
     extras: [
-      ['Alojamiento', 'Cada mes', 'Con nosotros, desde $690'],
+      ['Alojamiento', 'Mensual o anual', hostingCost.es],
       ['Migración de datos', 'Una vez, si la necesitas', 'Desde $18,000'],
       ['Servicios externos', 'Según el uso', 'Pagos, mensajes o facturación'],
       [
@@ -288,7 +295,7 @@ const es: Record<Category, Offers> = {
       },
     ],
     extras: [
-      ['Alojamiento', 'Cada mes', 'Con nosotros, desde $690'],
+      ['Alojamiento', 'Mensual o anual', hostingCost.es],
       [
         'Licencias y API externas',
         'Según el proveedor',
@@ -355,7 +362,7 @@ const en: Record<Category, Offers> = {
     ],
     extras: [
       ['Domain', 'Yearly', 'Charged by the registrar, in your name'],
-      ['Hosting', 'Monthly', 'With us, from $690'],
+      ['Hosting', 'Monthly or annual', hostingCost.en],
       ['Email on your domain', 'Monthly or yearly', 'Depends on the provider'],
       [
         'Website maintenance',
@@ -411,11 +418,7 @@ const en: Record<Category, Offers> = {
     extras: [
       ['Apple account', 'Yearly', '99 US dollars'],
       ['Google Play account', 'Once', '25 US dollars'],
-      [
-        'Server and database',
-        'Monthly, if the app uses them',
-        'With us, from $690',
-      ],
+      ['Server and database', 'Monthly or annual, if needed', hostingCost.en],
       [
         'Monthly support',
         'After the 30 days, optional',
@@ -480,7 +483,7 @@ const en: Record<Category, Offers> = {
       },
     ],
     extras: [
-      ['Hosting', 'Monthly', 'With us, from $690'],
+      ['Hosting', 'Monthly or annual', hostingCost.en],
       ['Data migration', 'Once, if you need it', 'From $18,000'],
       [
         'External services',
@@ -560,7 +563,7 @@ const en: Record<Category, Offers> = {
       },
     ],
     extras: [
-      ['Hosting', 'Monthly', 'With us, from $690'],
+      ['Hosting', 'Monthly or annual', hostingCost.en],
       [
         'Licenses and external APIs',
         'Depends on the provider',

@@ -76,7 +76,19 @@ export function hosting(locale: Locale) {
         tr('Capacidad a la medida', 'Custom capacity'),
       ],
     },
-  ].map((plan) => ({ ...plan, amount: money(plan.price) }));
+  ].map((plan) => {
+    const annual = plan.price * 10;
+    return {
+      ...plan,
+      amount: money(plan.price),
+      yearly: {
+        price: annual,
+        amount: money(annual),
+        equivalent: money(Math.round((annual * 100) / 12) / 100),
+        savings: money(plan.price * 12 - annual),
+      },
+    };
+  });
   return {
     plans,
     terms: tr('Condiciones de alojamiento', 'Hosting terms'),

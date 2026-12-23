@@ -105,8 +105,8 @@ const faq = es
         'Te avisamos con las mediciones y te proponemos opciones. Solo cambiamos de plan si lo autorizas.',
       ],
       [
-        '¿Hay plazo forzoso?',
-        'No. El pago es mensual y puedes cancelar en cualquier momento. Antes de la baja te entregamos una copia de tu base de datos.',
+        '¿Cómo funciona el pago anual?',
+        'Pagas por adelantado el equivalente a 10 mensualidades y recibes 12 meses de servicio. El tráfico y las horas de ajustes se renuevan cada mes. Puedes cancelar en cualquier momento y solicitar una copia de tu base de datos antes de la baja.',
       ],
     ]
   : [
@@ -127,8 +127,8 @@ const faq = es
         'We share the usage data and suggest options. Your plan only changes with your approval.',
       ],
       [
-        'Is there a minimum term?',
-        'No. You pay monthly and can cancel anytime. Before closing your account we hand over a copy of your database.',
+        'How does annual billing work?',
+        'Pay for 10 months upfront and get 12 months of service. Traffic and app change hours reset monthly. You can cancel anytime and request a copy of your database before your account closes.',
       ],
     ];
 ---
@@ -140,16 +140,37 @@ const faq = es
         ? 'Alojamiento con mantenimiento incluido'
         : 'Managed hosting with maintenance included'}
     </h1>
-    <p>
-      {es
-        ? 'Tu aplicación en línea sin que tengas que administrar un servidor. De los respaldos y las actualizaciones nos ocupamos nosotros.'
-        : 'Your app online without a server to manage. We take care of backups and updates.'}
-    </p>
+    <div class="intro">
+      <p>
+        {es
+          ? 'Tu aplicación en línea sin que tengas que administrar un servidor. De los respaldos y las actualizaciones nos ocupamos nosotros.'
+          : 'Your app online without a server to manage. We take care of backups and updates.'}
+      </p>
+      <fieldset>
+        <legend class="sr-only">
+          {es ? 'Frecuencia de pago' : 'Billing frequency'}
+        </legend>
+        <label>
+          <input
+            class="sr-only"
+            type="radio"
+            name="billing"
+            value="monthly"
+            checked
+          />
+          {es ? 'Mensual' : 'Monthly'}
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="billing" value="annual" />
+          {es ? 'Anual' : 'Annual'}
+          <span>{es ? '2 meses gratis' : '2 months free'}</span>
+        </label>
+      </fieldset>
+    </div>
   </header>
   <h2 class="sr-only">{es ? 'Planes y precios' : 'Plans and pricing'}</h2>
   <Plans
     locale={locale}
-    monthly
     service={service}
     action={es ? 'Solicitar plan' : 'Request this plan'}
     plans={plans.map((plan) => ({
@@ -160,8 +181,8 @@ const faq = es
   />
   <p class="billing">
     {es
-      ? 'Precio por aplicación con impuestos incluidos y sin plazo forzoso. Inicial, Plus y Pro comparten servidor con otras aplicaciones. '
-      : 'Price per application including taxes, with no minimum term. Starter, Plus and Pro share a server with other apps. '}
+      ? 'Precios por aplicación con impuestos incluidos. El pago anual cubre 12 meses en una sola exhibición. Inicial, Plus y Pro comparten servidor con otras aplicaciones. '
+      : 'Prices include taxes and cover one app. Annual plans cover 12 months in one upfront payment. Starter, Plus and Pro share a server with other apps. '}
     <a href={path}>{terms}</a>
   </p>
 </section>
@@ -211,11 +232,62 @@ const faq = es
   header {
     margin-bottom: 40px;
   }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px 32px;
+    margin-top: 20px;
+  }
+  fieldset {
+    display: flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--paper-raised);
+    min-width: 0;
+  }
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: clamp(9px, 2vw, 19px);
+    min-height: 44px;
+    border-radius: 28px;
+    font: 600 clamp(14px, 3.5vw, 16px) var(--display);
+    cursor: pointer;
+  }
+  label:hover {
+    background: var(--tint-sand);
+  }
+  label:has(:checked) {
+    background: var(--ink);
+    color: white;
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  label span {
+    color: var(--accent-hover);
+    background: var(--tint-peach);
+    padding: 4px 8px;
+    border-radius: 16px;
+    font: 600 13px var(--body);
+    text-align: center;
+  }
+  .hosting:not(:has([value='annual']:checked)) :global([data-period='annual']),
+  .hosting:has([value='annual']:checked) :global([data-period='monthly']) {
+    display: none;
+  }
   h1 {
     max-width: 19ch;
   }
   header p {
-    margin-top: 20px;
+    flex: 1 1 425px;
     max-width: 58ch;
     font-size: 19px;
   }

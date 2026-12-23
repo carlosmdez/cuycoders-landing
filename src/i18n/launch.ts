@@ -147,8 +147,8 @@ export function launch(locale: Locale) {
       [
         tr('La mantenemos', 'We maintain it'),
         tr(
-          'Con un plan de alojamiento mensual, la mantenemos en línea mientras sigues mejorándola.',
-          'With a monthly hosting plan, we keep it online while you keep improving it.',
+          'Con un plan de alojamiento, la mantenemos en línea mientras sigues mejorándola.',
+          'With a hosting plan, we keep it online while you keep improving it.',
         ),
       ],
     ],

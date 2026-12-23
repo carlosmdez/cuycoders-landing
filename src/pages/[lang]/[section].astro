@@ -112,7 +112,15 @@ const schema = [
             description,
             path: links.hosting,
           },
-          hosting(locale).plans.map((plan) => ({ ...plan, monthly: true })),
+          hosting(locale).plans.flatMap(({ name, price, from, yearly }) => [
+            { name, price, from, monthly: true },
+            {
+              name: name + (es ? ' anual' : ' annual'),
+              price: yearly.price,
+              from,
+              annual: true,
+            },
+          ]),
           Astro.site,
         ),
       ]

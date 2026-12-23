@@ -5,6 +5,7 @@ interface Plan {
   id: string;
   name: string;
   amount: string;
+  yearly?: { amount: string; equivalent: string; savings: string };
   detail: string;
   features: string[];
   /** Something this plan does not cover, listed last without a check. */
@@ -16,10 +17,9 @@ interface Props {
   locale: Locale;
   plans: Plan[];
   action: string;
-  monthly?: boolean;
   service?: string;
 }
-const { locale, plans, action, monthly = false, service } = Astro.props;
+const { locale, plans, action, service } = Astro.props;
 const es = locale === 'es';
 const tints = ['peach', 'sky', 'lilac', 'sage'];
 ---
@@ -29,11 +29,28 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
     <article class={tints[i]}>
       <h3>{plan.name}</h3>
       <p>{plan.detail}</p>
-      <p class="price">
+      <p class="price" data-period={plan.yearly && 'monthly'}>
         <span>{plan.from && (es ? 'Desde' : 'From')}</span>
         <strong>{plan.amount}</strong>{' '}
-        {monthly ? (es ? 'MXN al mes' : 'MXN per month') : 'MXN'}
+        {plan.yearly ? (es ? 'MXN al mes' : 'MXN per month') : 'MXN'}
       </p>
+      {plan.yearly && (
+        <p class="price" data-period="annual">
+          <span>{plan.from && (es ? 'Desde' : 'From')}</span>
+          <strong>{plan.yearly.amount}</strong>{' '}
+          {es ? 'MXN al año' : 'MXN per year'}
+          <small>
+            {es ? 'Equivale a ' : 'Equivalent to '}
+            {plan.yearly.equivalent}
+            {es ? ' al mes' : ' per month'}
+          </small>
+          <b>
+            {es ? 'Ahorras ' : 'Save '}
+            {plan.yearly.savings}
+            {es ? ' al año' : ' a year'}
+          </b>
+        </p>
+      )}
       <ul>
         {plan.features.map((feature) => (
           <li>
@@ -48,15 +65,18 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
           </li>
         )}
       </ul>
-      <a
-        class="button button-secondary"
-        href={plan.href}
-        data-service={service}
-        aria-label={`${action}: ${plan.name}`}
-      >
-        {action}
-        <ArrowUpRight size={18} aria-hidden="true" />
-      </a>
+      {(plan.yearly ? ['monthly', 'annual'] : [undefined]).map((period) => (
+        <a
+          class="button button-secondary"
+          data-period={period}
+          href={period ? `${plan.href}&billing=${period}` : plan.href}
+          data-service={service}
+          aria-label={`${action}: ${plan.name}`}
+        >
+          {action}
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      ))}
     </article>
   ))}
 </div>
@@ -114,6 +134,22 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
+  }
+  .price[data-period] strong {
+    display: block;
+  }
+  .price small,
+  .price b {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .price small {
+    margin-top: 8px;
+  }
+  .price b {
+    color: var(--accent-hover);
+    font-weight: 650;
   }
   ul {
     display: grid;
