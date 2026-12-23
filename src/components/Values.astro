@@ -1,0 +1,310 @@
+---
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const es = locale === 'es';
+const values = [
+  {
+    id: 'speed',
+    title: es ? 'Carga en poco tiempo' : 'Quick to load',
+    text: es
+      ? 'Cuidamos el peso de las imágenes y del código para que tus clientes no esperen, incluso con datos móviles.'
+      : 'We keep images and code light so your customers don’t wait, even on mobile data.',
+  },
+  {
+    id: 'tech',
+    title: es ? 'Tecnología actual' : 'Current technology',
+    text: es
+      ? 'Investigamos y elegimos herramientas recientes, con mantenimiento activo, según lo que tu proyecto necesita.'
+      : 'We research and choose recent, actively maintained tools based on what your project needs.',
+  },
+  {
+    id: 'security',
+    title: es ? 'Seguridad desde el diseño' : 'Security by design',
+    text: es
+      ? 'Protegemos claves, limitamos lo que puede ver cada usuario y seguimos buenas prácticas contra vulnerabilidades.'
+      : 'We protect keys, limit what each user can see and follow good practices against vulnerabilities.',
+  },
+  {
+    id: 'code',
+    title: es ? 'El código es tuyo' : 'The code is yours',
+    text: es
+      ? 'Al liquidar el proyecto recibes el código fuente. Puedes continuar con nosotros o con otro equipo.'
+      : 'Once the project is paid in full, you receive the source code. Continue with us or with another team.',
+  },
+];
+---
+
+<section class="values wrap" aria-labelledby="values-title">
+  <h2 id="values-title">
+    {es ? 'Lo que recibes con tu proyecto' : 'What you get with your project'}
+  </h2>
+  <ul>
+    {values.map(({ id, title, text }) => (
+      <li>
+        <div class:list={['art', id]}>
+          <svg
+            viewBox="0 0 200 130"
+            fill="none"
+            stroke="#403a36"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            {id === 'speed' && (
+              <g>
+                <path
+                  d="M50 98a50 50 0 0 1 100 0"
+                  stroke="#fffdf7"
+                  stroke-width="16"
+                  stroke-linecap="butt"
+                />
+                <path
+                  class="arc"
+                  d="M50 98a50 50 0 0 1 100 0"
+                  pathLength="100"
+                  stroke="#f2a25f"
+                  stroke-width="16"
+                  stroke-linecap="butt"
+                />
+                <path d="M42 98a58 58 0 0 1 116 0M58 98a42 42 0 0 1 84 0M42 98h16m84 0h16" />
+                <path class="needle" d="M100 98l27-25" stroke-width="4" />
+                <circle cx="100" cy="98" r="6" fill="#fffdf7" />
+              </g>
+            )}
+            {id === 'tech' && (
+              <g>
+                <rect
+                  x="48"
+                  y="60"
+                  width="46"
+                  height="46"
+                  rx="8"
+                  fill="#fffdf7"
+                />
+                <rect
+                  x="100"
+                  y="60"
+                  width="46"
+                  height="46"
+                  rx="8"
+                  fill="#abd8ed"
+                />
+                <path d="M60 76h22M60 85h14" stroke-width="4" />
+                <circle cx="123" cy="83" r="9" fill="#fffdf7" />
+                <g class="piece">
+                  <rect
+                    x="74"
+                    y="10"
+                    width="46"
+                    height="46"
+                    rx="8"
+                    fill="#f2a25f"
+                  />
+                  <path d="M97 23v20M87 33h20" stroke-width="4" />
+                </g>
+              </g>
+            )}
+            {id === 'security' && (
+              <g>
+                <path
+                  d="M104 18l38 13v29c0 25-16 41-38 51-22-10-38-26-38-51V31z"
+                  fill="#8fb9a0"
+                />
+                <path
+                  d="M100 14l38 13v29c0 25-16 41-38 51-22-10-38-26-38-51V27z"
+                  fill="#fffdf7"
+                />
+                <path
+                  class="check"
+                  d="M83 60l12 13 23-26"
+                  pathLength="100"
+                  stroke-width="6"
+                />
+              </g>
+            )}
+            {id === 'code' && (
+              <g>
+                <path
+                  d="M46 32q0-8 8-8h28l10 11h54q8 0 8 8v58q0 8-8 8H54q-8 0-8-8z"
+                  fill="#b9b0e6"
+                />
+                <g class="page">
+                  <rect
+                    x="62"
+                    y="20"
+                    width="76"
+                    height="64"
+                    rx="6"
+                    fill="#fffdf7"
+                  />
+                  <path
+                    d="M88 38l-10 10 10 10m24-20 10 10-10 10M104 34l-8 28"
+                    stroke-width="3"
+                  />
+                </g>
+                <path d="M46 66h108v35q0 8-8 8H54q-8 0-8-8z" fill="#d9d6fa" />
+                <path d="M60 94h26" stroke-width="4" />
+              </g>
+            )}
+          </svg>
+        </div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  // Each drawing plays once, when it comes into view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('play');
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  document
+    .querySelectorAll('.values .art')
+    .forEach((art) => observer.observe(art));
+</script>
+
+<style>
+  .values {
+    padding-block: 16px 0;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .art {
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    border-radius: var(--radius-panel);
+    background: var(--light), var(--tint);
+    box-shadow: var(--edge);
+  }
+  .speed {
+    --tint: var(--tint-peach);
+  }
+  .tech {
+    --tint: var(--tint-sky);
+  }
+  .security {
+    --tint: var(--tint-sage);
+  }
+  .code {
+    --tint: var(--tint-lilac);
+  }
+  svg {
+    width: 100%;
+    max-width: 220px;
+  }
+  h3 {
+    margin-top: 20px;
+    font-size: var(--text-title);
+  }
+  p {
+    margin-top: 8px;
+    font-size: var(--text-button);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  /* The resting state is the finished drawing; motion only leads up to it. */
+  .arc {
+    stroke-dasharray: 76 100;
+  }
+  .check {
+    stroke-dasharray: 100;
+  }
+  .needle {
+    transform-origin: 100px 98px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .play :is(.arc, .needle, .piece, .check, .page) {
+      animation: 1.1s var(--ease-out) 0.15s backwards;
+    }
+    .play .arc {
+      animation-name: fill;
+    }
+    .play .needle {
+      animation-name: turn;
+    }
+    .play .piece {
+      animation-name: fit;
+    }
+    .play .check {
+      animation-name: draw;
+    }
+    .play .page {
+      animation-name: rise;
+    }
+  }
+  @keyframes fill {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+  @keyframes turn {
+    from {
+      transform: rotate(-137deg);
+    }
+  }
+  @keyframes fit {
+    from {
+      transform: translate(34px, -30px) rotate(24deg);
+      transform-origin: 97px 33px;
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(44px);
+    }
+  }
+  @media (max-width: 1000px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .values {
+      padding-top: 0;
+    }
+    ul {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      column-gap: 18px;
+    }
+    .art {
+      grid-row: span 2;
+      align-self: start;
+      padding: 10px;
+    }
+    h3 {
+      margin-top: 0;
+      font-size: 19px;
+    }
+    p {
+      margin-top: 4px;
+    }
+  }
+</style>

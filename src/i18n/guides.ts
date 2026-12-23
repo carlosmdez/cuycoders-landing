@@ -20,8 +20,8 @@ const es: Record<Category, Guide> = {
   web: {
     situations: [
       {
-        when: 'Vas a anunciar un solo servicio o una promoción',
-        why: 'Toda la página lleva a una acción, como escribirte o dejar sus datos.',
+        when: 'Quieres presentar lo esencial en una sola página',
+        why: 'Qué ofreces, a quién atiendes y cómo contactarte, a la vista desde el inicio.',
         pick: 0,
       },
       {
@@ -240,8 +240,8 @@ const en: Record<Category, Guide> = {
   web: {
     situations: [
       {
-        when: 'You’re promoting one service or offer',
-        why: 'The whole page leads to one action, such as writing to you or leaving their details.',
+        when: 'You want the essentials on a single page',
+        why: 'What you offer, who you help and how to reach you, visible from the start.',
         pick: 0,
       },
       {

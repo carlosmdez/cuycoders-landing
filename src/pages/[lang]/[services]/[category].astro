@@ -6,9 +6,11 @@ import { catalog, money, routes } from '../../../i18n/catalog';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
 import { guide } from '../../../i18n/guides';
+import { offers } from '../../../i18n/offers';
+import { commitments } from '../../../i18n/values';
 import Faq from '../../../components/Faq.astro';
 import { breadcrumbSchema, serviceSchema } from '../../../lib/seo';
-import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight, Check } from '@lucide/astro';
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
@@ -28,6 +30,8 @@ const es = locale === 'es',
 const other = catalog(es ? 'en' : 'es').find((entry) => entry.id === s.id)!;
 const contact = links.contact + '?service=' + s.id;
 const { situations, before, faq, reading } = guide(locale, s.id);
+const { options, extras } = offers(locale, s.id);
+const included = commitments(locale);
 const services = catalog(locale);
 const situationsWithPick = situations.map(({ when, why, pick }) => {
   if (typeof pick === 'number') {
@@ -94,33 +98,61 @@ const schema = [
         <ServiceArt id={s.id} />
       </div>
     </header>
-    <section class="options">
-      <div>
-        <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
-        <p>
-          {es
-            ? 'Precios iniciales en pesos mexicanos con impuestos incluidos. Confirmamos el alcance, el plazo y el total antes de empezar.'
-            : 'Starting prices in Mexican pesos include taxes. We confirm the scope, timeline and total before work begins.'}
-        </p>
-        <a class="text-link" href={links.hosting}>
-          {es ? 'Ver alojamiento por separado' : 'View separate hosting plans'}{' '}
-          <ArrowRight size={16} />
-        </a>
-      </div>
-      <div>
-        {s.items.map((item) => (
-          <div class="offer">
-            <div>
+    <section class="fit">
+      <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
+      <p class="lead">
+        {es
+          ? 'Precios iniciales en pesos mexicanos, con impuestos incluidos. Los plazos son estimados y cuentan desde que tenemos el contenido y los accesos. En la propuesta confirmamos alcance, fecha y total.'
+          : 'Starting prices in Mexican pesos, taxes included. Timelines are estimates that begin once we have the content and access. The proposal confirms scope, date and total.'}
+      </p>
+      <div class="offers">
+        {options.map((item) => (
+          <article class:list={['offer', s.id]}>
+            <div class="summary">
               <h3>{item.title}</h3>
-              <span>
-                {es ? 'Desde' : 'From'} <b>{money(item.amount)}</b>
-                {item.monthly ? (es ? ' / mes' : ' / mo') : ''}
-              </span>
+              <p>{item.detail}</p>
+              <p class="price">
+                {es ? 'Desde' : 'From'} <b>{money(item.amount)}</b>{' '}
+                {item.monthly ? (es ? 'al mes' : 'per month') : 'MXN'}
+              </p>
             </div>
-            <p>{item.detail}</p>
-          </div>
+            <dl class="facts">
+              <div>
+                <dt>{es ? 'Ideal para' : 'Ideal for'}</dt>
+                <dd>{item.ideal}</dd>
+              </div>
+              <div>
+                <dt>{es ? 'Alcance' : 'Scope'}</dt>
+                <dd>{item.scope}</dd>
+              </div>
+              <div>
+                <dt>{es ? 'Plazo estimado' : 'Estimated time'}</dt>
+                <dd>{item.time}</dd>
+              </div>
+            </dl>
+            <div>
+              <h4>{es ? 'Incluye' : 'Includes'}</h4>
+              <ul>
+                {item.includes.map((text) => (
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
+      <h3 class="included-title">{included.title}</h3>
+      <dl class="included">
+        {included.items.map(([name, text]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
     <section class="fit">
       <h2>
@@ -139,6 +171,38 @@ const schema = [
           </li>
         ))}
       </ul>
+    </section>
+    <section class="options">
+      <div>
+        <h2>{es ? 'Qué se paga aparte' : 'What is paid separately'}</h2>
+        <p>
+          {es
+            ? 'Considera estos gastos para conocer el costo completo de tu proyecto. Las cuentas quedan a tu nombre.'
+            : 'Include these costs to know the full price of your project. The accounts stay in your name.'}
+        </p>
+        <a class="text-link" href={links.hosting}>
+          {es ? 'Ver planes de alojamiento' : 'See hosting plans'}{' '}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{es ? 'Concepto' : 'Item'}</th>
+            <th scope="col">{es ? 'Cuándo' : 'When'}</th>
+            <th scope="col">{es ? 'Costo' : 'Cost'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {extras.map(([name, when, cost]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{when}</td>
+              <td>{cost}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
     <section class="options">
       <div>
@@ -170,7 +234,7 @@ const schema = [
           <ArrowUpRight size={17} />
         </a>
       </div>
-      <Faq items={[...s.faq, ...faq]} />
+      <Faq items={[...s.faq, ...faq, ...included.faq]} />
     </section>
     <section class="options">
       <h2>{es ? 'Para leer antes de decidir' : 'Reading before you decide'}</h2>
@@ -259,30 +323,30 @@ const schema = [
     padding: 0;
     list-style: none;
   }
-  .fit ul {
+  .fit > ul {
     margin-top: 32px;
     border-top: 1px solid var(--line);
   }
-  .fit li {
+  .fit > ul > li {
     display: grid;
     grid-template-columns: 1.1fr 1.3fr 0.8fr;
     gap: 8px 40px;
     padding-block: 20px;
     border-bottom: 1px solid var(--line);
   }
-  .fit h3 {
+  .fit > ul h3 {
     font-size: 19px;
     line-height: 1.3;
   }
-  .fit li p {
+  .fit > ul p {
     text-wrap: pretty;
   }
-  .fit li div {
+  .fit > ul div {
     display: flex;
     flex-direction: column;
     line-height: 1.45;
   }
-  .fit li span {
+  .fit > ul span {
     font-size: var(--text-ui);
     color: var(--muted);
   }
@@ -333,31 +397,129 @@ const schema = [
   .reading :global(svg) {
     flex: none;
   }
+  .offers {
+    display: grid;
+    gap: 16px;
+    margin-top: 32px;
+  }
   .offer {
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1.1fr;
+    border-radius: var(--radius-panel);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    overflow: hidden;
   }
-  .offer:first-child {
-    padding-top: 0;
+  .offer > * {
+    padding: 26px 28px;
   }
-  .offer > div {
+  .summary {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    --tint: var(--tint-peach);
+    background: var(--tint);
   }
-  .offer p {
-    margin-top: 7px;
-    max-width: 54ch;
+  .mobile .summary {
+    --tint: var(--tint-sky);
   }
-  .offer span {
-    white-space: nowrap;
-    font-size: 14px;
-    color: var(--muted);
+  .systems .summary {
+    --tint: var(--tint-lilac);
+  }
+  .tech .summary {
+    --tint: var(--tint-sage);
+  }
+  .summary h3 {
+    font-size: 23px;
+  }
+  .summary p {
+    margin-top: 8px;
+    font-size: var(--text-button);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .summary .price {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: var(--text-ui);
   }
   b {
-    font: 650 22px var(--display);
+    font: 650 28px/1.1 var(--display);
+    letter-spacing: -0.03em;
     color: var(--ink);
+  }
+  .included-title {
+    margin-top: 44px;
+    font-size: var(--text-title);
+  }
+  .included {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 18px;
+  }
+  .included > div {
+    padding-top: 16px;
+    border-top: 3px solid var(--cuy);
+  }
+  @media (max-width: 800px) {
+    .included {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+  .facts {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 14px;
+  }
+  .facts dt,
+  h4 {
+    font: 400 var(--text-sm) / 1.4 var(--body, inherit);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin-top: 2px;
+    color: var(--ink);
+    font-size: var(--text-button);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .offer ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: var(--text-button);
+    line-height: 1.45;
+  }
+  .offer li {
+    display: flex;
+    gap: 10px;
+  }
+  .offer li :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-hover);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-button);
+    line-height: 1.45;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  thead th {
+    padding-top: 0;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  tbody th {
+    font-weight: 650;
   }
   @media (max-width: 800px) {
     header,
@@ -376,12 +538,17 @@ const schema = [
     .fit {
       padding-block: 36px;
     }
-    .fit li {
+    .fit > ul > li {
       grid-template-columns: 1fr;
     }
-    .offer > div {
-      flex-wrap: wrap;
-      gap: 6px 16px;
+    .offer {
+      grid-template-columns: 1fr;
+    }
+    .offer > * {
+      padding: 20px;
+    }
+    .offer > div:last-child {
+      padding-top: 0;
     }
     .detail {
       padding-bottom: 30px;

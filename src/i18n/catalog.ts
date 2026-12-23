@@ -52,16 +52,16 @@ export function catalog(locale: Locale) {
         'Introduce yourself with a site that explains who you are, what you offer and the work you’ve done.',
       ),
       advice: tr(
-        'Una sola página funciona para una campaña con un objetivo concreto. Si ofreces varios servicios, conviene dedicar una página a cada uno para que tus clientes encuentren lo que buscan.',
-        'One page works well for a campaign with a single goal. If you offer several services, give each one its own page so visitors can find the right information.',
+        'Una sola página basta para presentar lo esencial de tu negocio o un servicio. Si ofreces varios, conviene dedicar una página a cada uno para que tus clientes encuentren lo que buscan.',
+        'One page is enough to present the essentials of your business or a single service. If you offer several, give each one its own page so visitors can find the right information.',
       ),
       items: [
         item(
           9900,
-          'Página de campaña',
+          'Página informativa',
           'Landing page',
-          'Una página para promocionar un servicio, con formulario o enlace a WhatsApp.',
-          'A single page for one offer, with an inquiry form or WhatsApp link.',
+          'Todo lo esencial en una sola página, con formulario o enlace a WhatsApp. También se conoce como landing page.',
+          'The essentials on a single page, with an inquiry form or WhatsApp link.',
         ),
         item(
           16900,

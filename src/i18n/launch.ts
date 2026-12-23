@@ -27,6 +27,10 @@ export function launch(locale: Locale) {
         ),
         features: [
           tr(
+            'Plazo estimado: 3 a 5 días hábiles',
+            'Estimated time: 3 to 5 business days',
+          ),
+          tr(
             'Revisión de accesos, claves y base de datos',
             'Access, secrets and database review',
           ),
@@ -54,6 +58,7 @@ export function launch(locale: Locale) {
           'Your app online, with your domain and its own database.',
         ),
         features: [
+          tr('Plazo estimado: 1 a 2 semanas', 'Estimated time: 1 to 2 weeks'),
           tr('Incluye la Revisión', 'Review included'),
           tr(
             'Servidor y base de datos configurados',
@@ -76,6 +81,7 @@ export function launch(locale: Locale) {
           'For apps that take payments, store customer data or run your operations.',
         ),
         features: [
+          tr('Plazo estimado: 2 a 4 semanas', 'Estimated time: 2 to 4 weeks'),
           tr('Incluye la Publicación', 'Launch included'),
           tr('Corrección de permisos y accesos', 'Permission and access fixes'),
           tr(

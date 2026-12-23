@@ -1,3 +1,5 @@
+import { supportDays } from './values';
+
 export type Locale = 'es' | 'en';
 
 export const locales = ['es', 'en'] as const;
@@ -18,7 +20,7 @@ const copy = {
       points: [
         'Experiencia trabajando con compañías internacionales.',
         'Pruebas cada avance y solicitas ajustes durante el desarrollo.',
-        'Acuerdas la garantía y el mantenimiento según el alcance de tu proyecto.',
+        `El código es tuyo al liquidar el proyecto, e incluimos ${supportDays} días de soporte.`,
         'Consultas los precios en el sitio y recibes un presupuesto por escrito antes de empezar.',
       ],
     },
@@ -44,8 +46,7 @@ const copy = {
         },
         {
           title: 'Lanzas con nuestro apoyo',
-          description:
-            'Preparamos el lanzamiento y acordamos contigo el soporte, el mantenimiento y la garantía.',
+          description: `Preparamos el lanzamiento, te entregamos el código y te acompañamos con ${supportDays} días de soporte.`,
         },
       ],
     },
@@ -124,7 +125,7 @@ const copy = {
       points: [
         'Experience working with international companies.',
         'You try each delivery and request changes during development.',
-        'You agree on warranty and maintenance terms that fit your project.',
+        `You own the code once the project is paid in full, with ${supportDays} days of support included.`,
         'You see prices on this site and get a written quote before work begins.',
       ],
     },
@@ -150,8 +151,7 @@ const copy = {
         },
         {
           title: 'Launch with our support',
-          description:
-            'We prepare the launch and agree with you on support, maintenance and warranty.',
+          description: `We prepare the launch, hand over the code and stay with you for ${supportDays} days of support.`,
         },
       ],
     },
