@@ -21,6 +21,7 @@ const logos = new Map(
 const featured = [
   'SECTUR',
   'Horizon',
+  'Central Club',
   'NRL Consultores',
   'Consultores Jurídico y Pericial',
   'La Sandía Financiera',
@@ -87,7 +88,7 @@ const clients = [...new Set([...featured, ...logos.keys()])];
   li {
     display: grid;
     place-items: center;
-    flex: 0 0 16.666%;
+    flex: 0 0 calc(100% / 7);
     min-width: 0;
     overflow: hidden;
     height: 90px;
@@ -102,15 +103,11 @@ const clients = [...new Set([...featured, ...logos.keys()])];
     filter: grayscale(1) contrast(1.15);
   }
   [data-client='SECTUR'] img {
-    width: 94%;
-    max-width: 210px;
-    max-height: none;
-    grid-area: 1/1;
-    align-self: center;
-    filter: grayscale(1) brightness(0.83) contrast(1.85);
+    width: 80%;
+    max-width: 182px;
   }
-  [data-client='SECTUR'] {
-    grid-template-rows: 100%;
+  [data-client='Central Club'] img {
+    transform: scale(1.35);
   }
   [data-client='NRL Consultores'] img {
     max-width: 132px;
@@ -206,7 +203,7 @@ const clients = [...new Set([...featured, ...logos.keys()])];
   .scrolling .track {
     display: flex;
     width: max-content;
-    animation: slide 52s linear infinite;
+    animation: slide 61s linear infinite;
   }
   .scrolling ul {
     display: flex;
