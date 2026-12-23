@@ -54,6 +54,8 @@ Two avoidable reasons for rejection appear in [Apple’s guidelines](https://dev
 - The app only displays a website, with no features of its own.
 - It lets people create an account but not delete it from within the app.
 
+> Ask someone who has never used the app to follow the instructions you plan to send to reviewers. If they get stuck, add the exact name of the button or screen where they stopped.
+
 ## Checklist before launch
 
 1. Google and Apple accounts in your business’s name.

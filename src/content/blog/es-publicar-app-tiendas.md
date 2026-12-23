@@ -54,6 +54,8 @@ Dos motivos de rechazo que se pueden evitar desde el diseño aparecen en las [no
 - La app solo muestra un sitio web, sin funciones propias.
 - Permite crear una cuenta, pero no eliminarla desde la misma app.
 
+> Pídele a alguien que nunca haya usado la app que pruebe las instrucciones que enviarás al equipo de revisión. Si se pierde, añade el nombre exacto del botón o la pantalla donde se detuvo.
+
 ## Lista para antes del lanzamiento
 
 1. Cuentas de Google y Apple a nombre de tu negocio.

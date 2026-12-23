@@ -39,6 +39,8 @@ That’s why an app can look finished and still fail on day one. Look for these 
 
 **Payments and email.** Complete a purchase in test mode. Check what happens when a card is declined and whether your emails reach the inbox.
 
+> Request a password reset for a test account and open the email on your phone. Check that the link takes you to your app’s domain and that you can finish resetting the password.
+
 ## Keep it or build it again?
 
 | Keep the app if                | Build it again if                     |

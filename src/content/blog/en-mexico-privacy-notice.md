@@ -41,6 +41,8 @@ When data arrives electronically, article 16 asks you to show a simplified versi
 
 In practice, you can place a short text next to the submit button with a link to the full notice. Add the same link to your site’s footer and your app’s sign-up screen.
 
+> Open the form on your phone, enter sample data and follow the privacy notice link. When you return, check that you can continue without filling out the form again.
+
 ## When informing is enough
 
 | Type of data          | Example              | Consent                                                               |

@@ -122,4 +122,21 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
     circle(x, y, 1, '#ffa75e');
     circle(x, y, 0.55, 'white');
   }
+  // Only the near half of the satellite trail crosses the globe.
+  ctx.rotate(-0.28);
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 49, 14, 0, -0.48, Math.PI + 0.48);
+  ctx.strokeStyle = '#ed944c';
+  ctx.lineWidth = 0.32;
+  ctx.stroke();
+  const orbit = seconds * 1.4;
+  for (const offset of [0, Math.PI]) {
+    const a = orbit + offset;
+    const x = 49 * Math.cos(a),
+      y = 14 * Math.sin(a);
+    if (y < 0 && Math.hypot(x, y) < radius) continue;
+    circle(x, y, 2.6, '#ff9d4d45');
+    circle(x, y, 1.25, '#ed8433');
+    circle(x, y, 0.65, 'white');
+  }
 }

@@ -1,16 +1,37 @@
 ---
-const { steps } = Astro.props as { steps: { title: string; text: string }[] };
+import Playback from './Playback.astro';
+const {
+  steps,
+  timed = false,
+  es = true,
+} = Astro.props as {
+  timed?: boolean;
+  es?: boolean;
+  steps: { title: string; text: string }[];
+};
 ---
 
-<ol>
-  {steps.map((step, i) => (
-    <li>
-      <span aria-hidden="true">{i + 1}</span>
-      <h3>{step.title}</h3>
-      <p>{step.text}</p>
-    </li>
-  ))}
-</ol>
+<div data-sequence={timed || undefined}>
+  <ol>
+    {steps.map((step, i) => (
+      <li>
+        {timed ? (
+          <button type="button" data-choice aria-label={step.title}>
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" pathLength="1" />
+            </svg>
+            {i + 1}
+          </button>
+        ) : (
+          <span aria-hidden="true">{i + 1}</span>
+        )}
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+  {timed && <Playback es={es} />}
+</div>
 <style>
   ol {
     display: grid;
@@ -20,6 +41,7 @@ const { steps } = Astro.props as { steps: { title: string; text: string }[] };
     padding: 0;
     list-style: none;
   }
+  button,
   span {
     display: grid;
     place-items: center;
@@ -54,9 +76,51 @@ const { steps } = Astro.props as { steps: { title: string; text: string }[] };
       grid-template-columns: 40px 1fr;
       column-gap: 16px;
     }
+    button,
     span {
       grid-row: 1/3;
       margin: 0;
     }
+  }
+</style>
+<script>
+  import { playback } from '../lib/playback';
+  document
+    .querySelectorAll<HTMLElement>('[data-sequence]')
+    .forEach((root) =>
+      playback(root, root.querySelectorAll('li').length, 5000),
+    );
+</script>
+<style>
+  button {
+    position: relative;
+    cursor: pointer;
+  }
+  button:hover:not([aria-pressed='true']) {
+    background: var(--accent-soft);
+  }
+  svg {
+    position: absolute;
+    inset: -7px;
+    width: 54px;
+    max-width: none;
+    height: 54px;
+    transform: rotate(-90deg);
+    fill: none;
+    stroke: var(--accent-display);
+    stroke-linecap: butt;
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--progress, 0));
+  }
+  [aria-pressed='true'] {
+    background: var(--accent);
+    color: white;
+  }
+  [aria-pressed='true'] + h3 {
+    color: var(--accent-hover);
+  }
+  [data-sequence] :global([data-playback]) {
+    margin: 14px 0 0 auto;
   }
 </style>

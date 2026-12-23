@@ -126,10 +126,14 @@ const schema = {
     margin: 32px auto 0;
     padding: 24px 28px;
     border-radius: var(--radius-panel);
-    background: var(--tint-sand);
+    background: var(--tint-lilac);
   }
   .takeaways h2 {
+    color: var(--violet-deep);
     font-size: 21px;
+  }
+  .takeaways li::marker {
+    color: var(--violet);
   }
   .takeaways ul {
     margin: 12px 0 0;
@@ -171,13 +175,31 @@ const schema = {
   }
   .prose :global(blockquote) {
     margin: 28px 0;
-    padding: 18px 24px;
+    padding: 18px clamp(16px, 4vw, 24px);
+    border-inline-start: 4px solid var(--cuy);
     border-radius: var(--radius-card);
-    background: var(--tint-sage);
+    background: #fff3d6;
+  }
+  .prose :global(blockquote::before) {
+    content: '📝  Nota';
+    display: block;
+    margin-bottom: 6px;
+    color: #82400e;
+    font: 650 18px/1.35 var(--display);
+  }
+  .prose :global(blockquote:lang(en)::before) {
+    content: '📝  Note';
   }
   .prose :global(blockquote p) {
     margin: 0;
     color: var(--ink);
+    line-height: 1.6;
+  }
+  .prose :global(blockquote p + p) {
+    margin-top: 12px;
+  }
+  .prose :global(blockquote a) {
+    color: var(--accent-hover);
   }
   /* Large figures in a row: <div class="stats"><p><b>45 %</b> text</p></div> */
   .prose :global(.stats) {

@@ -31,7 +31,7 @@ takeaways:
 | Allows no errors and no review                  | A process with a responsible person |
 | Happens three times a year                      | The method you already have         |
 
-> A model can give a convincing answer that is wrong. Design the process so someone can notice.
+> If AI summarizes orders, show the original message beside the summary. The person approving the order can then check quantities, dates and addresses before confirming.
 
 ## A simple test before you invest
 

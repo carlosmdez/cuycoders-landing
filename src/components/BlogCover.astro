@@ -1,93 +1,236 @@
 ---
-import { Brain } from '@lucide/astro';
-import LaunchArt from './LaunchArt.astro';
 import ServiceArt from './ServiceArt.astro';
 const { id } = Astro.props as { id: string };
-// Cover by article: 0 custom software, 1 business discovery, 2 AI, 3 launch.
-// From 4 on, the cover reuses a service illustration.
-const serviceCover = ['web', 'mobile', 'tech', 'systems'] as const;
-const coverByKey: Record<string, number> = {
-  'custom-software': 0,
-  'purposeful-ai': 2,
-  'understand-business': 1,
-  'launch-ai-app': 3,
-  'website-cost': 4,
-  'app-stores': 5,
-  'ai-app-security': 6,
-  'privacy-notice': 7,
-  'google-ai-search': 1,
+const tints: Record<string, string> = {
+  'custom-software': 'sage',
+  'purposeful-ai': 'lilac',
+  'understand-business': 'peach',
+  'launch-ai-app': 'lilac',
+  'website-cost': 'peach',
+  'app-stores': 'sky',
+  'ai-app-security': 'sage',
+  'privacy-notice': 'sky',
+  'google-ai-search': 'peach',
 };
-const variant = coverByKey[id] ?? 0;
+const topic = Object.hasOwn(tints, id) ? id : 'custom-software';
+const browser = [
+  'custom-software',
+  'website-cost',
+  'launch-ai-app',
+  'ai-app-security',
+].includes(topic);
 ---
 
-<span class:list={['cover-art', `cover-${variant}`]} aria-hidden="true">
-  {variant === 3 ? (
-    <LaunchArt />
-  ) : variant >= 4 ? (
-    <ServiceArt id={serviceCover[variant - 4]} />
-  ) : variant === 0 ? (
-    <div class="cv-custom">
-      <b class="cv-q q1">?</b>
-      <b class="cv-q q2">?</b>
-      <b class="cv-q q3">?</b>
-      <b class="cv-q q4">?</b>
-      <div class="cv-window">
-        <span></span>
-        <span></span>
-        <span></span>
-        <i class="bar"></i>
-        <i class="block"></i>
-      </div>
-    </div>
-  ) : variant === 2 ? (
-    <div class="cv-ai">
-      <span class="cv-brain">
-        <Brain size={44} stroke-width={1.8} />
-      </span>
-    </div>
+<div
+  class="cover-art"
+  style={`--cover:var(--tint-${tints[topic]});--detail:var(--panel-${tints[topic]})`}
+  aria-hidden="true"
+>
+  {topic === 'app-stores' ? (
+    <ServiceArt id="mobile" />
   ) : (
-    <div class="cv-biz">
-      <div class="cv-doc back">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i class="accent"></i>
-      </div>
-      <div class="cv-doc front">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i class="accent"></i>
-      </div>
-      <div class="cv-lens">
-        <i></i>
-      </div>
-      <span class="cv-handle"></span>
-    </div>
+    <svg
+      viewBox="0 0 200 160"
+      fill="none"
+      stroke="#403a36"
+      stroke-width="2"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <ellipse
+        cx="100"
+        cy="137"
+        rx="68"
+        ry="8"
+        fill="#39342a13"
+        stroke="none"
+      />
+      {browser && (
+        <g transform="rotate(-6 100 80)">
+          <rect
+            x="27"
+            y="37"
+            width="132"
+            height="91"
+            rx="10"
+            fill="var(--detail)"
+          />
+          <rect x="32" y="32" width="132" height="91" rx="10" fill="#fffdf7" />
+          <path d="M32 51h132M44 42h1m8 0h1m8 0h1" />
+          {topic === 'website-cost' ? (
+            <g>
+              <path d="M46 68h42M46 79h28" stroke-width="5" />
+              <rect
+                x="46"
+                y="95"
+                width="33"
+                height="12"
+                rx="6"
+                fill="#fab278"
+              />
+              <rect
+                x="102"
+                y="63"
+                width="49"
+                height="47"
+                rx="5"
+                fill="#ffdec2"
+              />
+            </g>
+          ) : topic === 'custom-software' ? (
+            <g>
+              <path d="M48 70h65M48 88h65M48 106h65" />
+              {[64, 95, 75].map((cx, i) => (
+                <circle
+                  cx={cx}
+                  cy={70 + i * 18}
+                  r="6"
+                  fill={i === 1 ? '#fab278' : '#b9d7c4'}
+                />
+              ))}
+            </g>
+          ) : (
+            <g>
+              <path
+                d="M59 67 47 79l12 12m26-24 12 12-12 12M76 63l-8 32"
+                stroke-width="3"
+              />
+              <path
+                d="M48 106h34m9 0h15"
+                stroke="var(--detail)"
+                stroke-width="5"
+              />
+            </g>
+          )}
+        </g>
+      )}
+      {topic === 'custom-software' && (
+        <g transform="rotate(12 143 103)">
+          <path
+            d="M117 76h21a9 9 0 1 1 14 0h20v19a9 9 0 1 0 0 14v20h-55v-20a9 9 0 1 0 0-14Z"
+            fill="#fab278"
+          />
+        </g>
+      )}
+      {topic === 'website-cost' && (
+        <g transform="rotate(14 139 101)">
+          <path d="M105 102l24-26h39q7 0 7 7v37q0 7-7 7h-39Z" fill="#fab278" />
+          <circle cx="119" cy="102" r="4" fill="#fffdf7" />
+          <path
+            d="M158 91c-6-6-20-4-20 3s20 5 20 14c0 8-14 10-21 3m11-27v34"
+            stroke-width="3"
+          />
+        </g>
+      )}
+      {topic === 'ai-app-security' && (
+        <g>
+          <path d="M116 86V69a19 19 0 0 1 38 0v17" stroke-width="10" />
+          <path
+            d="M116 86V69a19 19 0 0 1 38 0v17"
+            stroke="#fffdf7"
+            stroke-width="6"
+          />
+          <rect x="103" y="78" width="64" height="52" rx="10" fill="#b9d7c4" />
+          <path d="M122 103l9 9 17-18" stroke-width="4" />
+        </g>
+      )}
+      {topic === 'launch-ai-app' && (
+        <g transform="translate(147 61) rotate(37)">
+          <path d="M-8 36Q-9 50 0 65Q9 50 8 36Z" fill="#fab278" />
+          <path d="M-14 0Q-32 13-29 37L0 22 29 37Q32 13 14 0Z" fill="#f9954b" />
+          <path d="M0-53Q-27-27-13 30H13Q27-27 0-53Z" fill="#fffdf7" />
+          <path d="M-15 20h30l-2 10h-26Z" fill="#fab278" />
+          <rect x="-10" y="30" width="20" height="6" rx="2" fill="#b9b0e6" />
+          <circle cy="-10" r="11" fill="#fab278" />
+          <circle cy="-10" r="7" fill="#574d76" />
+        </g>
+      )}
+      {topic === 'google-ai-search' && (
+        <g>
+          <rect x="32" y="37" width="136" height="88" rx="12" fill="#fab278" />
+          <rect x="32" y="32" width="136" height="88" rx="12" fill="#fffdf7" />
+          <rect
+            x="44"
+            y="44"
+            width="112"
+            height="23"
+            rx="11.5"
+            fill="#fce4d2"
+          />
+          <circle cx="57" cy="54" r="5" />
+          <path d="M61 58l5 5M76 55h50" />
+          <path d="M48 83h57m-57 11h41m-41 11h56" stroke-width="4" />
+          <path
+            d="M143 65Q146 95 176 98Q146 101 143 131Q140 101 110 98Q140 95 143 65Z"
+            fill="#fab278"
+          />
+          <path d="M180 53v14m-7-7h14" stroke-width="3" />
+        </g>
+      )}
+      {topic === 'understand-business' && (
+        <g>
+          <g transform="rotate(-8 90 77)">
+            <rect x="44" y="26" width="88" height="105" rx="8" fill="#fab278" />
+            <rect x="49" y="22" width="88" height="105" rx="8" fill="#fffdf7" />
+            <rect x="75" y="16" width="36" height="15" rx="5" fill="#fab278" />
+            {[49, 74, 99].map((y) => (
+              <g transform={`translate(63 ${y})`}>
+                <path d="M0 0l4 5 9-10m11 4h32" stroke-width="3" />
+              </g>
+            ))}
+          </g>
+          <path d="M145 105l24 24a5 5 0 0 0 7-7l-24-24Z" fill="#fab278" />
+          <circle cx="130" cy="82" r="29" fill="#abd8ed" />
+          <circle cx="130" cy="82" r="23" fill="#fffdf7" />
+          <path d="M118 82l8 8 16-17" stroke-width="4" />
+        </g>
+      )}
+      {topic === 'privacy-notice' && (
+        <g>
+          <g transform="rotate(-7 100 80)">
+            <path d="M54 22h66l24 24v86H54Z" fill="#abd8ed" />
+            <path d="M59 17h66l24 24v86H59Z" fill="#fffdf7" />
+            <path d="M125 17v24h24" fill="#abd8ed" />
+            <circle cx="89" cy="47" r="9" fill="#fab278" />
+            <path d="M72 74a17 13 0 0 1 34 0Z" fill="#fab278" />
+            <path d="M74 89h46m-46 11h31m-31 11h38" stroke-width="3" />
+          </g>
+          <path
+            d="M145 62l29 10v20q0 27-29 40-29-13-29-40V72Z"
+            fill="#abd8ed"
+          />
+          <path d="M132 95l9 9 17-19" stroke-width="4" />
+        </g>
+      )}
+      {topic === 'purposeful-ai' && (
+        <g>
+          <path d="M100 19V32" stroke-width="3" />
+          <circle cx="100" cy="17" r="6" fill="#fab278" />
+          <rect x="32" y="61" width="136" height="37" rx="9" fill="#b9b0e6" />
+          <rect x="42" y="37" width="116" height="88" rx="23" fill="#b9b0e6" />
+          <rect x="42" y="32" width="116" height="88" rx="23" fill="#fffdf7" />
+          <rect x="55" y="50" width="90" height="48" rx="18" fill="#383242" />
+          <path d="M79 68v10m42-10v10" stroke="#fffdf7" stroke-width="7" />
+          <path d="M93 81q7 7 14 0" stroke="#fab278" stroke-width="3" />
+          <circle cx="146" cy="111" r="23" fill="#fab278" />
+          <path d="M135 111l8 8 14-16" stroke-width="4" />
+        </g>
+      )}
+    </svg>
   )}
-</span>
-
+</div>
 <style>
-  .cover-3 {
-    background: var(--tint-lilac);
+  .cover-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--light), var(--cover);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
-  .cover-4 {
-    background: var(--tint-peach);
-  }
-  .cover-3 > :global(svg) {
-    width: auto;
-    height: 88%;
-  }
-  .cover-5 {
-    background: var(--tint-sky);
-  }
-  .cover-6 {
-    background: var(--tint-sage);
-  }
-  .cover-7 {
-    background: var(--tint-lilac);
-  }
-  :is(.cover-4, .cover-5, .cover-6, .cover-7) > :global(svg) {
-    height: 92%;
+  .cover-art > :global(svg) {
+    height: 90%;
+    width: 100%;
+    max-width: 100%;
   }
 </style>

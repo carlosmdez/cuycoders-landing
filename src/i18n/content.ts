@@ -10,13 +10,13 @@ const copy = {
       title: 'Crea tu app, tu sistema',
       accent: 'o tu página web.',
       description:
-        'Date a conocer, vende desde el celular u organiza la operación de tu negocio. Un equipo de ingeniería lo desarrolla contigo, desde cero o a partir de la app que ya creaste con IA.',
+        'Date a conocer, vende desde el celular u organiza la operación de tu negocio. Desarrollamos tu idea o mejoramos la app que ya creaste con IA.',
       primary: 'Cuéntanos tu idea',
       secondary: 'Ver servicios y precios',
     },
     about: {
       title: 'Primero entendemos tu negocio',
-      body: 'Antes de escribir código, hablamos con las personas que usarán el sistema y observamos cómo trabajan. Así sabes qué conviene construir primero y qué funciones pueden esperar. Llevamos más de 10 años desarrollando software para empresas de distintos países.',
+      body: 'Antes de escribir código, hablamos con las personas que usarán el sistema y observamos cómo trabajan. Así sabes qué conviene construir primero y qué funciones pueden esperar.',
       points: [
         'Experiencia trabajando con compañías internacionales.',
         'Pruebas cada avance y solicitas ajustes durante el desarrollo.',
@@ -115,13 +115,13 @@ const copy = {
       title: 'Build your website,',
       accent: 'app or business system.',
       description:
-        'Introduce your business, sell from a phone or organize your operations. An engineering team builds it with you, from scratch or from the app you already made with AI.',
+        'Introduce your business, sell from a phone or organize your operations. We turn your idea into software or improve the app you already built with AI.',
       primary: 'Tell us your idea',
       secondary: 'Services and pricing',
     },
     about: {
       title: 'We start by understanding your business',
-      body: 'Before we write code, we ask the people who will use the software to show us how they work. That tells you what to build first and which features can wait. We’ve spent over 10 years building software for companies around the world.',
+      body: 'Before we write code, we ask the people who will use the software to show us how they work. That tells you what to build first and which features can wait.',
       points: [
         'Experience working with international companies.',
         'You try each delivery and request changes during development.',

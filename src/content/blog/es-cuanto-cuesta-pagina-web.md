@@ -55,6 +55,8 @@ Parecen pequeños frente al costo inicial, pero se repiten. Solicita que aparezc
 | Correos       | Cada mes o año     | Cuántas cuentas incluye         |
 | Mantenimiento | Cada mes, opcional | Cuántas horas de cambios cubre  |
 
+> Pide el total del primer año y el de la renovación por separado. Si te ofrecen alojamiento gratis, pregunta cuánto pagarás a partir del mes 13.
+
 ## Qué preguntar antes de pagar
 
 1. ¿El precio incluye IVA?

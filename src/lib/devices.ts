@@ -114,7 +114,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-6, 36, 13, 0.7, 0.35, cream);
   }
 
-  function website(t = 0) {
+  function website(t = 0, report = false) {
     ctx.translate(56, 46);
     ctx.rotate(-0.065 + 0.018 * Math.sin(t * 1.5));
     box(-47, -30, 92, 64, 5, rim());
@@ -134,6 +134,11 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-38, 8, 22, 1, 0.5, '#a0969a');
     box(-38, 15, 17, 6, 3, orange);
     box(-34, 17.5, 9, 1, 0.5, '#2a1a0e');
+    if (report) {
+      ctx.translate(4, 17);
+      dashboard(t);
+      return;
+    }
     // A tilted torus of dots turns inside the page, with light on its orbits.
     ctx.translate(21, 4);
     const angle = 0.7 + 0.38 * Math.sin(1.45 * t),
@@ -173,5 +178,101 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.restore();
     }
   }
-  return { phone, website };
+  function dashboard(t: number) {
+    const bars = [6, 12, 9, 16, 12, 18, 23];
+    bars.forEach((h, i) => {
+      const value = h * (0.87 + 0.13 * Math.sin(t * 2 - i));
+      box(i * 5, -value, 3.2, value, 1, i === 6 ? orange : '#ffe1c6');
+    });
+  }
+  function booking(t = 0) {
+    const angle = 0.62 * Math.sin(t * 1.05 - 0.6);
+    ctx.translate(56, 46 + 1.2 * Math.cos(t * 1.05));
+    ctx.rotate(0.08 - angle * 0.19);
+    ctx.transform(Math.cos(angle), -0.09 * angle, 0, 1, 0, 0);
+    box(-21 - 5 * angle, -40, 42, 80, 8, rim());
+    box(-21, -40, 42, 80, 8, black);
+    line('#8b8084', 0.38);
+    box(-19.5, -38.5, 39, 77, 6.6, glass(-17, -25, 62));
+    box(-5, -37, 10, 2.7, 1.4, black);
+    disc(-11, -24, 4.4, orange);
+    ctx.strokeStyle = black;
+    ctx.lineWidth = 0.75;
+    ctx.stroke(new Path2D('M-11 -27v3l2 1'));
+    box(-3, -26, 15, 1.7, 0.85, cream);
+    box(-3, -22, 9, 1, 0.5, '#aa9fa4');
+    const selected = Math.floor(t / 2) % 3;
+    for (let i = 0; i < 3; i++) {
+      const y = -15 + i * 11;
+      const active = i === selected;
+      box(-15, y, 30, 9, 2, active ? apricot : '#ffffff12');
+      ctx.fillStyle = active ? black : cream;
+      ctx.font = '500 4px system-ui';
+      ctx.fillText(['09:30', '11:00', '14:30'][i], -11, y + 6);
+      disc(10, y + 4.5, 2, active ? black : '#ffffff36');
+      if (active) disc(10, y + 4.5, 1, orange);
+    }
+    box(-15, 21, 30, 9, 4.5, orange);
+    ctx.strokeStyle = black;
+    ctx.lineWidth = 1.2;
+    ctx.stroke(new Path2D('M-3 25l2 2 4-4'));
+    box(-6, 35, 12, 0.65, 0.32, cream);
+    const pulse = (t + 1) % 2;
+    if (pulse < 1) {
+      disc(7, 25, 1 + pulse * 7, '#ffffff35');
+      line(cream, 0.4);
+    }
+  }
+
+  function servers(t = 0) {
+    ctx.translate(56, 41);
+    for (let i = 1; i >= -1; i--) {
+      ctx.save();
+      ctx.translate(0, i * (20 + 1.6 * Math.sin(t * 2)));
+      ctx.beginPath();
+      ctx.moveTo(-35, 0);
+      ctx.lineTo(0, 13);
+      ctx.lineTo(35, 0);
+      ctx.lineTo(0, -13);
+      ctx.closePath();
+      ctx.fillStyle = glass(-20, -10, 63);
+      ctx.fill();
+      line('#887b80', 0.55);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.transform(side, -13 / 35, 0, 1, 0, 13);
+        box(0, 0, 35, 11, 0.85, side === 1 ? '#161315' : '#342f32');
+        line('#665c61', 0.45);
+        if (side === 1) {
+          for (let j = 0; j < 14; j++)
+            box(4 + j * 2, 3, 0.8, 5, 0.4, '#52494e');
+        } else {
+          box(4, 4, 15, 2, 1, black);
+          box(4, 4, 10 + 4 * Math.sin(t * 3 + i), 2, 1, orange);
+          for (let j = 0; j < 3; j++)
+            beacon(
+              23 + j * 3.7,
+              5,
+              Math.sin(t * 5 + j + i) > 0 ? orange : apricot,
+            );
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.beginPath();
+      ctx.moveTo(35, 4);
+      ctx.lineTo(46, 0);
+      ctx.lineTo(46, -17);
+      ctx.lineTo(31, -23);
+      line('#cc7137', 0.45);
+      beacon(46, -17 * ((t * 0.7 + (side + 1) * 0.25) % 1), orange);
+      disc(31, -23, 1.3, '#cf6728');
+      ctx.restore();
+    }
+  }
+  return { phone, website, booking, servers };
 }

@@ -45,7 +45,7 @@ That path already shows the problem: the information stays on the technician’s
 | Notify the office            | Reports by area     |
 | Check the customer’s history | Loyalty program     |
 
-> A good question for deciding: if this feature doesn’t exist on day one, does work stop?
+> What work would stop on day one without this feature? If the technician can complete the visit and the office can bill for it, the feature may be able to wait.
 
 ## What to prepare for the first conversation
 

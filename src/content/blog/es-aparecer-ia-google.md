@@ -38,6 +38,8 @@ La guía también aclara que cumplir con todo no garantiza que una página se mu
 
 **Verificar tu sitio en Search Console.** Ahí puedes ver si Google encuentra tus páginas y si tu sitio está incluido en las funciones de búsqueda con IA.
 
+> Elige una pregunta que recibas por WhatsApp y busca la respuesta en tu sitio. Si todavía tendrías que explicarla por teléfono, agrega el dato que falta, como el plazo de entrega o qué incluye el precio.
+
 ## Lo que puedes ignorar
 
 La misma guía enumera prácticas que no hacen falta para Google:

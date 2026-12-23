@@ -11,6 +11,8 @@ const { process } = getCopy(locale);
     <p class="section-intro">{process.intro}</p>
   </div>
   <Steps
+    timed
+    es={locale === 'es'}
     steps={process.steps.map(({ title, description }) => ({
       title,
       text: description,

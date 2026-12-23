@@ -31,7 +31,7 @@ takeaways:
 | No admite errores ni revisión                   | Un proceso con una persona responsable |
 | Ocurre tres veces al año                        | El método que ya tienes                |
 
-> Un modelo puede dar una respuesta convincente y equivocada. Diseña el proceso para que alguien pueda notarlo.
+> Si la IA resume pedidos, muestra el mensaje original junto al resumen. Así quien lo aprueba puede comparar cantidades, fechas y direcciones antes de confirmar.
 
 ## Una prueba sencilla antes de invertir
 

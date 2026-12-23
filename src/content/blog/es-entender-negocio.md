@@ -45,7 +45,7 @@ Con ese recorrido ya se nota dónde está el problema: la información se queda 
 | Avisar a administración            | Reportes por zona    |
 | Consultar el historial del cliente | Programa de lealtad  |
 
-> Una buena pregunta para decidir: si esta función no existe el primer día, ¿se detiene el trabajo?
+> ¿Qué trabajo se detendría el primer día sin esta función? Si el técnico puede completar la visita y administración puede cobrarla, quizá la función pueda esperar.
 
 ## Qué preparar para la primera conversación
 

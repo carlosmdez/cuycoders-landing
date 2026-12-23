@@ -1,4 +1,5 @@
 ---
+import Playback from './Playback.astro';
 import { AppWindow, ServerCog, Smartphone } from '@lucide/astro';
 import Clients from './Clients.astro';
 import type { Locale } from '../i18n/content';
@@ -9,104 +10,197 @@ const areas = [
     Icon: Smartphone,
     title: es ? 'Aplicaciones móviles' : 'Mobile apps',
     text: es
-      ? 'Es nuestra especialidad. Desarrollamos apps para Android y iOS, desde la primera versión hasta su envío a Google Play y App Store.'
-      : 'Our specialty. We build Android and iOS apps, from the first release to submission to Google Play and the App Store.',
+      ? 'Tus clientes pueden reservar una cita, hacer un pedido o seguir una entrega. Diseñamos tu app para iOS y Android y te ayudamos a publicarla.'
+      : 'Your customers can book appointments, place orders or track deliveries. We design your iOS and Android app and help you publish it.',
   },
   {
     Icon: AppWindow,
     title: es ? 'Aplicaciones web' : 'Web applications',
     text: es
-      ? 'Portales de clientes, paneles de administración, CRM y plataformas por suscripción que se usan desde el navegador.'
-      : 'Customer portals, admin dashboards, CRMs and subscription platforms that run in the browser.',
+      ? 'Creamos portales y paneles donde tu equipo puede consultar ventas, gestionar pedidos y atender a tus clientes desde el navegador.'
+      : 'We build portals and dashboards where your team can track sales, manage orders and help customers right in the browser.',
   },
   {
     Icon: ServerCog,
     title: es ? 'Servicios backend' : 'Backend services',
     text: es
-      ? 'La parte que no se ve y hace funcionar tu app. API, bases de datos, permisos y conexiones con otros sistemas.'
-      : 'The part you don’t see that makes your app work. APIs, databases, permissions and connections to other systems.',
+      ? 'Conectamos tu app con tus sistemas de pagos e inventario. Creamos las API y bases de datos que mantienen todo en sincronía.'
+      : 'We connect your app to your payments and inventory systems. We build the APIs and databases that keep everything in sync.',
   },
 ];
 ---
 
 <section class="experience wrap" aria-labelledby="experience-title">
-  <header>
+  <div data-services>
     <h2 id="experience-title">
-      {es ? 'Qué desarrollamos desde cero' : 'What we build from scratch'}
-    </h2>
-    <p>
       {es
-        ? 'Llevamos más de 10 años creando software a la medida para empresas de distintos países.'
-        : 'We’ve spent over 10 years building custom software for companies around the world.'}
-    </p>
-  </header>
-  <ul class="areas">
-    {areas.map(({ Icon, title, text }) => (
-      <li>
-        <Icon size={26} stroke-width={1.6} aria-hidden="true" />
-        <h3>{title}</h3>
-        <p>{text}</p>
-      </li>
-    ))}
-  </ul>
+        ? 'Software a la medida de tu negocio'
+        : 'Software built for your business'}
+    </h2>
+    <div class="choices">
+      {areas.map(({ Icon, title }) => (
+        <button type="button" data-choice>
+          <Icon size={20} aria-hidden="true" />
+          {title}
+        </button>
+      ))}
+    </div>
+    <div class="stage">
+      <canvas width="896" height="736" aria-hidden="true"></canvas>
+      <Playback es={es} />
+    </div>
+    <div class="copy">
+      {areas.map(({ title, text }) => (
+        <div data-panel>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
   <Clients locale={locale} />
 </section>
-
+<script>
+  import { devices } from '../lib/devices';
+  import { playback } from '../lib/playback';
+  document.querySelectorAll<HTMLElement>('[data-services]').forEach((root) => {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const { booking, website, servers } = devices(ctx);
+    const scenes = [booking, (t: number) => website(t, true), servers];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let previous = 0;
+    playback(root, 3, 6000, (index, t) => {
+      if (previous !== index && !reduced.matches) {
+        canvas.animate(
+          [
+            { opacity: 0, transform: 'translateY(8px) scale(.96)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' },
+        );
+      }
+      previous = index;
+      ctx.clearRect(0, 0, 896, 736);
+      ctx.save();
+      ctx.scale(8, 8);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      scenes[index](t);
+      ctx.restore();
+    });
+  });
+</script>
 <style>
   .experience {
-    padding-block: 72px;
+    padding-block: clamp(44px, 6vw, 80px);
   }
-  header {
+  [data-services] {
+    text-align: center;
+  }
+  .stage,
+  .choices,
+  .ready h3 {
+    display: none;
+  }
+  .ready .choices {
+    display: flex;
+    justify-content: center;
+    margin: 28px auto 0;
+    gap: clamp(8px, 3vw, 42px);
+  }
+  [data-choice] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font: 600 clamp(14px, 1.5vw, 18px) var(--display);
+    color: var(--muted);
+    padding: 12px 5px;
+    border-bottom: 2px solid var(--line);
+    cursor: pointer;
+  }
+  [data-choice]:hover,
+  [aria-pressed='true'] {
+    color: var(--accent-hover);
+  }
+  [aria-pressed='true'] {
+    border-color: var(--accent-soft);
+  }
+  [data-choice]::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+  .ready .stage {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: 24px 64px;
-    margin-bottom: 40px;
+    justify-items: center;
+    margin: 14px auto;
+    max-width: 690px;
+    background: radial-gradient(ellipse closest-side, #ffdcc0, transparent);
   }
-  header p {
+  .stage::before,
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 26% 6%;
+    border: 1px dashed #dc925b72;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+  }
+  .stage::after {
+    transform: rotate(12deg);
+  }
+  canvas {
+    width: min(78%, 410px);
+    height: auto;
+    z-index: 1;
+    filter: drop-shadow(0 14px 10px #64371c22);
+  }
+  .stage :global(button) {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+  }
+  .copy {
+    max-width: 660px;
+    margin: auto;
+    display: grid;
+    gap: 20px;
     font-size: var(--text-lead);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
-  .areas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .ready [data-panel] {
+    grid-area: 1/1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.28s;
   }
-  .areas li {
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-  .areas :global(svg) {
-    color: var(--accent);
-  }
-  .areas h3 {
-    margin-top: 14px;
-    font-size: var(--text-title);
-  }
-  .areas p {
-    margin-top: 8px;
-    text-wrap: pretty;
+  .ready .current {
+    visibility: visible;
+    opacity: 1;
   }
   .experience > :global(.clients) {
-    margin-top: 56px;
+    margin-top: 48px;
   }
-  @media (max-width: 800px) {
-    .experience {
-      padding-block: 48px;
+  @media (max-width: 620px) {
+    [data-choice] {
+      flex: 1;
+      flex-direction: column;
+      padding: 10px 0;
+      line-height: 1.2;
+      text-wrap: balance;
     }
-    header,
-    .areas {
-      grid-template-columns: 1fr;
-    }
-    header {
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .experience > :global(.clients) {
-      margin-top: 40px;
+    .copy {
+      font-size: 16px;
     }
   }
 </style>

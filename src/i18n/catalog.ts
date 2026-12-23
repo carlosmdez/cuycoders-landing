@@ -119,8 +119,8 @@ export function catalog(locale: Locale) {
       ),
       goal: tr('Quiero una aplicación para celular', 'I need a mobile app'),
       summary: tr(
-        'Desarrolla desde cero una app para vender, recibir reservaciones o registrar el trabajo de tu equipo.',
-        'Build an app from scratch to sell, take bookings or log your team’s work.',
+        'Crea una app para vender, recibir reservaciones o registrar el trabajo de tu equipo.',
+        'Build an app to sell, take bookings or log your team’s work.',
       ),
       advice: tr(
         'Para probar una idea, empieza con una sola tarea y una plataforma. Si tu equipo necesita administrar usuarios o revisar reportes desde una computadora, considera incluir un panel web.',

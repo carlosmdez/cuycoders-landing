@@ -38,6 +38,8 @@ The guide also says that meeting every requirement doesn’t guarantee a page wi
 
 **Verify your site in Search Console.** There you can see whether Google finds your pages and whether your site is included in AI search features.
 
+> Pick a question customers ask on WhatsApp and look for the answer on your site. If you’d still need to explain it over the phone, add the missing detail, such as delivery time or what the price includes.
+
 ## What you can ignore
 
 The same guide lists practices Google doesn’t need:

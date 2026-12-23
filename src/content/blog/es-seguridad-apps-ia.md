@@ -42,7 +42,7 @@ Hazlas solo en tu propia app y con cuentas de prueba.
 | Claves       | Busca `secret` o `service_role` en los archivos de la página | Ninguna clave secreta        |
 | Respaldos    | Pregunta cuándo se restauró uno                              | Hay una fecha reciente       |
 
-> Algunas claves son públicas por diseño. Las secretas nunca deben llegar al navegador.
+> ¿Encontraste una clave en tu página? Consulta la documentación del proveedor para identificar su tipo. Por ejemplo, [Supabase distingue entre claves públicas y secretas](https://supabase.com/docs/guides/getting-started/api-keys). Las secretas deben permanecer en el servidor.
 
 ## Si algo falla
 

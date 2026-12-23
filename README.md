@@ -87,4 +87,12 @@ Consulta la [configuración de Dockerfile en Dokploy](https://docs.dokploy.com/d
 
 ## Logos de clientes
 
-Coloca cada logo en `src/assets/clients/` como SVG, PNG, WebP o JPG. El nombre del archivo es el nombre de la empresa y define el orden. Mientras la carpeta esté vacía, los espacios de ejemplo solo aparecen en desarrollo y nunca en el sitio publicado.
+Coloca cada logo en `src/assets/clients/` como SVG, PNG, WebP o JPG. El nombre del archivo sin extensión identifica al cliente y los guiones se convierten en espacios. La lista `featured` de `Clients.astro` define el orden inicial. Si falta un logo, se muestra el nombre. Para sustituir el texto de FG2G, agrega `FG2G.svg` o `FG2G.png`. Los demás archivos aparecen al final.
+
+## Revisión editorial del blog
+
+- Antes de publicar, identifica qué decisión podrá tomar el lector al terminar el artículo. Usa los dos a cuatro puntos de `takeaways` para resumir lo que necesita saber.
+- Escribe la nota como un párrafo con `> ` en Markdown. La plantilla añade el emoji y la etiqueta en el idioma correspondiente. Colócala junto al tema que aclara y aporta una acción, un ejemplo o una excepción que el resumen no cubra.
+- Comprueba que la acción tenga un resultado observable. En un artículo sobre formularios, por ejemplo, pide abrir el aviso de privacidad y volver al formulario para comprobar si conserva los campos.
+- Contrasta cifras, plazos y requisitos con sus fuentes originales antes de publicar. Enlaza la fuente junto al dato y revisa que ambas versiones del artículo coincidan.
+- Revisa el artículo en móvil y escritorio. Conserva las tablas para comparaciones y las tarjetas de estadísticas para cifras con contexto.

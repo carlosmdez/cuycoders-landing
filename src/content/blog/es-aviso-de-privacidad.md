@@ -39,6 +39,8 @@ Cuando los datos llegan por un medio electrónico, el artículo 16 exige mostrar
 
 En la práctica puedes poner un texto breve junto al botón de enviar, con un enlace al aviso integral. Agrega ese mismo enlace al pie de tu página y a la pantalla de registro de tu app.
 
+> Abre el formulario en tu celular, escribe datos de prueba y consulta el aviso. Al volver, comprueba que puedas continuar sin llenar todo de nuevo.
+
 ## Cuándo basta con informar
 
 | Tipo de dato             | Ejemplo                   | Consentimiento                                         |

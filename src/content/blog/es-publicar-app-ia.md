@@ -39,6 +39,8 @@ Por eso una app puede verse terminada y fallar el primer día. Estos son los pro
 
 **Los pagos y los correos.** Haz una compra completa en modo de prueba. Comprueba también qué ocurre si la tarjeta se rechaza y si los correos llegan a la bandeja de entrada.
 
+> Con una cuenta de prueba, solicita un correo para restablecer tu contraseña y ábrelo desde el celular. Comprueba que el enlace te lleve al dominio de tu app y que puedas completar el cambio.
+
 ## ¿Conviene conservarla o hacerla de nuevo?
 
 | Conserva la app si                   | Hazla de nuevo si                                |

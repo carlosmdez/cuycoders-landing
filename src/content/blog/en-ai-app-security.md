@@ -42,7 +42,7 @@ Run these only on your own app, with test accounts.
 | Keys       | Search the page’s files for `secret` or `service_role` | No secret keys                  |
 | Backups    | Ask when one was last restored                         | There’s a recent date           |
 
-> Some keys are public by design. Secret ones should never reach the browser.
+> Found a key on your page? Check the provider’s documentation to identify its type. For example, [Supabase distinguishes between publishable and secret keys](https://supabase.com/docs/guides/getting-started/api-keys). Secret keys belong on the server.
 
 ## If something fails
 

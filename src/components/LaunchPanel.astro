@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import LaunchArt from './LaunchArt.astro';
+import Playback from './Playback.astro';
 import { routes } from '../i18n/catalog';
 import type { Locale } from '../i18n/content';
 const { locale, onHosting = false } = Astro.props as {
@@ -41,7 +41,10 @@ const copy = onHosting
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   </div>
-  <LaunchArt />
+  <div class="deployment" data-deploy data-locale={locale}>
+    <canvas width="920" height="660" aria-hidden="true"></canvas>
+    <Playback es={es} />
+  </div>
 </section>
 <style>
   .launch {
@@ -74,7 +77,7 @@ const copy = onHosting
       margin-block: 28px 48px;
       padding: 32px 28px;
     }
-    .launch > :global(svg) {
+    .deployment {
       max-width: 380px;
       margin-inline: auto;
     }
@@ -87,5 +90,30 @@ const copy = onHosting
     p {
       font-size: 16px;
     }
+  }
+</style>
+<script>
+  import { playback } from '../lib/playback';
+  import { deployment } from '../lib/deployment';
+  document.querySelectorAll<HTMLElement>('[data-deploy]').forEach((root) => {
+    const ctx = root.querySelector('canvas')!.getContext('2d');
+    if (!ctx) return;
+    const draw = deployment(ctx, root.dataset.locale === 'es');
+    playback(root, 1, 9000, (_, t) => draw(t));
+  });
+</script>
+<style>
+  .deployment {
+    position: relative;
+    width: 100%;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+  }
+  .deployment :global(button) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
   }
 </style>

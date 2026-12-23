@@ -55,6 +55,8 @@ They look small next to the initial cost, but they repeat. Ask for them separate
 | Email       | Monthly or yearly | How many accounts are included      |
 | Maintenance | Monthly, optional | How many hours of changes it covers |
 
+> Ask for separate totals for the first year and the renewal. If hosting is included at no charge, ask how much you’ll pay starting in month 13.
+
 ## What to ask before you pay
 
 1. Does the price include VAT?

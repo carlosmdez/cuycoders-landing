@@ -19,7 +19,7 @@ const [services, ...rest] = navigation(locale);
 const pages = rest.filter((item) => !inServices.includes(item.href));
 const groups = [
   {
-    title: es ? 'Desarrollo desde cero' : 'Built from scratch',
+    title: es ? 'Desarrollo a la medida' : 'Custom development',
     items: catalog(locale).map((s) => ({
       label: s.name,
       href: s.href,
