@@ -34,13 +34,15 @@ El dominio de producción confirmado es `https://cuycoders.com`. La compilación
 ## Editar contenido
 
 - `src/i18n/catalog.ts` centraliza rutas, categorías, tarifas en MXN y preguntas frecuentes. Las fichas de servicio se generan para cada idioma.
-- `src/i18n/hosting.ts` contiene planes y límites. Las condiciones conservan las rutas `/es/hosting/` y `/en/hosting/`.
+- `src/i18n/launch.ts` contiene la oferta para publicar apps hechas con IA: paquetes, revisión y preguntas.
+- `src/i18n/hosting.ts` contiene planes, límites y horas de mantenimiento. Si cambias las horas, actualiza también las condiciones en `src/pages/[lang]/hosting.astro`. Las condiciones conservan las rutas `/es/hosting/` y `/en/hosting/`.
 - `src/i18n/content.ts`: textos compartidos en español e inglés.
 - `src/components/`: secciones con una responsabilidad cada una.
 - `src/content/blog/`: artículos Markdown. `translationKey` enlaza versiones equivalentes.
 - `src/content.config.ts`: validación del contenido del blog.
 - `src/styles/global.css`: tokens y diseño adaptable; tipografías alojadas localmente.
 - `PRODUCT.md` y `DESIGN.md`: contexto de producto y sistema visual.
+- `docs/pricing-research-2026-12.md`: comparación de precios en México y criterio de las tarifas.
 - `docs/seo-audit-2026-10-08.md`: auditoría SEO, resultados de Lighthouse y pendientes del hosting.
 
 El formulario envía a `https://formserve.io/f/rvcKqtYUGPA` mediante Formserve. Con JavaScript muestra una tarjeta de agradecimiento animada solo tras confirmar el envío; conserva los datos ante errores y evita envíos simultáneos. Sin JavaScript usa POST HTML. En Formserve, autoriza `cuycoders.com` y los orígenes locales que utilices (por ejemplo `127.0.0.1:4322`); revisa las notificaciones del endpoint.
@@ -78,8 +80,11 @@ bun run test:seo
 bun run build
 bun run verify:build
 bun run verify:serving  # requiere Caddy
-bun run verify:serving
 docker build -t cuycoders-landing .
 ```
 
 Consulta la [configuración de Dockerfile en Dokploy](https://docs.dokploy.com/docs/core/applications/build-type).
+
+## Logos de clientes
+
+Coloca cada logo en `src/assets/clients/` como SVG, PNG, WebP o JPG. El nombre del archivo es el nombre de la empresa y define el orden. Mientras la carpeta esté vacía, los espacios de ejemplo solo aparecen en desarrollo y nunca en el sitio publicado.

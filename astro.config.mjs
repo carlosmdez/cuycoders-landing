@@ -38,6 +38,8 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 4322 },
   site,
   trailingSlash: 'always',
+  // Fetch a page when its link is hovered or focused, so navigation feels immediate.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
   integrations: site
     ? [

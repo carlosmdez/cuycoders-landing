@@ -2,10 +2,10 @@ import { devices } from './devices';
 import { drawGlobe } from './globe';
 const width = 112,
   height = 92;
-const ink = '#202e4c',
-  blue = '#536add',
-  mint = '#54d5b1',
-  orange = '#ffb879';
+const black = '#282326',
+  gray = '#6b6266',
+  orange = '#f2954b',
+  apricot = '#fbc79b';
 type Pixel = { x: number; y: number; color: string };
 function drawings(ctx: CanvasRenderingContext2D) {
   const { phone, website } = devices(ctx);
@@ -67,7 +67,7 @@ export function animatePixels(root: HTMLElement) {
   );
   const duration = 5600;
   const shared = Math.min(...scenes.map((scene) => scene.length));
-  const colors = [blue, mint, orange, ink];
+  const colors = [black, orange, gray, apricot];
   const render = (time: number) => {
     const step = Math.floor(time / duration) % scenes.length;
     const phase = time % duration;

@@ -5,6 +5,7 @@ const es = locale === 'es';
 
 // Five scenes of 4s each in a 20s loop (see .scene keyframes).
 // The backend dev covers scenes 1, 2 and 5; the frontend dev 3 and 4.
+// Each dev has their own laptop, which enters and leaves with them.
 const labels = es
   ? [
       'Bases de datos',
@@ -410,6 +411,14 @@ const nodeFills = ['#f5a567', '#a1bba6', '#96bdcc'];
         </g>
         <path d="M83 273Q110 320 149 274" />
       </g>
+      <!-- Blue laptop, seen from behind: square corners, thicker base -->
+      <path
+        d="M66 406L71 351Q71.5 345 78 345H206Q212.5 345 213 351L218 406Z"
+        fill="#a9c8dc"
+      />
+      <path d="M79 352H205" stroke="#d6e6ef" />
+      <path d="M100 406H184" stroke-width="5" />
+      <path d="M54 407H230V411Q230 417 224 417H60Q54 417 54 411Z" fill="#c4dae7" />
     </g>
 
     <!-- Backend dev: wavy hair, glasses, collared shirt -->
@@ -444,38 +453,15 @@ const nodeFills = ['#f5a567', '#a1bba6', '#96bdcc'];
         </g>
         <path d="M240 263l11 26 21-12 20 11 13-28m19 53 5 35h-47" />
       </g>
+      <!-- Silver laptop, seen from behind: round corners, slim base -->
+      <path
+        d="M73 409L75 363Q76 350 89 350H205Q218 350 219 363L221 409Z"
+        fill="#dcdad8"
+      />
+      <path d="M90 357H204" stroke="#f7f5f3" />
+      <path d="M60 410H234Q233 417 225 417H69Q61 417 60 410Z" fill="#eceae8" />
     </g>
 
-    <!-- Laptop lid; its sticker follows the current scene -->
-    <path
-      d="M74 410L60 362Q58 354 67 354H209Q217 354 219 362L230 410Z"
-      fill="#fffdf9"
-    />
-    <g transform="translate(0 12)">
-    <path
-      class="scene s1"
-      d="M131 362l10 9-10 9m15 0h15"
-      stroke="#55668a"
-      stroke-width="5"
-    />
-    <path class="scene s2" d={sparkle(143, 371, 14)} fill="#e3964f" />
-    <path
-      class="scene s3"
-      d="M134 363l-9 8 9 8m24-16 9 8-9 8m-9-19-6 22"
-      stroke="#588776"
-      stroke-width="5"
-    />
-    <g class="scene s4">
-      <rect x="132" y="356" width="22" height="32" rx="5" fill="#dcecf2" />
-      <path d="M139 382h8" />
-    </g>
-    <path
-      class="scene s5"
-      d="M130 380h28a8 8 0 0 0 0-16a12 12 0 0 0-22-3a8 8 0 0 0-6 19z"
-      fill="#dcecf2"
-    />
-    </g>
-    <rect x="62" y="408" width="182" height="9" rx="4" fill="#bdd7c8" />
     <path d="M14 417H526" stroke-width="4" />
   </svg>
 </div>

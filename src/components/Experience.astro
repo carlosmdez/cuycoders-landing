@@ -1,0 +1,112 @@
+---
+import { AppWindow, ServerCog, Smartphone } from '@lucide/astro';
+import Clients from './Clients.astro';
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+const es = locale === 'es';
+const areas = [
+  {
+    Icon: Smartphone,
+    title: es ? 'Aplicaciones móviles' : 'Mobile apps',
+    text: es
+      ? 'Es nuestra especialidad. Desarrollamos apps para Android y iOS, desde la primera versión hasta su envío a Google Play y App Store.'
+      : 'Our specialty. We build Android and iOS apps, from the first release to submission to Google Play and the App Store.',
+  },
+  {
+    Icon: AppWindow,
+    title: es ? 'Aplicaciones web' : 'Web applications',
+    text: es
+      ? 'Portales de clientes, paneles de administración, CRM y plataformas por suscripción que se usan desde el navegador.'
+      : 'Customer portals, admin dashboards, CRMs and subscription platforms that run in the browser.',
+  },
+  {
+    Icon: ServerCog,
+    title: es ? 'Servicios backend' : 'Backend services',
+    text: es
+      ? 'La parte que no se ve y hace funcionar tu app. API, bases de datos, permisos y conexiones con otros sistemas.'
+      : 'The part you don’t see that makes your app work. APIs, databases, permissions and connections to other systems.',
+  },
+];
+---
+
+<section class="experience wrap" aria-labelledby="experience-title">
+  <header>
+    <h2 id="experience-title">
+      {es ? 'Qué desarrollamos desde cero' : 'What we build from scratch'}
+    </h2>
+    <p>
+      {es
+        ? 'Llevamos más de 10 años creando software a la medida para empresas de distintos países.'
+        : 'We’ve spent over 10 years building custom software for companies around the world.'}
+    </p>
+  </header>
+  <ul class="areas">
+    {areas.map(({ Icon, title, text }) => (
+      <li>
+        <Icon size={26} stroke-width={1.6} aria-hidden="true" />
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ul>
+  <Clients locale={locale} />
+</section>
+
+<style>
+  .experience {
+    padding-block: 72px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 24px 64px;
+    margin-bottom: 40px;
+  }
+  header p {
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .areas li {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .areas :global(svg) {
+    color: var(--accent);
+  }
+  .areas h3 {
+    margin-top: 14px;
+    font-size: var(--text-title);
+  }
+  .areas p {
+    margin-top: 8px;
+    text-wrap: pretty;
+  }
+  .experience > :global(.clients) {
+    margin-top: 56px;
+  }
+  @media (max-width: 800px) {
+    .experience {
+      padding-block: 48px;
+    }
+    header,
+    .areas {
+      grid-template-columns: 1fr;
+    }
+    header {
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .experience > :global(.clients) {
+      margin-top: 40px;
+    }
+  }
+</style>

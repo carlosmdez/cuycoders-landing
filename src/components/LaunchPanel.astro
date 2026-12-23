@@ -1,0 +1,91 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import LaunchArt from './LaunchArt.astro';
+import { routes } from '../i18n/catalog';
+import type { Locale } from '../i18n/content';
+const { locale, onHosting = false } = Astro.props as {
+  locale: Locale;
+  onHosting?: boolean;
+};
+const es = locale === 'es';
+const links = routes(locale);
+const copy = onHosting
+  ? {
+      title: es
+        ? '¿Tu app aún no está publicada?'
+        : 'Is your app not live yet?',
+      text: es
+        ? 'El alojamiento mantiene en línea una aplicación ya publicada. Si creaste la tuya con IA, primero la revisamos y la publicamos con tu dominio, en un pago único.'
+        : 'Hosting keeps a published app online. If you built yours with AI, we first review it and launch it on your domain for a one-time fee.',
+      action: es ? 'Ver paquetes de publicación' : 'See launch packages',
+      href: links.launch + '#precios',
+    }
+  : {
+      title: es
+        ? '¿Creaste tu app con IA? Publícala con nosotros'
+        : 'Built your app with AI? Launch it with us',
+      text: es
+        ? 'Cambia el enlace de vista previa por tu propio dominio. Antes revisamos accesos, claves y base de datos. Trabajamos con apps de Lovable, Cursor, Bolt y Claude Code.'
+        : 'Replace the preview link with your own domain. First we review access, keys and the database. We work with apps from Lovable, Cursor, Bolt and Claude Code.',
+      action: es ? 'Publicar mi app' : 'Launch my app',
+      href: links.launch,
+    };
+---
+
+<section class="launch wrap" aria-labelledby="launch-title">
+  <div>
+    <h2 id="launch-title">{copy.title}</h2>
+    <p>{copy.text}</p>
+    <a class="button button-primary" href={copy.href}>
+      {copy.action}
+      <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
+  </div>
+  <LaunchArt />
+</section>
+<style>
+  .launch {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 48px;
+    margin-block: 40px 72px;
+    padding: 44px 48px 44px 56px;
+    border-radius: 28px;
+    background: var(--light), var(--tint-lilac);
+    box-shadow: var(--edge), var(--lift);
+  }
+  h2 {
+    max-width: 17ch;
+  }
+  p {
+    margin-top: 18px;
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+  .button {
+    margin-top: 28px;
+  }
+  @media (max-width: 800px) {
+    .launch {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-block: 28px 48px;
+      padding: 32px 28px;
+    }
+    .launch > :global(svg) {
+      max-width: 380px;
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 540px) {
+    .launch {
+      padding: 28px 22px;
+      border-radius: 22px;
+    }
+    p {
+      font-size: 16px;
+    }
+  }
+</style>

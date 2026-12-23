@@ -45,6 +45,8 @@ try {
     '/es/servicios/paginas-web/',
     '/en/services/custom-software/',
     '/es/alojamiento/',
+    '/es/publicar-app-ia/',
+    '/en/launch-ai-app/',
     '/es/contacto/',
     '/es/hosting/',
     '/en/hosting/',

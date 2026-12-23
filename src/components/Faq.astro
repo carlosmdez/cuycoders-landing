@@ -1,0 +1,49 @@
+---
+import { ChevronDown } from '@lucide/astro';
+const { items } = Astro.props as { items: string[][] };
+---
+
+<div>
+  {items.map(([question, answer]) => (
+    <details>
+      <summary>
+        {question}
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</div>
+<style>
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--accent-hover);
+  }
+  summary :global(svg) {
+    color: var(--accent-hover);
+    transition: transform var(--duration-hover) var(--ease-out);
+  }
+  details[open] :global(svg) {
+    transform: rotate(180deg);
+  }
+  p {
+    max-width: 62ch;
+    padding-bottom: 22px;
+  }
+</style>

@@ -26,7 +26,7 @@ const pages = new Map(
   ),
 );
 const localized = [...pages].filter(([path]) => /^\/(es|en)\//.test(path));
-assert.equal(localized.length, 28, 'Fourteen public pages in each language');
+assert.equal(localized.length, 42, 'Twenty-one public pages in each language');
 const origin = process.env.SITE_URL || 'https://cuycoders.com';
 const titles = new Set();
 const descriptions = new Set();
@@ -78,16 +78,28 @@ for (const [path, html] of localized) {
         `${path}: missing anchor ${url.hash}`,
       );
   }
-  const schema = html.match(
-    /<script type="application\/ld\+json">(.*?)<\/script>/s,
-  );
-  if (schema)
+  const schemas = [
+    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+  ].map(([, json]) => JSON.parse(json));
+  for (const schema of schemas) {
+    if (schema['@type'] === 'BreadcrumbList') {
+      const last = schema.itemListElement.at(-1).item;
+      assert.equal(new URL(last).pathname, path, `${path}: breadcrumb`);
+      continue;
+    }
     assert.equal(
-      JSON.parse(schema[1]).author?.name ||
-        JSON.parse(schema[1]).provider?.name ||
-        JSON.parse(schema[1]).name,
+      schema.author?.name || schema.provider?.name || schema.name,
       'Cuy Coders',
     );
+    // Prices sent to search engines must match the ones visitors read.
+    for (const offer of schema.hasOfferCatalog?.itemListElement ?? []) {
+      const { price, minPrice } = offer.priceSpecification;
+      assert.ok(
+        html.includes('$' + (price ?? minPrice).toLocaleString('en-US')),
+        `${path}: ${offer.name} price is not visible`,
+      );
+    }
+  }
   const alternative =
     html.match(/class="language"[^>]*href="([^"]+)"/) ||
     html.match(/href="([^"]+)"[^>]*class="language"/);
@@ -163,7 +175,12 @@ for (const locale of ['es', 'en']) {
     contact,
     /Cancelar alojamiento|Cancel hosting|(?:Alojamiento|Hosting) ·/,
   );
+  assert.ok(contact.includes('data-id="launch"'));
   assert.ok(pages.has(`/${locale}/hosting/`));
+  assert.ok(
+    home.includes(es ? '/es/publicar-app-ia/' : '/en/launch-ai-app/'),
+    `${locale}: home links to the launch offer`,
+  );
   assert.equal(
     (home.match(/rel="preload"[^>]*as="font"/g) || []).length,
     2,

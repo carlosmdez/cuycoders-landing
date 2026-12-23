@@ -1,189 +1,282 @@
 ---
-import '../styles/catalog.css';
-import CatalogCard from './CatalogCard.astro';
-import ServerArt from './ServerArt.astro';
+import Plans from './Plans.astro';
+import HostingGuide from './HostingGuide.astro';
+import Clients from './Clients.astro';
+import LaunchPanel from './LaunchPanel.astro';
+import Faq from './Faq.astro';
+import Closing from './Closing.astro';
+import {
+  ArrowUpRight,
+  DatabaseBackup,
+  GitBranch,
+  LifeBuoy,
+  LockKeyhole,
+  ServerCog,
+  Wrench,
+} from '@lucide/astro';
 import { routes } from '../i18n/catalog';
-import { ArrowUpRight, Check } from '@lucide/astro';
-import type { Locale } from '../i18n/content';
 import { hosting } from '../i18n/hosting';
+import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const { plans, path, terms, service } = hosting(locale);
-const benefits = es
+const contact = routes(locale).contact;
+const included = es
   ? [
-      'Aplicación web, API y PostgreSQL',
-      'Certificado HTTPS y monitoreo',
-      'Respaldos de la base de datos',
-      'Actualizaciones de seguridad del servidor',
+      {
+        Icon: ServerCog,
+        title: 'Tu app completa',
+        text: 'Alojamos las pantallas que ven tus usuarios, la API que procesa la información y la base de datos PostgreSQL.',
+      },
+      {
+        Icon: GitBranch,
+        title: 'Cambios desde GitHub',
+        text: 'Cuando apruebas un cambio en tu repositorio, se publica en tu app.',
+      },
+      {
+        Icon: LockKeyhole,
+        title: 'Tu dominio con HTTPS',
+        text: 'Tus usuarios entran con tu propia dirección y su conexión viaja cifrada.',
+      },
+      {
+        Icon: DatabaseBackup,
+        title: 'Respaldos automáticos',
+        text: 'Guardamos copias de tu base de datos para restaurarla si se pierde información.',
+      },
+      {
+        Icon: LifeBuoy,
+        title: 'Atención de fallas',
+        text: 'Si el servidor presenta un problema, lo atendemos en el horario acordado.',
+      },
+      {
+        Icon: Wrench,
+        title: 'Servidor actualizado',
+        text: 'Aplicamos las actualizaciones de seguridad del sistema.',
+      },
     ]
   : [
-      'Web app, API and PostgreSQL',
-      'HTTPS certificate and monitoring',
-      'Database backups',
-      'Server security updates',
+      {
+        Icon: ServerCog,
+        title: 'Your whole app',
+        text: 'We host the screens your users see, the API that processes data and the PostgreSQL database.',
+      },
+      {
+        Icon: GitBranch,
+        title: 'Changes from GitHub',
+        text: 'When you approve a change in your repository, it goes live in your app.',
+      },
+      {
+        Icon: LockKeyhole,
+        title: 'Your domain with HTTPS',
+        text: 'People visit your own address over an encrypted connection.',
+      },
+      {
+        Icon: DatabaseBackup,
+        title: 'Automated backups',
+        text: 'We keep copies of your database to restore it if data is lost.',
+      },
+      {
+        Icon: LifeBuoy,
+        title: 'Incident support',
+        text: 'If the server has a problem, we handle it during agreed hours.',
+      },
+      {
+        Icon: Wrench,
+        title: 'An updated server',
+        text: 'We apply the system’s security updates.',
+      },
+    ];
+const faq = es
+  ? [
+      [
+        '¿Qué se considera un ajuste?',
+        'Corregir un error, actualizar una librería, cambiar un texto o modificar una pantalla existente. Las horas se usan dentro del mes y no se acumulan. Si un ajuste requiere más tiempo, te enviamos el costo antes de realizarlo.',
+      ],
+      [
+        '¿Pueden migrar mi app desde otro servidor?',
+        'Sí. Revisamos la configuración actual, copiamos la base de datos y acordamos contigo un horario para el cambio. La migración se cotiza una sola vez.',
+      ],
+      [
+        '¿Qué se paga aparte?',
+        'El dominio, el almacenamiento de archivos, el CDN, el envío de correos y las funciones nuevas. Esas cuentas quedan a tu nombre.',
+      ],
+      [
+        '¿Qué sucede si mi app crece?',
+        'Te avisamos con las mediciones y te proponemos opciones. Solo cambiamos de plan si lo autorizas.',
+      ],
+      [
+        '¿Hay plazo forzoso?',
+        'No. El pago es mensual y puedes cancelar en cualquier momento. Antes de la baja te entregamos una copia de tu base de datos.',
+      ],
+    ]
+  : [
+      [
+        'What counts as an app change?',
+        'Fixing a bug, updating a library, editing copy or changing an existing screen. Hours apply to the current month and do not roll over. If something needs more time, we share the cost before starting.',
+      ],
+      [
+        'Can you move my app from another server?',
+        'Yes. We review the current setup, copy the database and agree on a time to switch. Migration is quoted as a one-time cost.',
+      ],
+      [
+        'What costs extra?',
+        'Domains, file storage, CDN, email delivery and new features. Those accounts stay in your name.',
+      ],
+      [
+        'What if my app grows?',
+        'We share the usage data and suggest options. Your plan only changes with your approval.',
+      ],
+      [
+        'Is there a minimum term?',
+        'No. You pay monthly and can cancel anytime. Before closing your account we hand over a copy of your database.',
+      ],
     ];
 ---
 
-<section
-  id="alojamiento"
-  class="wrap catalog hosting"
-  aria-labelledby="hosting-title"
->
+<section id="alojamiento" class="hosting wrap" aria-labelledby="hosting-title">
   <header>
     <h1 id="hosting-title">
-      {es ? 'Alojamiento administrado' : 'Managed hosting'}
+      {es
+        ? 'Alojamiento con mantenimiento incluido'
+        : 'Managed hosting with maintenance included'}
     </h1>
-  </header>
-  <p class="intro">
-    {es
-      ? 'Elige un plan según el tamaño de tu base de datos y el tráfico mensual de tu aplicación. Nosotros administramos el servidor.'
-      : 'Choose a plan based on your database size and monthly traffic. We manage the server for you.'}
-  </p>
-  <div class="collection">
-    {plans.map((plan, i) => (
-      <CatalogCard
-        variant={(['web', 'mobile', 'systems', 'tech'] as const)[i]}
-        heading="h2"
-        title={plan.name}
-        href={routes(locale).contact + '?service=hosting'}
-        service={service}
-        action={es ? 'Cotizar' : 'Get quote'}
-      >
-        <ServerArt slot="art" layers={i + 1} />
-        {plan.use}
-        {plan.gb && (
-          <span class="capacity">
-            {plan.gb} GB {es ? 'de base de datos' : 'database'} · {plan.traffic}{' '}
-            GB {es ? 'de salida al mes' : 'outbound per month'}
-          </span>
-        )}
-        {!plan.gb && (
-          <span class="capacity">
-            {es
-              ? 'Capacidad a medida y opción de VPS exclusivo'
-              : 'Custom capacity and optional private VPS'}
-          </span>
-        )}
-        <span class="price">
-          {!plan.gb && (es ? 'Desde ' : 'From ')}
-          <strong>{plan.amount}</strong> {es ? 'MXN / mes' : 'MXN / mo'}
-        </span>
-      </CatalogCard>
-    ))}
-  </div>
-  <p class="billing">
-    {es
-      ? 'Precios por aplicación con impuestos incluidos. Sin plazo forzoso.'
-      : 'Prices per application include taxes. No minimum term.'}
-  </p>
-  <h2>{es ? 'Todos los planes incluyen' : 'Included with every plan'}</h2>
-  <ul>
-    {benefits.map((item) => (
-      <li>
-        <Check size={17} aria-hidden="true" />
-        {item}
-      </li>
-    ))}
-  </ul>
-  <footer>
     <p>
       {es
-        ? 'Los tres primeros planes comparten servidor. Si necesitas más recursos, te cotizamos la ampliación antes de cobrarla. Dominio, archivos, CDN y cambios al software se pagan aparte.'
-        : 'The first three plans share a server. We quote upgrades for your approval before charging. Domains, file storage, CDN and software changes cost extra.'}
+        ? 'Tu aplicación en línea sin que tengas que administrar un servidor. De los respaldos y las actualizaciones nos ocupamos nosotros.'
+        : 'Your app online without a server to manage. We take care of backups and updates.'}
     </p>
-    <a href={path}>
-      {terms} <ArrowUpRight aria-hidden="true" size={16} />
-    </a>
-  </footer>
+  </header>
+  <h2 class="sr-only">{es ? 'Planes y precios' : 'Plans and pricing'}</h2>
+  <Plans
+    locale={locale}
+    monthly
+    service={service}
+    action={es ? 'Solicitar plan' : 'Request this plan'}
+    plans={plans.map((plan) => ({
+      ...plan,
+      detail: plan.use,
+      href: `${contact}?service=hosting&plan=${plan.id}`,
+    }))}
+  />
+  <p class="billing">
+    {es
+      ? 'Precio por aplicación con impuestos incluidos y sin plazo forzoso. Inicial, Plus y Pro comparten servidor con otras aplicaciones. '
+      : 'Price per application including taxes, with no minimum term. Starter, Plus and Pro share a server with other apps. '}
+    <a href={path}>{terms}</a>
+  </p>
 </section>
+<HostingGuide locale={locale} />
+<div class="wrap">
+  <section class="included">
+    <h2>{es ? 'Todos los planes incluyen' : 'Included with every plan'}</h2>
+    <ul>
+      {included.map(({ Icon, title, text }) => (
+        <li>
+          <Icon size={22} stroke-width={1.75} aria-hidden="true" />
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Clients locale={locale} />
+</div>
+<LaunchPanel locale={locale} onHosting />
+<section class="split wrap">
+  <div>
+    <h2>{es ? 'Preguntas sobre alojamiento' : 'Hosting questions'}</h2>
+    <a class="text-link" href={path}>
+      {es ? 'Leer las condiciones completas' : 'Read the full terms'}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  </div>
+  <Faq items={faq} />
+</section>
+<Closing
+  locale={locale}
+  service="hosting"
+  title={es ? '¿No sabes qué plan elegir?' : 'Not sure which plan to choose?'}
+  text={
+    es
+      ? 'Indícanos qué hace tu aplicación y cuántas personas la usan. Te recomendaremos el plan más económico que cubra tus necesidades.'
+      : 'Tell us what your app does and how many people use it. We’ll recommend the smallest plan that works.'
+  }
+/>
 <style>
   .hosting {
-    padding-bottom: 70px;
+    padding-block: 64px 24px;
   }
-  .capacity,
-  .price {
-    display: block;
+  header {
+    margin-bottom: 40px;
   }
-  .capacity {
-    font-size: 14px;
-    margin-top: 4px;
+  h1 {
+    max-width: 19ch;
   }
-  .price {
-    margin-top: 10px;
-    font-size: 14px;
-  }
-  .price strong {
-    font: 650 27px var(--display);
-    color: var(--ink);
-    letter-spacing: -0.035em;
+  header p {
+    margin-top: 20px;
+    max-width: 58ch;
+    font-size: 19px;
   }
   .billing {
-    font-size: 14px;
-    margin-block: 32px 42px;
-  }
-  h2 {
-    font-size: 24px;
-  }
-  ul,
-  footer,
-  li,
-  footer a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  ul,
-  footer {
-    justify-content: space-between;
-    gap: 16px;
+    margin-top: 22px;
     font-size: 15px;
   }
-  ul {
-    margin-block: 18px 24px;
-    flex-wrap: wrap;
-  }
-  li :global(svg),
-  footer a {
+  .billing a {
     color: var(--accent-hover);
-  }
-  footer {
-    border-top: 1px solid var(--line);
-    padding-top: 20px;
-    gap: 24px;
-  }
-  footer p {
-    max-width: 78ch;
-  }
-  footer a {
-    flex: none;
     font-weight: 600;
-  }
-  footer a:hover {
     text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  @media (max-width: 1050px) {
-    ul {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+  .included {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding-block: 72px 48px;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.45;
+  }
+  li {
+    display: flex;
+    gap: 14px;
+  }
+  li :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  li h3 {
+    font-size: 18px;
+  }
+  li p {
+    margin-top: 4px;
+    text-wrap: pretty;
+  }
+  @media (max-width: 800px) {
+    .hosting {
+      padding-top: 40px;
+    }
+    header p {
+      font-size: 17px;
+    }
+    .included {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-block: 48px 24px;
     }
   }
-  @media (max-width: 850px) {
-    footer {
-      align-items: start;
-      flex-direction: column;
-    }
-  }
-  @media (max-width: 580px) {
+  @media (max-width: 540px) {
     ul {
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .price strong {
-      font-size: 23px;
-    }
-    .price,
-    .capacity {
-      font-size: 13px;
+      gap: 16px;
     }
   }
 </style>

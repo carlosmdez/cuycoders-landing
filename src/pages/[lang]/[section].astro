@@ -2,20 +2,28 @@
 import Layout from '../../layouts/Layout.astro';
 import Services from '../../components/Services.astro';
 import Advisor from '../../components/Advisor.astro';
+import Experience from '../../components/Experience.astro';
 import About from '../../components/About.astro';
 import Process from '../../components/Process.astro';
 import Cases from '../../components/Cases.astro';
 import Hosting from '../../components/Hosting.astro';
+import Launch from '../../components/Launch.astro';
+import Closing from '../../components/Closing.astro';
 import Contact from '../../components/Contact.astro';
 import { locales } from '../../i18n/content';
-import { routes } from '../../i18n/catalog';
+import { navigation, routes } from '../../i18n/catalog';
+import { hosting } from '../../i18n/hosting';
+import { launch } from '../../i18n/launch';
+import { breadcrumbSchema, serviceSchema } from '../../lib/seo';
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
-    (['services', 'hosting', 'about', 'contact'] as const).map((key) => ({
-      params: { lang: locale, section: routes(locale)[key].split('/')[2] },
-      props: { locale, key },
-    })),
+    (['services', 'launch', 'hosting', 'about', 'contact'] as const).map(
+      (key) => ({
+        params: { lang: locale, section: routes(locale)[key].split('/')[2] },
+        props: { locale, key },
+      }),
+    ),
   );
 }
 const { locale, key } = Astro.props;
@@ -30,14 +38,27 @@ const [title, description] = {
         'Software development services and pricing in Mexico',
         'Compare website design, mobile app development, business software, integrations and support services with starting prices in MXN.',
       ],
-  hosting: es
+  launch: es
     ? [
-        'Alojamiento administrado para aplicaciones web en México',
-        'Compara planes de alojamiento en MXN con PostgreSQL, HTTPS, monitoreo y respaldos. Elige capacidad según tu base de datos y tráfico mensual.',
+        'Publicar una app creada con IA (Lovable, Cursor, Bolt)',
+        'Revisamos y publicamos tu app creada con Lovable, Cursor, Bolt, Replit o Claude Code. Dominio, base de datos, respaldos y mantenimiento en México.',
       ]
     : [
-        'Managed web application hosting in Mexico',
-        'Compare hosting plans in MXN with PostgreSQL, HTTPS, monitoring and backups. Choose database capacity and monthly transfer for your web app.',
+        'Deploy your Lovable, Cursor or Bolt app',
+        'We review and deploy apps built with Lovable, Cursor, Bolt, Replit or Claude Code, with your domain, database, backups and maintenance.',
+      ],
+  hosting: es
+    ? [
+        'Hosting administrado para apps web en México, con precios',
+        'Alojamiento para apps con PostgreSQL, HTTPS, respaldos, monitoreo y horas de mantenimiento. Planes en pesos mexicanos desde ' +
+          hosting('es').plans[0].amount +
+          ' al mes.',
+      ]
+    : [
+        'Managed web app hosting with maintenance',
+        'App hosting with PostgreSQL, HTTPS, backups, monitoring and maintenance hours. Plans from ' +
+          hosting('en').plans[0].amount +
+          ' MXN per month, taxes included.',
       ],
   about: es
     ? [
@@ -58,6 +79,46 @@ const [title, description] = {
         'Request a quote for your website, mobile app, business software or managed hosting. Tell us what you need and what you use today.',
       ],
 }[key];
+const links = routes(locale);
+const trail = [
+  { name: es ? 'Inicio' : 'Home', href: links.home },
+  {
+    name: navigation(locale).find((item) => item.href === links[key])!.label,
+    href: links[key],
+  },
+];
+const offer = launch(locale);
+const schema = [
+  ...(key === 'launch'
+    ? [
+        serviceSchema(
+          {
+            name: offer.title,
+            type: offer.service,
+            description,
+            path: links.launch,
+          },
+          offer.packages,
+          Astro.site,
+        ),
+      ]
+    : []),
+  ...(key === 'hosting'
+    ? [
+        serviceSchema(
+          {
+            name: title,
+            type: trail[1].name,
+            description,
+            path: links.hosting,
+          },
+          hosting(locale).plans.map((plan) => ({ ...plan, monthly: true })),
+          Astro.site,
+        ),
+      ]
+    : []),
+  breadcrumbSchema(trail, Astro.site),
+];
 ---
 
 <Layout
@@ -65,20 +126,25 @@ const [title, description] = {
   title={title + ' | Cuy Coders'}
   description={description}
   alternatePath={routes(es ? 'en' : 'es')[key]}
+  schema={schema}
 >
   {key === 'services' && (
     <>
       <Services locale={locale} standalone />
       <Advisor locale={locale} />
+      <Closing locale={locale} />
     </>
   )}
   {key === 'about' && (
     <>
       <About locale={locale} />
+      <Experience locale={locale} />
       <Process locale={locale} />
       <Cases locale={locale} />
+      <Closing locale={locale} />
     </>
   )}
+  {key === 'launch' && <Launch locale={locale} trail={trail} />}
   {key === 'hosting' && <Hosting locale={locale} />}
   {key === 'contact' && <Contact locale={locale} />}
 </Layout>

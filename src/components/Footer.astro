@@ -1,24 +1,107 @@
 ---
 import { hosting } from '../i18n/hosting';
-import { navigation } from '../i18n/catalog';
+import { catalog, routes } from '../i18n/catalog';
 import Brand from './Brand.astro';
 import { getCopy, type Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const c = getCopy(locale);
+const es = locale === 'es';
+const links = routes(locale);
+const { path, terms } = hosting(locale);
+const groups = [
+  {
+    title: es ? 'Servicios' : 'Services',
+    items: catalog(locale).map((s) => [s.name, s.href]),
+  },
+  {
+    title: es ? 'Tu app en línea' : 'Your app online',
+    items: [
+      [
+        es ? 'Publicar una app creada con IA' : 'Launch an AI-built app',
+        links.launch,
+      ],
+      [es ? 'Planes de alojamiento' : 'Hosting plans', links.hosting],
+      [terms, path],
+    ],
+  },
+  {
+    title: 'Cuy Coders',
+    items: [
+      [es ? 'Nosotros' : 'About', links.about],
+      ['Blog', links.blog],
+      [es ? 'Contacto' : 'Contact', links.contact],
+    ],
+  },
+];
 ---
 
-<footer class="site-footer wrap">
-  <div>
-    <Brand href={`/${locale}/`} />
+<footer class="wrap">
+  <div class="intro">
+    <Brand href={links.home} />
     <p>{c.footer.tagline}</p>
   </div>
-  <div class="footer-links">
-    {navigation(locale).map((n) => (
-      <a href={n.href}>{n.label}</a>
-    ))}
-    <a href={hosting(locale).path}>{hosting(locale).terms}</a>
-  </div>
+  {groups.map((group) => (
+    <nav aria-label={group.title}>
+      <p>{group.title}</p>
+      <ul>
+        {group.items.map(([label, href]) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ))}
   <p class="copyright">
     © {new Date().getFullYear()} Cuy Coders. {c.footer.rights}
   </p>
 </footer>
+<style>
+  footer {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 0.7fr;
+    gap: 40px;
+    padding-block: 52px 30px;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-ui);
+  }
+  .intro p {
+    max-width: 34ch;
+    margin-top: 14px;
+  }
+  nav p {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 5px;
+    color: var(--muted);
+    transition: color var(--duration-hover) ease;
+  }
+  li a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .copyright {
+    grid-column: 1/-1;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 800px) {
+    footer {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+    .intro {
+      grid-column: 1/-1;
+    }
+  }
+</style>

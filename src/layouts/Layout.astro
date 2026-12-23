@@ -13,7 +13,7 @@ interface Props {
   title: string;
   description: string;
   alternatePath?: string;
-  schema?: Record<string, unknown>;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
 const {
@@ -25,9 +25,12 @@ const {
   noindex = false,
 } = Astro.props;
 const c = getCopy(locale);
+const schemas = schema ? [schema].flat() : [];
 const canonical =
   !noindex && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const ogImage = Astro.site ? new URL('/og-image.png', Astro.site) : undefined;
+const ogImage = Astro.site
+  ? new URL(locale === 'es' ? '/og-image.png' : '/og-image-en.png', Astro.site)
+  : undefined;
 const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
 ---
 
@@ -65,7 +68,7 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
       crossorigin
     />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f8fafb" />
+    <meta name="theme-color" content="#fdfbf9" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -90,7 +93,7 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
     <meta property="og:description" content={description} />
     <meta
       property="og:type"
-      content={schema?.['@type'] === 'BlogPosting' ? 'article' : 'website'}
+      content={schemas[0]?.['@type'] === 'BlogPosting' ? 'article' : 'website'}
     />
     <meta property="og:site_name" content="Cuy Coders" />
     <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
@@ -113,9 +116,9 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
       name="twitter:card"
       content={ogImage ? 'summary_large_image' : 'summary'}
     />
-    {schema && (
-      <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
-    )}
+    {schemas.map((item) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(item)} />
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#main">

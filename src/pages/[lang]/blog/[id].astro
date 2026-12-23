@@ -33,6 +33,8 @@ const schema = {
   description: post.data.description,
   inLanguage: locale,
   datePublished: post.data.published.toISOString(),
+  dateModified: post.data.published.toISOString(),
+  ...(Astro.site ? { image: new URL('/og-image.png', Astro.site).href } : {}),
   author: { '@type': 'Organization', name: 'Cuy Coders' },
   publisher: {
     '@type': 'Organization',

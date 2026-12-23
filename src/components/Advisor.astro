@@ -25,12 +25,21 @@ const es = locale === 'es';
         </a>
       </details>
     ))}
-    <a class="text-link" href={routes(locale).contact}>
-      {es
-        ? 'Tengo una idea y necesito orientación'
-        : 'I’d like help exploring an idea'}{' '}
-      <ArrowRight size={16} />
-    </a>
+    <details name="goal">
+      <summary>
+        {es
+          ? 'Quiero publicar una app creada con IA'
+          : 'I built an app with AI and need to launch it'}
+      </summary>
+      <p>
+        {es
+          ? 'Empieza con una revisión. Te indicamos si está lista, qué se debe corregir y cuánto cuesta publicarla con tu dominio.'
+          : 'Start with a review. We tell you whether it’s ready, what needs fixing and what it costs to launch it on your domain.'}
+      </p>
+      <a class="text-link" href={routes(locale).launch}>
+        {es ? 'Publica tu app' : 'Launch your app'} <ArrowRight size={16} />
+      </a>
+    </details>
   </div>
 </section>
 <style>
@@ -73,9 +82,6 @@ const es = locale === 'es';
   }
   details a {
     margin: 12px 0 20px;
-  }
-  div > a {
-    margin-top: 24px;
   }
   @media (max-width: 760px) {
     .advisor {
