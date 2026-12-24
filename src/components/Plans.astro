@@ -21,12 +21,11 @@ interface Props {
 }
 const { locale, plans, action, service } = Astro.props;
 const es = locale === 'es';
-const tints = ['peach', 'sky', 'lilac', 'sage'];
 ---
 
 <div class:list={['plans', { three: plans.length === 3 }]}>
-  {plans.map((plan, i) => (
-    <article class={tints[i]}>
+  {plans.map((plan) => (
+    <article>
       <h3>{plan.name}</h3>
       <p>{plan.detail}</p>
       <p class="price" data-period={plan.yearly && 'monthly'}>
@@ -99,20 +98,8 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
     gap: 0;
     padding: 28px 24px 24px;
     border-radius: var(--radius-panel);
-    background: var(--light), var(--tint);
+    background: var(--light), var(--tint-sand);
     box-shadow: var(--edge), var(--lift);
-  }
-  .peach {
-    --tint: var(--tint-peach);
-  }
-  .sky {
-    --tint: var(--tint-sky);
-  }
-  .lilac {
-    --tint: var(--tint-lilac);
-  }
-  .sage {
-    --tint: var(--tint-sage);
   }
   h3 {
     font-size: 25px;

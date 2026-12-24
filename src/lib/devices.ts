@@ -26,7 +26,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     ctx.fillStyle = fill;
     ctx.fill();
   }
-  function line(color: string, size: number) {
+  function line(color: string | CanvasGradient, size: number) {
     ctx.strokeStyle = color;
     ctx.lineWidth = size;
     ctx.stroke();
@@ -54,6 +54,73 @@ export function devices(ctx: CanvasRenderingContext2D) {
     return metal;
   }
 
+  const es = document.documentElement.lang === 'es';
+  function text(
+    value: string,
+    x: number,
+    y: number,
+    size: number,
+    weight = 600,
+    color = ink,
+  ) {
+    ctx.fillStyle = color;
+    ctx.font = weight + ' ' + size + 'px system-ui, sans-serif';
+    ctx.fillText(value, x, y);
+  }
+
+  // Moving bands remain visible through the frosted controls.
+  function wallpaper(t: number) {
+    for (const side of [-1, 1]) {
+      const x = side * (16 + 6 * Math.sin(t * 1.05)),
+        y = side * 11 + 5 * Math.cos(t);
+      const light = ctx.createRadialGradient(x, y, 0, x, y, 28);
+      light.addColorStop(0, side === 1 ? '#ff792f' : '#ffb962');
+      light.addColorStop(1, '#ff9d4200');
+      disc(x, y, 28, light);
+    }
+    ctx.save();
+    ctx.translate(3 * Math.sin(t), 0);
+    ctx.rotate(0.54 + 0.12 * Math.sin(t));
+    for (let i = 0; i < 3; i++) {
+      const r = 27 + i * 4;
+      const band = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+      band.addColorStop(0, '#ffffff00');
+      band.addColorStop(0.78, '#ffffff04');
+      band.addColorStop(0.97, '#ffffff65');
+      band.addColorStop(1, '#fff4dbd0');
+      ctx.save();
+      ctx.scale(0.48, 1.6);
+      disc(0, 0, r, band);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function lens(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    t: number,
+    selected = false,
+  ) {
+    const sweep = 0.5 + 0.33 * Math.sin(t * 1.05 + y * 0.045);
+    const fill = ctx.createLinearGradient(x, y, x + w, y + h);
+    fill.addColorStop(0, selected ? '#ffb06c' : '#ffffffe6');
+    fill.addColorStop(sweep, selected ? '#ff6709' : '#ffffff78');
+    fill.addColorStop(1, selected ? '#ff792b' : '#fffdfbd9');
+    box(x, y + 0.45, w, h, h / 2, '#61270421');
+    box(x, y, w, h, h / 2, fill);
+    const rim = ctx.createLinearGradient(x, y, x, y + h);
+    rim.addColorStop(0, '#ffffff');
+    rim.addColorStop(0.45, '#ffffff22');
+    rim.addColorStop(1, '#ffffffc9');
+    line(rim, 0.36);
+    const reflection = ctx.createLinearGradient(x, y, x + w, y);
+    reflection.addColorStop(0, '#ffffff00');
+    reflection.addColorStop(sweep, '#ffffff8a');
+    reflection.addColorStop(1, '#ffffff00');
+    box(x + h * 0.39, y + 0.3, w - h * 0.78, 0.68, 0.34, reflection);
+  }
   function phone(t = 0) {
     ctx.translate(56, 46);
     ctx.rotate(0.19 + 0.025 * Math.sin(t * 1.5));
@@ -64,6 +131,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     line('#81787d', 0.32);
     box(-19, -38.5, 39, 77, 6.6, glass(-17, -25, 62));
     ctx.clip();
+    wallpaper(t);
     // A flowing surface made of pinpoints, with two travelling highlights.
     const wave = (x: number, z: number) =>
       6 +
@@ -96,12 +164,9 @@ export function devices(ctx: CanvasRenderingContext2D) {
     }
     box(-5, -37, 11, 2.9, 1.45, ink);
     disc(4.2, -35.6, 0.55, '#ffc794');
-    ctx.fillStyle = ink;
     ctx.textAlign = 'center';
-    ctx.font = '500 12px system-ui, sans-serif';
-    ctx.fillText('9:41', 0.5, -17);
-    disc(-12, 30, 3.7, '#ffd9b9');
-    disc(13, 30, 3.7, '#ffd9b9');
+    text('9:41', 0.5, -17, 11, 550);
+    for (const x of [-12, 13]) lens(x - 3.9, 26.1, 7.8, 7.8, t);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 0.38;
     ctx.stroke(new Path2D('M-13.2 28.4h2.4m-2.4.8.7 1v1.6h1v-1.6l.7-1Z'));
@@ -124,21 +189,43 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-20, -29.5, 40, 4, 2, '#ffeadd');
     box(-9, -28, 18, 1, 0.5, '#e69f72');
     for (let i = 0; i < 3; i++) box(33, -28.6 + i * 1.2, 6, 0.48, 0.24, ink);
-    box(-38, -14, 8, 1.3, 0.65, orange);
-    box(-38, -9, 33, 3.3, 1.65, ink);
-    box(-38, -3, 25, 3.3, 1.65, ink);
-    box(-38, 5, 29, 1, 0.5, '#a0969a');
-    box(-38, 8, 22, 1, 0.5, '#a0969a');
-    box(-38, 15, 17, 6, 3, orange);
-    box(-34, 17.5, 9, 1, 0.5, porcelain);
+    ctx.textAlign = 'left';
+    text(
+      report ? (es ? 'REPORTE' : 'REPORT') : 'CUY CODERS',
+      -38,
+      -13,
+      2.4,
+      700,
+      '#ab470e',
+    );
+    const title = report
+      ? es
+        ? ['Ventas', 'semanales']
+        : ['Weekly', 'sales']
+      : es
+        ? ['Tu negocio', 'en línea.']
+        : ['Your business', 'online.'];
+    text(title[0], -38, -4, 5.4, 700);
+    text(title[1], -38, 2, 5.4, 700);
+    const subtitle = report
+      ? es
+        ? 'Últimos 7 días'
+        : 'Last 7 days'
+      : es
+        ? 'Diseño y desarrollo'
+        : 'Design & development';
+    text(subtitle, -38, 9, 3.1, 450, '#5e575b');
+    box(-38, 14, 23, 7, 3.5, orange);
+    ctx.textAlign = 'center';
+    text(es ? 'Ver más' : 'Explore', -26.5, 18.6, 3, 650);
     if (report) {
       ctx.translate(4, 17);
       dashboard(t);
       return;
     }
-    // A tilted torus of dots turns inside the page, with light on its orbits.
-    ctx.translate(21, 4);
-    const angle = 0.7 + 0.38 * Math.sin(1.45 * t),
+    // A tilted torus of dots turns inside the page, with warm depth shading.
+    ctx.translate(22, 4);
+    const angle = 0.85 + 0.22 * Math.sin(1.45 * t),
       ca = Math.cos(angle),
       sa = Math.sin(angle);
     function project(a: number, b: number) {
@@ -149,13 +236,20 @@ export function devices(ctx: CanvasRenderingContext2D) {
       return { x, y: y * ca - z * sa, z: y * sa + z * ca };
     }
     ctx.rotate(-0.55 + t * 0.34);
-    const colors = ['#ffbc7380', '#ff892aba', orange, ink];
+    const colors = [
+      '#ffb66080',
+      '#ff9c50ad',
+      '#ff8335cf',
+      orange,
+      '#e95008',
+      '#c83c00',
+    ];
     const layers = colors.map(() => new Path2D());
     for (let i = 0; i < 80; i++) {
       for (let j = 0; j < 22; j++) {
         const p = project((i * tau) / 80 + t * 0.25, (j * tau) / 22 + t * 0.65);
-        const layer = Math.floor((p.z + 17) / 8.5);
-        const r = 0.19 + layer * 0.078;
+        const layer = Math.floor(((p.z + 17) / 34) * colors.length);
+        const r = 0.16 + layer * 0.042;
         layers[layer].moveTo(p.x + r, p.y);
         layers[layer].arc(p.x, p.y, r, 0, tau);
       }
@@ -164,16 +258,6 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.fillStyle = colors[i];
       ctx.fill(path);
     });
-    for (const [i, color] of [apricot, orange].entries()) {
-      ctx.save();
-      ctx.rotate(i * 1.25 - 0.6);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 22, 8, 0, 0, tau);
-      line(color + 'b0', 0.27);
-      const a = t * 2.05 + i * 2;
-      beacon(22 * Math.cos(a), 8 * Math.sin(a), color);
-      ctx.restore();
-    }
   }
   function dashboard(t: number) {
     const bars = [6, 12, 9, 16, 12, 18, 23];
@@ -191,34 +275,30 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-21, -40, 42, 80, 8, ink);
     line('#81787d', 0.32);
     box(-19.5, -38.5, 39, 77, 6.6, glass(-17, -25, 62));
+    ctx.clip();
+    wallpaper(t);
     box(-5, -37, 10, 2.7, 1.4, ink);
-    disc(-11, -24, 4.4, orange);
-    ctx.strokeStyle = porcelain;
-    ctx.lineWidth = 0.75;
-    ctx.stroke(new Path2D('M-11 -27v3l2 1'));
-    box(-3, -26, 15, 1.7, 0.85, ink);
-    box(-3, -22, 9, 1, 0.5, '#aa9fa4');
+    ctx.textAlign = 'center';
+    text(es ? 'Reserva' : 'Booking', 0, -24, 5, 680);
+    text(es ? 'Elige una hora' : 'Choose a time', 0, -19, 2.9, 500);
     const selected = Math.floor(t / 2) % 3;
     for (let i = 0; i < 3; i++) {
       const y = -15 + i * 11;
       const active = i === selected;
-      box(-15, y, 30, 9, 2, active ? '#d8540e' : '#ffead7');
-      ctx.fillStyle = active ? porcelain : ink;
-      ctx.font = '500 4px system-ui';
-      ctx.fillText(['09:30', '11:00', '14:30'][i], -11, y + 6);
-      disc(10, y + 4.5, 2, active ? porcelain : '#fac7a1');
-      if (active) disc(10, y + 4.5, 1, orange);
+      lens(-16, y, 32, 9, t, active);
+      text(['09:30', '11:00', '14:30'][i], -4, y + 5.9, 3.9, 600, ink);
+      disc(10, y + 4.5, 2.1, active ? porcelain : '#ffffffb0');
+      line(active ? porcelain : '#66412959', 0.23);
+      if (active) disc(10, y + 4.5, 1.2, orange);
     }
-    box(-15, 21, 30, 9, 4.5, orange);
-    ctx.strokeStyle = porcelain;
-    ctx.lineWidth = 1.2;
-    ctx.stroke(new Path2D('M-3 25l2 2 4-4'));
+    const pressed = Math.exp(-(((t % 2) - 1.5) ** 2) / 0.016);
+    ctx.save();
+    ctx.translate(0, 26);
+    ctx.scale(1 - 0.055 * pressed, 1 - 0.08 * pressed);
+    box(-15, -4.5, 30, 9, 4.5, ink);
+    text(es ? 'Confirmar' : 'Confirm', 0, 1.2, 3.3, 600, porcelain);
+    ctx.restore();
     box(-6, 35, 12, 0.65, 0.32, ink);
-    const pulse = (t + 1) % 2;
-    if (pulse < 1) {
-      disc(7, 25, 1 + pulse * 7, '#ffffff35');
-      line(ink, 0.4);
-    }
   }
 
   function servers(t = 0) {
@@ -232,14 +312,14 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.lineTo(35, 0);
       ctx.lineTo(0, -13);
       ctx.closePath();
-      ctx.fillStyle = glass(-20, -10, 63);
+      ctx.fillStyle = porcelain;
       ctx.fill();
-      line(edge, 0.55);
+      line(ink, 0.55);
       for (const side of [-1, 1]) {
         ctx.save();
         ctx.transform(side, -13 / 35, 0, 1, 0, 13);
-        box(0, 0, 35, 11, 0.85, side === 1 ? '#ffcfaa' : '#fffbf6');
-        line(edge, 0.45);
+        box(0, 0, 35, 11, 0.85, side === 1 ? '#e6e2e0' : '#fcfbfa');
+        line(ink, 0.48);
         if (side === 1) {
           for (let j = 0; j < 14; j++) box(4 + j * 2, 3, 0.8, 5, 0.4, ink);
         } else {
@@ -254,19 +334,6 @@ export function devices(ctx: CanvasRenderingContext2D) {
         }
         ctx.restore();
       }
-      ctx.restore();
-    }
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side, 1);
-      ctx.beginPath();
-      ctx.moveTo(35, 4);
-      ctx.lineTo(46, 0);
-      ctx.lineTo(46, -17);
-      ctx.lineTo(31, -23);
-      line('#cc7137', 0.45);
-      beacon(46, -17 * ((t * 0.7 + (side + 1) * 0.25) % 1), orange);
-      disc(31, -23, 1.3, '#cf6728');
       ctx.restore();
     }
   }

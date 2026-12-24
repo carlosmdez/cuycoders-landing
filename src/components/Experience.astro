@@ -144,18 +144,6 @@ const areas = [
     max-width: 690px;
     background: radial-gradient(ellipse closest-side, #ffdcc0, transparent);
   }
-  .stage::before,
-  .stage::after {
-    content: '';
-    position: absolute;
-    inset: 26% 6%;
-    border: 1px dashed #dc925b72;
-    border-radius: 50%;
-    transform: rotate(-12deg);
-  }
-  .stage::after {
-    transform: rotate(12deg);
-  }
   canvas {
     width: min(78%, 410px);
     height: auto;
@@ -187,6 +175,9 @@ const areas = [
     opacity: 1;
   }
   @media (max-width: 620px) {
+    canvas {
+      width: 100%;
+    }
     [data-choice] {
       flex: 1;
       flex-direction: column;
