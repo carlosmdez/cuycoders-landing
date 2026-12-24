@@ -1,5 +1,4 @@
 ---
-import ProjectIcon from './ProjectIcon.astro';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
@@ -32,7 +31,7 @@ const values = [
       ? 'Al liquidar el proyecto recibes el código fuente. Puedes continuar con nosotros o con otro equipo.'
       : 'Once the project is paid in full, you receive the source code. Continue with us or with another team.',
   },
-] as const;
+];
 ---
 
 <section class="values wrap" aria-labelledby="values-title">
@@ -42,9 +41,87 @@ const values = [
   <ul>
     {values.map(({ id, title, text }) => (
       <li>
-        <div class="art">
-          <ProjectIcon name={id} />
-        </div>
+        <svg
+          viewBox="38 3 124 124"
+          width="48"
+          height="48"
+          fill="none"
+          stroke="#403a36"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          {id === 'speed' && (
+            <g transform="translate(0 -6)">
+              <path
+                d="M50 98a50 50 0 0 1 100 0"
+                stroke="#fffdf7"
+                stroke-width="16"
+                stroke-linecap="butt"
+              />
+              <path
+                stroke-dasharray="76 100"
+                d="M50 98a50 50 0 0 1 100 0"
+                pathLength="100"
+                stroke="#f2a25f"
+                stroke-width="16"
+                stroke-linecap="butt"
+              />
+              <path d="M42 98a58 58 0 0 1 116 0M58 98a42 42 0 0 1 84 0M42 98h16m84 0h16" />
+              <path d="M100 98l27-25" stroke-width="4" />
+              <circle cx="100" cy="98" r="6" fill="#fffdf7" />
+            </g>
+          )}
+          {id === 'tech' && (
+            <g>
+              <path d="M113 82l30 30a7 7 0 0 0 10-10l-30-30Z" fill="#f2a25f" />
+              <circle cx="91" cy="56" r="42" fill="#abd8ed" />
+              <circle cx="91" cy="56" r="34" fill="#fffdf7" />
+              <path
+                d="M79 46 68 56l11 10m24-20 11 10-11 10M96 39 86 73"
+                stroke-width="4"
+              />
+            </g>
+          )}
+          {id === 'security' && (
+            <g>
+              <path
+                d="M104 18l38 13v29c0 25-16 41-38 51-22-10-38-26-38-51V31z"
+                fill="#8fb9a0"
+              />
+              <path
+                d="M100 14l38 13v29c0 25-16 41-38 51-22-10-38-26-38-51V27z"
+                fill="#fffdf7"
+              />
+              <path d="M83 60l12 13 23-26" stroke-width="6" />
+            </g>
+          )}
+          {id === 'code' && (
+            <g>
+              <path
+                d="M46 32q0-8 8-8h28l10 11h54q8 0 8 8v58q0 8-8 8H54q-8 0-8-8z"
+                fill="#b9b0e6"
+              />
+              <g>
+                <rect
+                  x="62"
+                  y="20"
+                  width="76"
+                  height="64"
+                  rx="6"
+                  fill="#fffdf7"
+                />
+                <path
+                  d="M88 38l-10 10 10 10m24-20 10 10-10 10M104 34l-8 28"
+                  stroke-width="3"
+                />
+              </g>
+              <path d="M46 66h108v35q0 8-8 8H54q-8 0-8-8z" fill="#d9d6fa" />
+              <path d="M60 94h26" stroke-width="4" />
+            </g>
+          )}
+        </svg>
         <h3>{title}</h3>
         <p>{text}</p>
       </li>
@@ -64,16 +141,11 @@ const values = [
     padding: 0;
     list-style: none;
   }
-  .art {
-    display: grid;
-    place-items: center;
-    padding-block: 10px;
-    background:
-      radial-gradient(ellipse at 50% 65%, #ffdec0, transparent 72%), #fff6ee;
-    border-radius: var(--radius-panel);
+  svg {
+    display: block;
   }
   h3 {
-    margin-top: 16px;
+    margin-top: 10px;
     font-size: var(--text-title);
   }
   p {
@@ -97,13 +169,13 @@ const values = [
     }
     li {
       display: grid;
-      grid-template-columns: clamp(80px, 24vw, 108px) 1fr;
+      grid-template-columns: 42px 1fr;
       column-gap: 16px;
     }
-    .art {
+    svg {
+      width: 42px;
+      height: 42px;
       grid-row: span 2;
-      align-self: start;
-      padding: 5px;
     }
     h3 {
       margin-top: 0;
