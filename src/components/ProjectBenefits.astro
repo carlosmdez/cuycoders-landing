@@ -1,25 +1,25 @@
 ---
-import { FileText, PanelsTopLeft, LifeBuoy } from '@lucide/astro';
+import ProjectIcon from './ProjectIcon.astro';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const benefits = [
   {
-    Icon: FileText,
+    icon: 'quote',
     title: es ? 'Costo claro desde el inicio' : 'Know the cost upfront',
     body: es
       ? 'Recibes por escrito qué incluye cada etapa, cuánto cuesta y cuándo se entrega.'
       : 'You get it in writing: what each phase covers, what it costs and when it’s due.',
   },
   {
-    Icon: PanelsTopLeft,
+    icon: 'preview',
     title: es ? 'Pruebas cada avance' : 'Try every delivery',
     body: es
       ? 'Tu equipo usa cada entrega y solicita ajustes antes de pasar a la siguiente etapa.'
       : 'Your team uses each delivery and requests changes before the next phase.',
   },
   {
-    Icon: LifeBuoy,
+    icon: 'support',
     title: es
       ? 'Soporte real para tus aplicaciones'
       : 'Real support for your apps',
@@ -27,7 +27,7 @@ const benefits = [
       ? 'Adaptamos el soporte a tu operación. Monitoreamos las funciones clave de tu app y corregimos lo que no funcione como acordamos.'
       : 'We tailor support to how you work. We monitor your app’s key features and fix anything that doesn’t work as agreed.',
   },
-];
+] as const;
 ---
 
 <section
@@ -35,10 +35,10 @@ const benefits = [
   aria-label={es ? 'Cómo trabajamos contigo' : 'How we work with you'}
 >
   <div class="wrap">
-    {benefits.map(({ Icon, title, body }) => (
+    {benefits.map(({ icon, title, body }) => (
       <div>
         <h2>
-          <Icon size={22} stroke-width={1.75} aria-hidden="true" />
+          <ProjectIcon name={icon} size={42} />
           {title}
         </h2>
         <p>{body}</p>
@@ -65,7 +65,7 @@ const benefits = [
     letter-spacing: -0.02em;
   }
   h2 :global(svg) {
-    color: var(--accent-hover);
+    flex-shrink: 0;
   }
   p {
     font-size: 15px;
@@ -80,7 +80,7 @@ const benefits = [
       padding-block: 30px;
     }
     p {
-      margin: 6px 0 0 32px;
+      margin: 6px 0 0 52px;
       max-width: 60ch;
     }
     h2 {

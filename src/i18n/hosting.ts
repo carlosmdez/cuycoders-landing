@@ -85,7 +85,7 @@ export function hosting(locale: Locale) {
         price: annual,
         amount: money(annual),
         equivalent: money(Math.round((annual * 100) / 12) / 100),
-        savings: money(plan.price * 12 - annual),
+        monthlyTotal: money(plan.price * 12),
       },
     };
   });

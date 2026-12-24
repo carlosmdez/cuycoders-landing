@@ -46,9 +46,12 @@ const groups = [
     ],
   },
 ];
-const within = groups.some((group) =>
-  group.items.some((item) => item.href === Astro.url.pathname),
-);
+const allServices = es ? 'Ver todos los servicios' : 'View all services';
+const within =
+  Astro.url.pathname === links.services ||
+  groups.some((group) =>
+    group.items.some((item) => item.href === Astro.url.pathname),
+  );
 const active = (href: string) =>
   Astro.url.pathname === href ? 'page' : undefined;
 ---
@@ -63,15 +66,9 @@ const active = (href: string) =>
       {home}
     </a>
     <div class="service-nav">
-      <a
-        href={links.services}
-        aria-current={active(links.services)}
-        class:list={{ within }}
-      >
-        {services.label}
-      </a>
       <details class="service-menu">
-        <summary aria-label={es ? 'Ver los servicios' : 'Browse services'}>
+        <summary class:list={{ within }}>
+          {services.label}
           <ChevronDown size={16} />
         </summary>
         <div class="flyout">
@@ -87,9 +84,7 @@ const active = (href: string) =>
             </div>
           ))}
           <a class="all" href={links.services}>
-            {es
-              ? 'Comparar servicios y precios'
-              : 'Compare services and pricing'}
+            {allServices}
             <ArrowUpRight size={16} />
           </a>
         </div>
@@ -131,19 +126,29 @@ const active = (href: string) =>
       <a href={links.home} aria-current={active(links.home)}>
         {home}
       </a>
-      <a href={links.services} aria-current={active(links.services)}>
-        {services.label}
-      </a>
-      {groups.map((group) => (
-        <div class="group">
-          <p>{group.title}</p>
-          {group.items.map((item) => (
-            <a href={item.href} aria-current={active(item.href)}>
-              {item.label}
-            </a>
-          ))}
-        </div>
-      ))}
+      <details class="service-menu">
+        <summary class:list={{ within }}>
+          {services.label}
+          <ChevronDown size={16} />
+        </summary>
+        <a
+          class="all"
+          href={links.services}
+          aria-current={active(links.services)}
+        >
+          {allServices}
+        </a>
+        {groups.map((group) => (
+          <div class="group">
+            <p>{group.title}</p>
+            {group.items.map((item) => (
+              <a href={item.href} aria-current={active(item.href)}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+        ))}
+      </details>
       {pages.map((n) => (
         <a href={n.href} aria-current={active(n.href)}>
           {n.label}
@@ -172,7 +177,8 @@ const active = (href: string) =>
           menu.open = false;
       });
       menu.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && menu.open) {
+          event.stopPropagation();
           menu.open = false;
           menu.querySelector('summary')?.focus();
         }
@@ -199,8 +205,16 @@ const active = (href: string) =>
   }
   .service-menu summary {
     height: 36px;
-    width: 26px;
+    gap: 5px;
     justify-content: center;
+  }
+  .service-menu summary:hover,
+  .mobile-menu .all {
+    color: var(--accent-hover);
+  }
+  .mobile-menu .service-menu summary {
+    justify-content: space-between;
+    padding-inline: 16px;
   }
   .service-menu[open] summary :global(svg) {
     transform: rotate(180deg);

@@ -440,7 +440,7 @@ textarea {
   border-radius: var(--radius-control);
   transition: background-color var(--duration-hover) ease;
 }
-.mobile-menu[open] summary {
+.mobile-menu[open] > summary {
   background: var(--tint-sand);
 }
 /* Conceptual workspace */

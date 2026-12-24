@@ -1,4 +1,5 @@
 ---
+import { Pause, Play } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
@@ -29,41 +30,94 @@ const featured = [
 const clients = [...new Set([...featured, ...logos.keys()])];
 ---
 
-<div class="clients" id="clientes">
-  <h3>{locale === 'es' ? 'Nuestros clientes' : 'Our clients'}</h3>
-  <ul>
-    {clients.map((name) => {
-      const logo = logos.get(name);
-      const tourism = name === 'SECTUR';
-      return (
-        <li data-client={name}>
-          {logo ? (
-            <Image
-              src={logo}
-              alt={tourism ? 'SECTUR — Secretaría de Turismo' : name}
-              width={Math.min(logo.width, 600)}
-              quality={95}
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <span>{name}</span>
-          )}
-        </li>
-      );
-    })}
-  </ul>
-</div>
+<section class="clients wrap" id="clientes">
+  <h2>
+    {locale === 'es' ? 'Nuestros clientes' : 'Our clients'}
+    <label>
+      <input
+        class="sr-only"
+        type="checkbox"
+        aria-label={locale === 'es' ? 'Pausar logotipos' : 'Pause logos'}
+      />
+      <Pause class="pause" size={15} />
+      <Play class="play" size={15} />
+    </label>
+  </h2>
+  <div class="track">
+    {[false, true].map((copy) => (
+      <ul aria-hidden={copy}>
+        {clients.map((name) => {
+          const logo = logos.get(name);
+          const tourism = name === 'SECTUR';
+          return (
+            <li data-client={name}>
+              {logo ? (
+                <Image
+                  src={logo}
+                  alt={tourism ? 'SECTUR — Secretaría de Turismo' : name}
+                  width={Math.min(logo.width, 600)}
+                  quality={95}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span>{name}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    ))}
+  </div>
+</section>
 <style>
-  h3 {
+  .clients {
+    padding-block: clamp(36px, 5vw, 72px);
+  }
+  .track {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6% 94%, transparent);
+  }
+  @keyframes scroll-logos {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    ul {
+      animation: scroll-logos 42s linear infinite;
+    }
+    .track:hover ul,
+    .clients:has(input:checked) ul {
+      animation-play-state: paused;
+    }
+  }
+  label {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+  }
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+  }
+  label:has(:checked) :global(.pause),
+  label:not(:has(:checked)) :global(.play) {
+    display: none;
+  }
+  h2 {
     display: flex;
     align-items: center;
     gap: 24px;
     font-size: var(--text-title);
     text-align: center;
   }
-  h3::before,
-  h3::after {
+  h2::before,
+  h2::after {
     content: '';
     height: 1px;
     flex: 1;
@@ -73,7 +127,7 @@ const clients = [...new Set([...featured, ...logos.keys()])];
     display: flex;
     align-items: center;
     justify-content: space-evenly;
-    flex-wrap: wrap;
+    flex: 0 0 max(100%, 1190px);
     margin: 30px 0 0;
     padding: 0;
     list-style: none;
@@ -122,17 +176,24 @@ const clients = [...new Set([...featured, ...logos.keys()])];
   [data-client='La Sandía Financiera'] img {
     transform: scale(1.6) translateY(-4%);
   }
-  @media (max-width: 980px) {
-    li {
-      flex-basis: 33.33%;
+  @media (prefers-reduced-motion: reduce) {
+    label,
+    ul[aria-hidden='true'] {
+      display: none;
+    }
+    .track {
+      mask-image: none;
     }
     ul {
-      justify-content: center;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+    }
+    li {
+      flex-basis: clamp(130px, 14.28%, 180px);
     }
   }
   @media (max-width: 590px) {
     li {
-      flex-basis: 50%;
       height: 74px;
     }
     img {
@@ -142,7 +203,7 @@ const clients = [...new Set([...featured, ...logos.keys()])];
       margin-top: 20px;
       row-gap: 14px;
     }
-    h3 {
+    h2 {
       gap: 12px;
       font-size: 20px;
     }

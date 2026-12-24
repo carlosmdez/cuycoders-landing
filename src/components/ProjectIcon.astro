@@ -1,0 +1,81 @@
+---
+interface Props {
+  name:
+    'quote' | 'preview' | 'support' | 'speed' | 'tech' | 'security' | 'code';
+  size?: number;
+}
+const { name, size = 64 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="white"
+  stroke="var(--accent-hover)"
+  stroke-width="2.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <circle cx="24" cy="24" r="23" stroke="none" fill="var(--tint-peach)" />
+  {name === 'quote' && (
+    <>
+      <path d="M12 7h18l6 6v28l-6-3-6 3-6-3-6 3Z" />
+      <path d="M18 14h7m-7 6h12" />
+      <circle cx="32" cy="31" r="9" fill="var(--cuy)" />
+      <path d="M28 31l3 3 5-6" fill="none" />
+    </>
+  )}
+  {name === 'preview' && (
+    <>
+      <rect x="6" y="10" width="36" height="27" rx="5" />
+      <path d="M6 18h36M12 14h1m4 0h1M12 24h8m-8 6h5" />
+      <path fill="var(--cuy)" d="M25 23l17 7-7 3-3 9Z" />
+    </>
+  )}
+  {name === 'support' && (
+    <>
+      <path d="M9 27v-6a15 15 0 0 1 30 0v8q0 11-15 11" fill="none" />
+      <rect x="5" y="20" width="10" height="14" rx="4" />
+      <rect x="33" y="20" width="10" height="14" rx="4" />
+      <rect x="19" y="37" width="10" height="6" rx="3" fill="var(--cuy)" />
+      <path d="M18 25h3l3-7 3 11 2-4h2" fill="none" stroke="var(--accent)" />
+    </>
+  )}
+  {name === 'speed' && (
+    <>
+      <path d="M7 35a19 19 0 1 1 34 0Z" />
+      <path
+        d="M11 27a13 13 0 0 1 26 0"
+        stroke="var(--cuy)"
+        stroke-width="4"
+        fill="none"
+      />
+      <path d="M21 28l13-10-7 14Z" fill="var(--cuy)" />
+      <circle cx="24" cy="31" r="4" />
+    </>
+  )}
+  {name === 'tech' && (
+    <>
+      <path d="M16 6v36m8-36v36m8-36v36M6 16h36M6 32h36M6 24h36" />
+      <rect x="11" y="11" width="26" height="26" rx="5" />
+      <path d="M24 15q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="var(--cuy)" />
+    </>
+  )}
+  {name === 'security' && (
+    <>
+      <path d="M24 5 40 11v11q0 13-16 21Q8 35 8 22V11Z" />
+      <path d="M19 22v-4a5 5 0 1 1 10 0v4" />
+      <rect x="16" y="21" width="16" height="12" rx="3" fill="var(--cuy)" />
+      <path d="M24 26v2" />
+    </>
+  )}
+  {name === 'code' && (
+    <>
+      <path d="M6 34V13q0-4 4-4h10l5 5h13q4 0 4 4v16Z" fill="var(--cuy)" />
+      <rect x="5" y="18" width="38" height="21" rx="4" />
+      <path d="M17 25l-4 4 4 4m14-8 4 4-4 4m-5-10-4 12" fill="none" />
+    </>
+  )}
+</svg>

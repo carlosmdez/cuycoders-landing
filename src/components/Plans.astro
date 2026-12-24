@@ -5,7 +5,7 @@ interface Plan {
   id: string;
   name: string;
   amount: string;
-  yearly?: { amount: string; equivalent: string; savings: string };
+  yearly?: { amount: string; equivalent: string; monthlyTotal: string };
   detail: string;
   features: string[];
   /** Something this plan does not cover, listed last without a check. */
@@ -36,19 +36,21 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
       </p>
       {plan.yearly && (
         <p class="price" data-period="annual">
-          <span>{plan.from && (es ? 'Desde' : 'From')}</span>
-          <strong>{plan.yearly.amount}</strong>{' '}
+          <span>
+            {plan.from && (es ? 'Desde ' : 'From ')}
+            <s>{plan.yearly.monthlyTotal}</s>
+            {es ? ' en 12 pagos' : ' in 12 payments'}
+          </span>
+          <strong>
+            {plan.from && <em>{es ? 'Desde ' : 'From '}</em>}
+            {plan.yearly.amount}
+          </strong>{' '}
           {es ? 'MXN al año' : 'MXN per year'}
           <small>
             {es ? 'Equivale a ' : 'Equivalent to '}
             {plan.yearly.equivalent}
             {es ? ' al mes' : ' per month'}
           </small>
-          <b>
-            {es ? 'Ahorras ' : 'Save '}
-            {plan.yearly.savings}
-            {es ? ' al año' : ' a year'}
-          </b>
         </p>
       )}
       <ul>
@@ -138,8 +140,7 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
   .price[data-period] strong {
     display: block;
   }
-  .price small,
-  .price b {
+  .price small {
     display: block;
     font-size: 14px;
     line-height: 1.5;
@@ -147,9 +148,13 @@ const tints = ['peach', 'sky', 'lilac', 'sage'];
   .price small {
     margin-top: 8px;
   }
-  .price b {
-    color: var(--accent-hover);
-    font-weight: 650;
+  .price em {
+    font: 500 14px var(--body, sans-serif);
+    letter-spacing: 0;
+  }
+  .price s {
+    font-weight: 600;
+    text-decoration-color: var(--accent);
   }
   ul {
     display: grid;
