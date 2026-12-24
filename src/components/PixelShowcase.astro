@@ -30,8 +30,8 @@ const es = locale === 'es';
   .hero-art {
     background: radial-gradient(
       ellipse closest-side,
-      #fddcc0 0%,
-      #fce4d280 55%,
+      #ffcca0 0%,
+      #ffebdc88 55%,
       transparent 100%
     );
   }
@@ -43,7 +43,7 @@ const es = locale === 'es';
   }
   .fallback {
     padding: 20%;
-    color: var(--ink);
+    color: var(--accent);
   }
   div:has(> canvas:not([hidden])) .fallback,
   button:not(.paused) :global(svg:last-child),
@@ -61,7 +61,7 @@ const es = locale === 'es';
     border-radius: 50%;
     border: 1px solid var(--line);
     background: #ffffffcc;
-    color: var(--ink);
+    color: var(--accent);
     cursor: pointer;
   }
   button:hover {

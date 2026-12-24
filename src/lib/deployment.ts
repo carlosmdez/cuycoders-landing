@@ -1,9 +1,6 @@
 import { drawGlobe } from './globe';
 
-const orange = '#ff9e51',
-  cream = '#fff4e8',
-  lilac = '#c3b3ff',
-  ink = '#211e27';
+import { orange, apricot, ink, edge, porcelain } from './motionPalette';
 const ease = (n: number) => {
   const u = Math.max(0, Math.min(1, n));
   return u * u * (3 - 2 * u);
@@ -47,12 +44,12 @@ export function deployment(c: CanvasRenderingContext2D, es: boolean) {
       const y = 55 + u * (length + 26);
       const x = Math.sin(i * 41) * (6 + u * 13);
       c.globalAlpha = 1 - u;
-      box(x, y, 2, 4, 1, i % 2 ? orange : cream);
+      box(x, y, 2, 4, 1, i % 2 ? orange : porcelain);
     }
     c.globalAlpha = 1;
     shape(`M-11 52 Q-13 65 0 ${54 + length} Q13 65 11 52Z`, orange);
-    shape(`M-6 52 Q-7 62 0 ${54 + length * 0.62} Q7 62 6 52Z`, cream);
-    shape('M-13 37H13L17 52Q0 56-17 52Z', '#736b80', ink, 2.6);
+    shape(`M-6 52 Q-7 62 0 ${54 + length * 0.62} Q7 62 6 52Z`, porcelain);
+    shape('M-13 37H13L17 52Q0 56-17 52Z', '#f3a26c', ink, 2.6);
     for (const side of [-1, 1]) {
       c.save();
       c.scale(side, 1);
@@ -71,7 +68,7 @@ export function deployment(c: CanvasRenderingContext2D, es: boolean) {
     shape(shell, '#fffaf2');
     c.save();
     c.clip(new Path2D(shell));
-    shape('M0-82C16-51 24-8 5 45H35V-82Z', '#dfd9e8');
+    shape('M0-82C16-51 24-8 5 45H35V-82Z', '#ffddbb');
     shape('M-32 23Q0 31 32 23V45H-32Z', orange);
     shape('M-32 32Q0 40 32 32V45H-32Z', '#d96127');
     c.restore();
@@ -79,9 +76,9 @@ export function deployment(c: CanvasRenderingContext2D, es: boolean) {
     dot(0, -20, 17.5, ink);
     dot(0, -20, 15, orange);
     dot(0, -20, 11.6, ink);
-    dot(0, -20, 9.3, '#514778');
-    shape('M-7-19Q-6-26 1-27', 'transparent', '#e4dbff', 3);
-    for (const x of [-5, 0, 5]) box(x - 1.1, 9, 2.2, 7, 1.1, '#635c6e');
+    dot(0, -20, 9.3, '#e67028');
+    shape('M-7-19Q-6-26 1-27', 'transparent', '#fff1ce', 3);
+    for (const x of [-5, 0, 5]) box(x - 1.1, 9, 2.2, 7, 1.1, '#b95123');
   }
   return (t: number) => {
     c.save();
@@ -100,48 +97,57 @@ export function deployment(c: CanvasRenderingContext2D, es: boolean) {
       const x = 228 + 219 * Math.cos(a),
         y = 172 + 143 * Math.sin(a);
       const size = 1.5 + 1.2 * Math.sin(phase * 2 + i);
-      box(x, y, size, size, 0.4, [orange, '#9885ce', '#5d526d'][i % 3]);
+      box(x, y, size, size, 0.4, [orange, apricot, edge][i % 3]);
     }
     c.save();
     c.translate(212, 184 + 4 * Math.sin(phase));
     c.rotate(-0.048);
-    box(-168, -111, 336, 218, 18, '#292630');
-    box(-166, -68, 332, 1, 0, '#ffffff30');
-    [orange, cream, lilac].forEach((color, i) =>
+    box(-171, -108, 336, 218, 18, apricot);
+    box(-168, -111, 336, 218, 18, porcelain);
+    c.strokeStyle = edge;
+    c.lineWidth = 1.5;
+    c.stroke();
+    box(-166, -68, 332, 1, 0, '#ffd2ab');
+    [orange, apricot, edge].forEach((color, i) =>
       dot(-147 + i * 14, -89, 4, color),
     );
-    box(-92, -102, 178, 26, 13, '#17141cbf');
+    box(-92, -102, 178, 26, 13, '#fff0df');
     c.font = '500 15px system-ui';
     c.textAlign = 'center';
     c.globalAlpha = 1 - live;
-    c.fillStyle = cream;
+    c.fillStyle = ink;
     c.fillText(es ? 'Vista previa' : 'Preview', -3, -84);
     // Preview code resolves into a live page with a secured address.
-    shape('M-129 -39l-11 10 11 10m28-20 11 10-11 10', 'transparent', lilac, 4);
+    shape(
+      'M-129 -39l-11 10 11 10m28-20 11 10-11 10',
+      'transparent',
+      apricot,
+      4,
+    );
     shape('M-111 -42l-8 26', 'transparent', orange, 4);
     for (let i = 0; i < 6; i++) {
       const x = -139 + (i % 3) * 13,
         y = 2 + i * 14;
-      box(x, y, 34 + (i % 2) * 21, 6, 3, [orange, lilac, cream][i % 3]);
+      box(x, y, 34 + (i % 2) * 21, 6, 3, [orange, apricot, ink][i % 3]);
       box(
         x + 44 + (i % 2) * 21,
         y,
         (42 + (i % 3) * 25) * (0.75 + 0.24 * Math.sin(phase + i)),
         6,
         3,
-        '#a597c7',
+        '#e8b191',
       );
     }
     c.globalAlpha = live;
-    box(-67, -91, 11, 9, 2, '#b4e7c9');
-    shape('M-65-91v-3a3.5 3.5 0 0 1 7 0v3', 'transparent', '#b4e7c9', 1.8);
-    c.fillStyle = cream;
+    box(-67, -91, 11, 9, 2, '#327c4e');
+    shape('M-65-91v-3a3.5 3.5 0 0 1 7 0v3', 'transparent', '#327c4e', 1.8);
+    c.fillStyle = ink;
     c.fillText(es ? 'tuapp.com' : 'yourapp.com', -4, -84);
     box(-140, -32, 38, 5, 2.5, orange);
-    box(-140, -14, 136, 12, 6, cream);
-    box(-140, 6, 104, 12, 6, cream);
-    box(-140, 36, 119, 4, 2, '#a599b3');
-    box(-140, 46, 78, 4, 2, '#a599b3');
+    box(-140, -14, 136, 12, 6, ink);
+    box(-140, 6, 104, 12, 6, ink);
+    box(-140, 36, 119, 4, 2, '#c89272');
+    box(-140, 46, 78, 4, 2, '#c89272');
     box(-140, 65, 76, 23, 12, orange);
     box(-121, 75, 38, 3, 2, ink);
     if (live > 0) {

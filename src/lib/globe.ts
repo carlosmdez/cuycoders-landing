@@ -1,3 +1,4 @@
+import { orange, ink, porcelain } from './motionPalette';
 import { land } from './land';
 const radians = Math.PI / 180;
 const radius = 37;
@@ -71,21 +72,37 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.translate(56, 46);
   ctx.rotate(-0.16);
   const ocean = ctx.createRadialGradient(-16, -21, 1, 0, 0, radius);
-  ocean.addColorStop(0, '#5a5257');
-  ocean.addColorStop(0.65, '#2b2629');
-  ocean.addColorStop(0.95, '#171416');
-  ocean.addColorStop(1, '#7d7176');
+  ocean.addColorStop(0, '#ffffff');
+  ocean.addColorStop(0.65, '#fffcfa');
+  ocean.addColorStop(0.95, '#ffe5ce');
+  ocean.addColorStop(1, '#ffbd86');
   circle(0, 0, radius, ocean);
+  // Meridians turn with the continents. Only draw their visible arcs.
+  ctx.beginPath();
+  for (let lon = -180; lon < 180; lon += 30) {
+    let visible = false;
+    for (let lat = -90; lat <= 90; lat += 3) {
+      const { x, y, z } = project(position(lat, lon));
+      if (z > 0) {
+        if (visible) ctx.lineTo(x, y);
+        else ctx.moveTo(x, y);
+      }
+      visible = z > 0;
+    }
+  }
+  ctx.strokeStyle = '#ef8e483d';
+  ctx.lineWidth = 0.15;
+  ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#fff6ec');
-  light.addColorStop(0.55, '#ffdcbc');
-  light.addColorStop(1, '#f0a469');
+  light.addColorStop(0, '#ffab55');
+  light.addColorStop(0.55, orange);
+  light.addColorStop(1, '#d54306');
   ctx.fillStyle = light;
   ctx.beginPath();
   for (const p of dots) {
     const { x, y, z } = project(p);
     if (z <= 0) continue;
-    const size = 0.21 + 0.26 * z;
+    const size = 0.23 + 0.29 * z;
     ctx.moveTo(x + size, y);
     ctx.arc(x, y, size, 0, Math.PI * 2);
   }
@@ -99,7 +116,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? '#ffe3c8' : '#ff9d4d';
+    const color = i % 2 ? ink : orange;
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);
@@ -114,19 +131,19 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
     glow.addColorStop(0, color);
     glow.addColorStop(1, color + '00');
     circle(x, y, 2.7, glow);
-    circle(x, y, 0.65, 'white');
+    circle(x, y, 0.65, porcelain);
   }
   for (const { x, y, z } of nodes) {
     if (z <= 0) continue;
     circle(x, y, 1.8, '#ff9d4d55');
-    circle(x, y, 1, '#ffa75e');
-    circle(x, y, 0.55, 'white');
+    circle(x, y, 1, ink);
+    circle(x, y, 0.55, porcelain);
   }
   // Only the near half of the satellite trail crosses the globe.
   ctx.rotate(-0.28);
   ctx.beginPath();
   ctx.ellipse(0, 0, 49, 14, 0, -0.48, Math.PI + 0.48);
-  ctx.strokeStyle = '#ed944c';
+  ctx.strokeStyle = orange;
   ctx.lineWidth = 0.32;
   ctx.stroke();
   const orbit = seconds * 1.4;
@@ -136,7 +153,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       y = 14 * Math.sin(a);
     if (y < 0 && Math.hypot(x, y) < radius) continue;
     circle(x, y, 2.6, '#ff9d4d45');
-    circle(x, y, 1.25, '#ed8433');
-    circle(x, y, 0.65, 'white');
+    circle(x, y, 1.25, orange);
+    circle(x, y, 0.65, porcelain);
   }
 }
