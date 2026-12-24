@@ -287,6 +287,12 @@ export function devices(ctx: CanvasRenderingContext2D) {
     ];
     for (const [x, color] of stops)
       metal.addColorStop((x + extent) / (2 * extent), color);
+    const trim = new Path2D();
+    for (const [x, y] of wall) trim.lineTo(x, y + height - 1.06);
+    const enamel = ctx.createLinearGradient(-extent, 0, extent, 0);
+    enamel.addColorStop(0, orange);
+    enamel.addColorStop((corner + extent) / (2 * extent), apricot);
+    enamel.addColorStop(1, '#e65109');
     ctx.translate(56, 40);
     for (let i = 1; i >= -1; i--) {
       ctx.save();
@@ -297,9 +303,17 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.lineWidth = 0.42;
       ctx.stroke(body);
 
-      // Inset glass status strip and illuminated power switch on the front.
+      ctx.save();
+      ctx.clip(body);
+      ctx.strokeStyle = enamel;
+      ctx.lineWidth = 1.18;
+      ctx.stroke(trim);
+      ctx.restore();
+
+      // Center the glass status strip on the front face.
       ctx.save();
       ctx.transform(cos, sin * tilt, 0, 1, -21 * sin, 21 * cos * tilt);
+      ctx.translate(4.5, 0);
       box(-22, 2.35, 35, 7.5, 3.75, '#ffffff');
       const inset = ctx.createLinearGradient(0, 2, 0, 10);
       inset.addColorStop(0, '#08070a');
@@ -317,16 +331,8 @@ export function devices(ctx: CanvasRenderingContext2D) {
       }
       for (let j = 0; j < 10; j++) {
         const active = j < 6 + 3 * Math.sin(2 * t + i);
-        box(-6 + j * 1.73, 4.27, 1, 2.86, 0.45, active ? apricot : '#151417');
+        box(-6 + j * 1.73, 4.27, 1, 2.86, 0.45, active ? orange : '#151417');
       }
-      disc(18.4, 5.8, 2.66, '#fff');
-      disc(18.4, 5.53, 2.55, '#706c69');
-      disc(18.4, 5.65, 2.15, '#e7e4e1');
-      ctx.beginPath();
-      ctx.arc(18.4, 5.8, 1.17, -0.84, Math.PI + 0.84);
-      ctx.moveTo(18.4, 4.24);
-      ctx.lineTo(18.4, 5.65);
-      line(ink, 0.42);
       ctx.restore();
 
       ctx.save();
@@ -342,18 +348,12 @@ export function devices(ctx: CanvasRenderingContext2D) {
       const top = ctx.createLinearGradient(-20, -20, 18, 22);
       top.addColorStop(0, '#e4dfdb');
       top.addColorStop(0.42, porcelain);
-      top.addColorStop(1, '#f1eeeb');
+      top.addColorStop(1, '#ffe5cf');
       box(-28, -21, 56, 42, radius, top);
       line('#4a4645', 0.46);
       box(-27.4, -20.4, 54.8, 40.8, radius - 0.5, 'transparent');
       line(porcelain, 0.42);
-      if (i === -1) {
-        // A shallow stack emblem etched into the upper lid.
-        for (let j = -1; j <= 1; j++) {
-          box(-5.5, j * 3 - 1, 11, 2.4, 1.2, porcelain);
-          box(-5.5, j * 3 - 1.4, 11, 2.4, 1.2, j === -1 ? orange : '#bbb6b2');
-        }
-      } else {
+      if (i !== -1) {
         ctx.clip();
         const shadow = ctx.createRadialGradient(0, 0, 8, 0, 0, 31);
         shadow.addColorStop(0, '#221b18a6');

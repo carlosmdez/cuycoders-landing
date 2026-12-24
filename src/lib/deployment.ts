@@ -4,26 +4,54 @@ const ease = (n: number) => {
   return u * u * (3 - 2 * u);
 };
 export function deployment(c: CanvasRenderingContext2D) {
+  type Paint = string | CanvasGradient;
+  function finish(left: number, right: number, colors: string[]) {
+    const gradient = c.createLinearGradient(left, 0, right, 0);
+    colors.forEach((color, i) =>
+      gradient.addColorStop(i / (colors.length - 1), color),
+    );
+    return gradient;
+  }
+  function steel(r: number) {
+    return finish(-r, r, [
+      '#534e4d',
+      '#cfcac6',
+      '#fffaf4',
+      '#aaa5a1',
+      '#5c5757',
+      '#343031',
+    ]);
+  }
+  function enamel(left: number, right: number) {
+    return finish(left, right, [
+      '#df4907',
+      '#ff9c48',
+      '#ffbd72',
+      '#ff802b',
+      orange,
+      '#bd3a02',
+    ]);
+  }
   function box(
     x: number,
     y: number,
     w: number,
     h: number,
     r: number,
-    color: string,
+    color: Paint,
   ) {
     c.beginPath();
     c.roundRect(x, y, w, h, r);
     c.fillStyle = color;
     c.fill();
   }
-  function dot(x: number, y: number, r: number, color: string) {
+  function dot(x: number, y: number, r: number, color: Paint) {
     c.beginPath();
     c.arc(x, y, r, 0, Math.PI * 2);
     c.fillStyle = color;
     c.fill();
   }
-  function shape(path: string, fill: string, stroke?: string, width = 2) {
+  function shape(path: string, fill: Paint, stroke?: string, width = 2) {
     const p = new Path2D(path);
     c.fillStyle = fill;
     c.fill(p);
@@ -53,79 +81,140 @@ export function deployment(c: CanvasRenderingContext2D) {
       shape(`M-6 52 Q-7 62 0 ${54 + length * 0.62} Q7 62 6 52Z`, porcelain);
       c.restore();
     }
-    shape('M-13 37H13L17 52Q0 56-17 52Z', ink, ink, 2.6);
+    shape('M-13 37H13L17 52Q0 56-17 52Z', steel(17), ink, 1.2);
     for (const side of [-1, 1]) {
       c.save();
       c.scale(side, 1);
       shape(
         'M21 -3C41 11 48 31 45 51Q44 56 40 52Q29 40 15 37Z',
-        '#f98c42',
-        ink,
-        2.7,
+        enamel(19, 46),
+        '#873208',
+        1.1,
       );
-      shape('M23 12Q35 25 40 43L17 34Z', '#d96127');
+      shape('M23 12Q35 25 40 43L17 34Z', '#b339034a');
       c.restore();
     }
     // Single rounded shell with a shaded flank and a band above the engine.
     const shell =
       'M-4-78Q0-82 4-78C28-55 35-10 21 38Q0 45-21 38C-35-10-28-55-4-78Z';
-    shape(shell, '#fffaf2');
+    const hull = c.createRadialGradient(-10, -38, 3, -10, -38, 78);
+    hull.addColorStop(0, porcelain);
+    hull.addColorStop(0.45, '#fffcf7');
+    hull.addColorStop(1, '#d2cbc6');
+    shape(shell, hull);
     c.save();
     c.clip(new Path2D(shell));
-    shape('M0-82C16-51 24-8 5 45H35V-82Z', '#ffddbb');
-    shape('M-32 23Q0 31 32 23V45H-32Z', orange);
-    shape('M-32 32Q0 40 32 32V45H-32Z', '#d96127');
+    const sheen = finish(-28, 28, [
+      '#4b372b50',
+      '#ffca9b33',
+      '#ffffffab',
+      '#ffffff33',
+      '#d1bba81a',
+      '#79533a4f',
+      '#ffeed4b8',
+    ]);
+    shape(shell, sheen);
+    shape('M-32 24Q0 32 32 24V45H-32Z', enamel(-25, 25));
+    shape('M-32 34Q0 42 32 34V45H-32Z', '#491a0042');
+    shape('M-32 25Q0 33 32 25', 'transparent', '#ffffff85', 0.8);
     c.restore();
-    shape(shell, 'transparent', ink, 2.7);
+    shape(shell, 'transparent', '#413b39', 1.05);
+    // Recessed glass and a polished bezel reflect light from the upper left.
+    dot(0, -15.5, 20.3, '#46312632');
     dot(0, -17, 20, ink);
-    dot(0, -17, 17, orange);
-    dot(0, -17, 14, ink);
-    shape('M-9 -20Q-7 -26 0 -27', 'transparent', '#ffffff80', 2.3);
+    dot(0, -17, 19.3, steel(19));
+    dot(0, -17, 17.4, enamel(-17, 17));
+    dot(0, -17, 15, ink);
+    const glass = c.createRadialGradient(-6, -25, 1, 0, -17, 14);
+    glass.addColorStop(0, '#736d69');
+    glass.addColorStop(0.63, '#343134');
+    glass.addColorStop(1, '#131114');
+    dot(0, -17, 14, glass);
+    shape('M-11 -20Q-9 -28 1 -28', 'transparent', '#ffffffad', 1.45);
+    shape('M6 -6Q10 -8 11 -12', 'transparent', '#ffbc7877', 0.8);
     if (loaded === 3) shape('M-7 -17l5 5 10-11', 'transparent', porcelain, 3);
-    for (let i = 0; i < 3; i++)
-      dot((i - 1) * 8, 12, 2.6, i < loaded ? orange : '#c6bec0');
+    box(-12, 8.6, 24, 7, 3.5, ink);
+    for (let i = 0; i < 3; i++) {
+      const x = (i - 1) * 7.3;
+      dot(x, 12, 1.85, i < loaded ? orange : '#605958');
+      if (i < loaded) dot(x - 0.4, 11.6, 0.8, '#ffe1ad');
+    }
   }
 
   function website() {
-    box(-49, -34, 98, 68, 9, ink);
-    box(-47, -20, 94, 52, 7, porcelain);
-    [orange, apricot, porcelain].forEach((color, i) =>
-      dot(-40 + i * 7, -27, 2, color),
+    box(-51, -31, 98, 68, 9, steel(51));
+    box(-49, -34, 98, 68, 9, edge);
+    box(
+      -48,
+      -33,
+      96,
+      66,
+      8,
+      finish(-48, 48, [porcelain, '#fffaf5', '#ffe3cf']),
     );
-    box(-39, -8, 38, 5, 2, ink);
-    box(-39, 2, 29, 3, 1.5, '#b6afb2');
+    [orange, apricot, edge].forEach((color, i) =>
+      dot(-40 + i * 7, -26, 2, color),
+    );
+    box(-20, -28, 40, 4, 2, '#ffdbc1');
+    box(-48, -20, 96, 1, 0.5, '#ffcca6');
+    box(-39, -8, 34, 5, 2, ink);
+    box(-39, 2, 26, 3, 1.5, '#b6afb2');
     box(-39, 13, 22, 9, 4.5, orange);
-    dot(23, 6, 16, apricot);
-    shape('M10 14l10-12 6 6 6-8 8 14Z', orange);
+    [11, 21, 16, 26, 34].forEach((h, i) =>
+      box(3 + i * 8, 21 - h, 5, h, 2, i === 4 ? orange : apricot),
+    );
   }
   function app() {
+    box(-28, -44, 51, 91, 10, steel(28));
     box(-25, -45, 50, 90, 10, ink);
-    box(-22, -42, 44, 84, 8, porcelain);
+    const light = c.createLinearGradient(-20, -40, 20, 40);
+    light.addColorStop(0, porcelain);
+    light.addColorStop(0.55, '#ffcc96');
+    light.addColorStop(1, porcelain);
+    box(-22, -42, 44, 84, 8, light);
     box(-7, -39, 14, 4, 2, ink);
-    dot(0, -15, 12, orange);
+    dot(0, -15, 12, enamel(-12, 12));
     shape('M0 -22v7l5 3', 'transparent', ink, 2.5);
     for (let i = 0; i < 2; i++) {
-      box(-16, 3 + i * 12, 32, 9, 4, i ? apricot : '#ede9e7');
-      box(-12, 6 + i * 12, 13, 3, 1.5, ink);
+      box(-17, 2 + i * 12, 34, 10, 5, i ? '#ffffffbb' : orange);
+      box(-12, 6 + i * 12, 13, 2.5, 1.25, ink);
+      dot(11, 7 + i * 12, 2, porcelain);
     }
-    box(-12, 29, 24, 6, 3, orange);
+    box(-13, 28, 26, 7, 3.5, ink);
   }
   function store() {
-    box(-41, -15, 82, 51, 4, ink);
-    box(-38, -15, 76, 48, 3, porcelain);
-    box(-31, 0, 31, 23, 3, '#ffdfbd');
-    box(7, 0, 23, 34, 3, ink);
+    box(-41, -15, 83, 51, 4, steel(42));
+    box(
+      -40,
+      -15,
+      78,
+      49,
+      3,
+      finish(-40, 38, ['#e5ddd4', porcelain, '#ffe7d3']),
+    );
+    box(-31, 0, 31, 23, 3, finish(-31, 0, ['#f9a658', '#ffdbac', '#ffbd7d']));
+    shape('M-27 13l8-9m-4 14 11-13', 'transparent', '#ffffff96', 2);
+    box(7, 0, 23, 34, 3, finish(7, 30, ['#595458', ink]));
     dot(12, 18, 1.8, apricot);
-    box(-46, 33, 92, 5, 2.5, ink);
+    box(-46, 33, 92, 5, 2.5, steel(46));
     for (let i = 0; i < 5; i++) {
       const x = -45 + i * 18;
       const top = x * 0.8;
+      const awning =
+        'M' + top + ' -34h14.4L' + (x + 18) + ' -16a9 9 0 0 1-18 0Z';
+      c.save();
+      c.translate(0, 3);
+      shape(awning, '#41200e32');
+      c.restore();
       shape(
-        `M${top} -34h14.4L${x + 18} -16a9 9 0 0 1-18 0Z`,
-        i % 2 ? porcelain : orange,
-        ink,
-        2,
+        awning,
+        i % 2
+          ? finish(x, x + 18, ['#e1d9d3', porcelain, '#e8e1dc'])
+          : enamel(x, x + 18),
+        '#6f4b3766',
+        0.8,
       );
+      shape('M' + x + ' -16h18a9 9 0 0 1-18 0Z', '#52220a20');
     }
   }
   const cargo = [
