@@ -1,5 +1,5 @@
 ---
-import { catalog, navigation, routes } from '../i18n/catalog';
+import { navigation, routes, serviceGroups } from '../i18n/catalog';
 import Brand from './Brand.astro';
 import { ArrowUpRight, Menu, ChevronDown } from '@lucide/astro';
 import { getCopy, type Locale } from '../i18n/content';
@@ -17,35 +17,7 @@ const home = es ? 'Inicio' : 'Home';
 const inServices = [links.launch, links.hosting];
 const [services, ...rest] = navigation(locale);
 const pages = rest.filter((item) => !inServices.includes(item.href));
-const groups = [
-  {
-    title: es ? 'Desarrollo a la medida' : 'Custom development',
-    items: catalog(locale).map((s) => ({
-      label: s.name,
-      href: s.href,
-      hint: s.hint,
-    })),
-  },
-  {
-    title: es ? 'Tu app en línea' : 'Your app online',
-    items: [
-      {
-        label: es ? 'Publicar una app creada con IA' : 'Launch an AI-built app',
-        href: links.launch,
-        hint: es
-          ? 'Revisión, dominio y base de datos'
-          : 'Review, domain and database',
-      },
-      {
-        label: es ? 'Alojamiento' : 'Hosting',
-        href: links.hosting,
-        hint: es
-          ? 'Servidor con mantenimiento incluido'
-          : 'Server with maintenance included',
-      },
-    ],
-  },
-];
+const groups = serviceGroups(locale);
 const allServices = es ? 'Ver todos los servicios' : 'View all services';
 const within =
   Astro.url.pathname === links.services ||

@@ -34,6 +34,8 @@
 		@www host www.cuycoders.com
 		redir @www https://cuycoders.com{uri} 301
 		redir / /es/ 301
+		redir /es/servicios/servicios-tecnologicos* /es/servicios/integraciones-y-soporte/ 301
+		redir /en/services/technical-services* /en/services/integrations-and-support/ 301
 
 		handle /health {
 			header Cache-Control "no-store"

@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- One material set for every object: porcelain faces, metal sides, graphite screens, orange light. -->
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2=".63" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".62" stop-color="#fffcf9"/>
+      <stop offset="1" stop-color="#f3ebe6"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#857e7b"/>
+      <stop offset=".1" stop-color="#e3dedb"/>
+      <stop offset=".36" stop-color="#fff"/>
+      <stop offset=".65" stop-color="#cfc9c6"/>
+      <stop offset=".85" stop-color="#948d8a"/>
+      <stop offset="1" stop-color="#c8c2bf"/>
+    </linearGradient>
+    <linearGradient id="graphite" x2=".3" y2="1">
+      <stop stop-color="#4d4649"/>
+      <stop offset="1" stop-color="#211d1f"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".24" y2="1">
+      <stop stop-color="#ffb572"/>
+      <stop offset=".6" stop-color="#fb8a3c"/>
+      <stop offset="1" stop-color="#e2641f"/>
+    </linearGradient>
+    <linearGradient id="soft" x2="0" y2="1">
+      <stop stop-color="#ffd9b9"/>
+      <stop offset="1" stop-color="#ffbe8c"/>
+    </linearGradient>
+    <linearGradient id="screen" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".5" stop-color="#fff1e4"/>
+      <stop offset="1" stop-color="#ffb67c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1">
+      <stop stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffd9b9" stop-opacity=".72"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#4a2f22" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#4a2f22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fb8a3c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fb8a3c" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="window">
+      <rect x="24" y="34" width="148" height="99" rx="14" fill="url(#silver)" stroke="#837976"/>
+      <rect x="28" y="29" width="148" height="99" rx="14" fill="url(#shell)" stroke="#827976" stroke-width="1.4"/>
+      <path d="M29 49h146" stroke="#e8ddd6"/>
+      <circle cx="41" cy="39" r="3" fill="#ee7327"/>
+      <circle cx="50" cy="39" r="3" fill="#ffb572"/>
+      <circle cx="59" cy="39" r="3" fill="#ffd9b9"/>
+      <rect x="77" y="36" width="56" height="6" rx="3" fill="#f0e7e1"/>
+    </g>
+    <g id="stack">
+      <path d="M37 49v10q0 4 6 6l48 18q9 3 18 0l48-18q6-2 6-6V49Z" fill="url(#silver)" stroke="#827976" stroke-width="1.2"/>
+      <path d="M38 54q0 3 6 5l47 18q9 3 18 0l47-18q6-2 6-5" fill="none" stroke="#ffbe8c" stroke-width="4"/>
+      <path d="M91 25q9-3 18 0l48 18q12 5 0 10l-48 18q-9 3-18 0L43 53q-12-5 0-10Z" fill="url(#shell)" stroke="#827976" stroke-width="1.3"/>
+    </g>
+    <g id="disk">
+      <path d="M36 50v20a51 17 0 0 0 102 0V50Z" fill="url(#silver)" stroke="#827976" stroke-width="1.2"/>
+      <path d="M37 60v6a50 17 0 0 0 100 0v-6a50 17 0 0 1-100 0Z" fill="url(#soft)"/>
+      <ellipse cx="87" cy="50" rx="51" ry="17" fill="url(#shell)" stroke="#827976" stroke-width="1.3"/>
+    </g>
+    <g id="rack">
+      <path d="M37 49v15q0 4 6 6l48 18q9 3 18 0l48-18q6-2 6-6V49Z" fill="url(#silver)" stroke="#5d5552" stroke-width="1.2"/>
+      <path d="M38 63q0 3 6 5l47 18q9 3 18 0l47-18q6-2 6-5" fill="none" stroke="#fb8a3c" stroke-width="2.6"/>
+      <path d="M91 25q9-3 18 0l48 18q12 5 0 10l-48 18q-9 3-18 0L43 53q-12-5 0-10Z" fill="url(#shell)" stroke="#5d5552" stroke-width="1.3"/>
+      <g transform="matrix(1 .375 0 1 46 57.500)">
+        <rect width="42" height="8.500" rx="4.250" fill="url(#graphite)"/>
+        <g fill="#ff9a4d">
+          <circle cx="6" cy="4.250" r="1.500"/>
+          <circle cx="11" cy="4.250" r="1.500"/>
+          <circle cx="16" cy="4.250" r="1.500"/>
+          <path d="M21 2h1.800v4.500H21zm3.500 0h1.800v4.500h-1.800zm3.500 0h1.800v4.500H28zm3.500 0h1.800v4.500h-1.800z"/>
+        </g>
+      </g>
+      <path d="M115 74.500v7.500m5-9.400v7.500m5-9.400v7.500m5-9.400v7.500m5-9.300v7.500m5-9.400v7.500m5-9.400v7.500m5-9.400v7.500" stroke="#423b3d" stroke-width="2.200" stroke-linecap="round"/>
+    </g>
+    <g id="tile">
+      <rect x="-3" y="4" width="68" height="57" rx="13" fill="url(#silver)" stroke="#837976"/>
+      <rect width="68" height="57" rx="13" fill="url(#shell)" stroke="#827976" stroke-width="1.3"/>
+    </g>
+    <g id="shield">
+      <path d="M-3 4 26 14v22c0 20-13 33-29 40-16-7-29-20-29-40V14Z" fill="url(#silver)" stroke="#837976"/>
+      <path d="M0 0 29 10v22c0 20-13 33-29 40-16-7-29-20-29-40V10Z" fill="url(#orange)" stroke="#b9541c" stroke-width="1.2"/>
+      <path d="M-12 34l9 10 16-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="lens">
+      <path d="M15 15 34 34" stroke="#211d1f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M19 19 34 34" stroke="#fb8a3c" stroke-width="7" stroke-linecap="round"/>
+      <circle r="22" fill="url(#glass)" stroke="url(#silver)" stroke-width="6"/>
+      <circle r="25" fill="none" stroke="#827976" stroke-width="1.2"/>
+      <circle r="19" fill="none" stroke="#827976" stroke-width=".9"/>
+      <path d="M-12-5a13 13 0 0 1 9-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="check">
+      <circle r="8" fill="url(#orange)"/>
+      <path d="M-3.500 0l2.500 3 4.500-5.500" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <symbol id="web" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="134" rx="80" ry="12" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <use href="#window"/>
+      <path d="M45 67h41m-41 11h29" stroke="#4d4649" stroke-width="6" stroke-linecap="round"/>
+      <rect x="42" y="94" width="32" height="13" rx="6.500" fill="url(#orange)"/>
+      <g fill="url(#soft)">
+        <rect x="99" y="89" width="9" height="18" rx="3"/>
+        <rect x="113" y="74" width="9" height="33" rx="3"/>
+        <rect x="127" y="82" width="9" height="25" rx="3"/>
+        <rect x="141" y="61" width="9" height="46" rx="3" fill="url(#orange)"/>
+      </g>
+      <path d="M138 93l9 31 7-10 12-3Z" fill="url(#shell)" stroke="#4d4649" stroke-width="2.500" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="mobile" viewBox="0 0 200 160">
+    <ellipse cx="96" cy="146" rx="54" ry="9" fill="url(#shadow)"/>
+    <g transform="rotate(9 100 80)">
+      <rect x="60" y="15" width="71" height="130" rx="17" fill="url(#silver)" stroke="#797270"/>
+      <rect x="66" y="12" width="71" height="130" rx="17" fill="url(#graphite)"/>
+      <rect x="69.500" y="15.500" width="64" height="123" rx="13.500" fill="url(#screen)"/>
+      <rect x="91" y="20" width="21" height="6" rx="3" fill="#211d1f"/>
+      <path d="M88 40h27" stroke="#4d4649" stroke-width="5.500" stroke-linecap="round"/>
+      <path d="M92 50h19" stroke="#b7a79d" stroke-width="3.500" stroke-linecap="round"/>
+      <rect x="76" y="59" width="51" height="15" rx="7.500" fill="url(#orange)"/>
+      <rect x="76" y="78" width="51" height="15" rx="7.500" fill="#ffffffd9"/>
+      <rect x="76" y="97" width="51" height="15" rx="7.500" fill="#ffffffd9"/>
+      <path d="M85 66.500h20m-20 19h20m-20 19h20" stroke="#4d4649" stroke-width="3.400" stroke-linecap="round"/>
+      <circle cx="118" cy="66.500" r="4" fill="#fff"/>
+      <g fill="#fff" stroke="#d8b9a2">
+        <circle cx="118" cy="85.500" r="3.500"/>
+        <circle cx="118" cy="104.500" r="3.500"/>
+      </g>
+      <rect x="80" y="118" width="43" height="13" rx="6.500" fill="url(#graphite)"/>
+      <path d="M94 124.500h15" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="systems" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="134" rx="73" ry="14" fill="url(#shadow)"/>
+    <use href="#stack" y="50"/>
+    <use href="#stack" y="25"/>
+    <use href="#stack"/>
+    <g transform="matrix(1 .38 -1 .38 100 48)" fill="#ffbe8c">
+      <rect x="-16" y="-16" width="14" height="14" rx="3" fill="url(#orange)"/>
+      <rect x="2" y="-16" width="14" height="14" rx="3"/>
+      <rect x="-16" y="2" width="14" height="14" rx="3"/>
+      <rect x="2" y="2" width="14" height="14" rx="3"/>
+    </g>
+  </symbol>
+
+  <symbol id="support" viewBox="0 0 200 160">
+    <ellipse cx="103" cy="134" rx="76" ry="13" fill="url(#shadow)"/>
+    <use href="#disk" y="41"/>
+    <use href="#disk" y="17"/>
+    <use href="#disk" y="-7"/>
+    <g transform="translate(104 72) rotate(-6 34 28)">
+      <use href="#tile"/>
+      <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 26a14.500 14.500 0 0 1 26-6m1-9v10H37" stroke="#4d4649"/>
+        <path d="M48 32a14.500 14.500 0 0 1-26 6m-1 9V37h10" stroke="#f07a2c"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="launch" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="143" rx="76" ry="12" fill="url(#shadow)"/>
+    <use href="#stack" y="66"/>
+    <ellipse cx="100" cy="114" rx="50" ry="17" fill="url(#glow)"/>
+    <g transform="translate(29 -2) scale(.72) rotate(-6 100 80)">
+      <use href="#window"/>
+      <path d="M45 66h50m-50 12h32" stroke="#4d4649" stroke-width="6.500" stroke-linecap="round"/>
+      <rect x="42" y="96" width="36" height="15" rx="7.500" fill="url(#orange)"/>
+      <rect x="112" y="61" width="48" height="50" rx="8" fill="url(#soft)"/>
+      <path d="M113 100l14-16 12 12 8-8 12 12v3q0 7-7 7h-32q-7 0-7-7Z" fill="url(#orange)"/>
+    </g>
+    <circle cx="148" cy="30" r="18" fill="url(#silver)" stroke="#837976"/>
+    <circle cx="150.500" cy="27.500" r="18" fill="url(#orange)" stroke="#b9541c" stroke-width="1.100"/>
+    <path d="M150.500 36.500v-17m-7.500 7 7.500-7.500 7.500 7.500" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="hosting" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="137" rx="74" ry="14" fill="url(#shadow)"/>
+    <use href="#rack" y="49"/>
+    <use href="#rack" y="18"/>
+    <use href="#rack" y="-13"/>
+  </symbol>
+
+  <symbol id="tracking" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="125" rx="86" ry="15" fill="url(#shadow)"/>
+    <use href="#stack" transform="translate(-24 27) scale(1.240)"/>
+    <g transform="matrix(1 .38 -1 .38 100 86.500)">
+      <path d="M-35-35h19v19h-19zm23 0h19v19h-19zm23 0h19v19h-19zm-46 23h19v19h-19zm23 0h19v19h-19zm23 0h19v19h-19zm-46 23h19v19h-19zm23 0h19v19h-19zm23 0h19v19h-19z" fill="#fde6d3"/>
+      <path d="M-14 31V9H9v-23h20" fill="none" stroke="url(#orange)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <ellipse cx="55" cy="93" rx="8" ry="5" fill="#fff" stroke="#ee7327" stroke-width="3"/>
+    <g stroke="#827976" stroke-width="1.100" stroke-linejoin="round">
+      <path d="M86 72l14-6 14 6v14l-14 6-14-6Z" fill="url(#silver)"/>
+      <path d="M86 72l14 6v14l-14-6Z" fill="#f3ebe6"/>
+      <path d="M86 72l14-6 14 6-14 6Z" fill="url(#shell)"/>
+      <path d="M93 69l14 6v5" fill="none" stroke="#fb8a3c" stroke-width="3.400"/>
+    </g>
+    <g transform="translate(143 92)">
+      <ellipse rx="10" ry="4" fill="url(#shadow)"/>
+      <path d="M-3 1C-8-12-21-19-21-34a18 18 0 1 1 36 0C15-19 2-12-3 1Z" fill="url(#silver)" stroke="#837976"/>
+      <path d="M0 0C-5-13-18-20-18-35a18 18 0 1 1 36 0C18-20 5-13 0 0Z" fill="url(#orange)" stroke="#b9541c" stroke-width="1.100"/>
+      <circle cy="-35" r="7.500" fill="url(#shell)"/>
+    </g>
+  </symbol>
+
+  <symbol id="team" viewBox="0 0 200 160">
+    <ellipse cx="96" cy="142" rx="88" ry="11" fill="url(#shadow)"/>
+    <g transform="rotate(-4 100 80)">
+      <rect x="30" y="29" width="130" height="92" rx="11" fill="url(#silver)" stroke="#797270"/>
+      <rect x="34" y="25" width="130" height="92" rx="11" fill="url(#graphite)"/>
+      <rect x="39" y="30" width="120" height="82" rx="7" fill="url(#screen)"/>
+      <g stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M51 46h22m22 0h16M61 58h30M61 70h12m34 0h12M51 82h18" stroke="#4d4649"/>
+        <path d="M84 46h1M102 58h22M84 70h12M80 82h26" stroke="#ee7327"/>
+      </g>
+      <path d="M19 119h158l9 11q3 8-7 8H17q-10 0-7-8Z" fill="url(#silver)" stroke="#797270"/>
+      <path d="M21 117h155l8 9q2 5-6 5H18q-8 0-5-5Z" fill="url(#shell)" stroke="#827976" stroke-width="1.200"/>
+      <path d="M80 118h36q0 5-5 5H85q-5 0-5-5Z" fill="#dcd2cc"/>
+    </g>
+    <g transform="translate(125 62) scale(.9) rotate(5 34 28)">
+      <use href="#tile"/>
+      <use href="#check" x="17" y="19"/>
+      <use href="#check" x="17" y="39"/>
+      <path d="M31 19h25m-25 20h16" stroke="#4d4649" stroke-width="4.200" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(12 12)">
+      <path d="M10 5h38q10 0 10 10v14q0 10-10 10H28L15 50V39h-5Q0 39 0 29V15Q0 5 10 5Z" transform="translate(-3 3)" fill="url(#silver)" stroke="#837976"/>
+      <path d="M10 5h38q10 0 10 10v14q0 10-10 10H28L15 50V39h-5Q0 39 0 29V15Q0 5 10 5Z" fill="url(#orange)" stroke="#b9541c" stroke-width="1.100"/>
+      <path d="M14 17h30M14 27h19" stroke="#fff" stroke-width="4.200" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="price" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="136" rx="80" ry="12" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <use href="#window"/>
+      <path d="M45 67h46m-46 11h30" stroke="#4d4649" stroke-width="6" stroke-linecap="round"/>
+      <rect x="42" y="94" width="32" height="13" rx="6.500" fill="url(#orange)"/>
+      <rect x="104" y="60" width="54" height="50" rx="8" fill="url(#soft)"/>
+    </g>
+    <g transform="rotate(14 139 101)" stroke-linejoin="round">
+      <path d="M101 105l24-27h42q8 0 8 8v38q0 8-8 8h-42Z" fill="url(#silver)" stroke="#837976"/>
+      <path d="M104 102l24-27h42q8 0 8 8v38q0 8-8 8h-42Z" fill="url(#orange)" stroke="#b9541c" stroke-width="1.200"/>
+      <circle cx="120" cy="102" r="4.500" fill="#fff"/>
+      <path d="M162 92c-6-6-20-4-20 3s20 5 20 14c0 8-14 10-21 3m11-28v36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="security" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="136" rx="80" ry="12" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <use href="#window"/>
+      <g stroke-width="6" stroke-linecap="round">
+        <path d="M45 66h22m16 0h28M55 80h34M45 94h14m16 0h22" stroke="#4d4649"/>
+        <path d="M45 108h34" stroke="#ffbe8c"/>
+      </g>
+    </g>
+    <use href="#shield" x="144" y="62"/>
+  </symbol>
+
+  <symbol id="privacy" viewBox="0 0 200 160">
+    <ellipse cx="96" cy="143" rx="62" ry="10" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)" stroke-linejoin="round">
+      <path d="M57 22h52l28 28v82q0 9-9 9H57q-9 0-9-9V31q0-9 9-9Z" fill="url(#silver)" stroke="#837976"/>
+      <path d="M61 18h52l28 28v82q0 9-9 9H61q-9 0-9-9V27q0-9 9-9Z" fill="url(#shell)" stroke="#827976" stroke-width="1.300"/>
+      <path d="M113 18v20q0 8 8 8h20Z" fill="url(#soft)" stroke="#827976" stroke-width="1.200"/>
+      <circle cx="82" cy="46" r="9" fill="url(#orange)"/>
+      <path d="M65 73a17 14 0 0 1 34 0Z" fill="url(#orange)"/>
+      <path d="M67 90h50m-50 13h34m-34 13h24" stroke="#4d4649" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(118 74)">
+      <path d="M11 28V17a16 16 0 0 1 32 0v11" fill="none" stroke="#6d6562" stroke-width="10"/>
+      <path d="M11 28V17a16 16 0 0 1 32 0v11" fill="none" stroke="#e6e0dc" stroke-width="7"/>
+      <rect x="-3" y="29" width="54" height="43" rx="11" fill="url(#silver)" stroke="#837976"/>
+      <rect y="26" width="54" height="43" rx="11" fill="url(#orange)" stroke="#b9541c" stroke-width="1.200"/>
+      <path d="M27 44v10" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="search" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="136" rx="80" ry="12" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <use href="#window"/>
+      <rect x="42" y="58" width="104" height="17" rx="8.500" fill="#fff" stroke="#ffbe8c" stroke-width="2.200"/>
+      <path d="M52 66.500h38" stroke="#4d4649" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M45 88h44m-44 24h38" stroke="#4d4649" stroke-width="5" stroke-linecap="round"/>
+      <path d="M45 98h60" stroke="#ffbe8c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <use href="#lens" x="138" y="92"/>
+  </symbol>
+
+  <symbol id="checklist" viewBox="0 0 200 160">
+    <ellipse cx="96" cy="145" rx="62" ry="9" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <rect x="47" y="25" width="92" height="117" rx="13" fill="url(#silver)" stroke="#837976"/>
+      <rect x="52" y="21" width="92" height="117" rx="13" fill="url(#shell)" stroke="#827976" stroke-width="1.300"/>
+      <rect x="78" y="13" width="40" height="17" rx="7" fill="url(#orange)" stroke="#b9541c" stroke-width="1.100"/>
+      <use href="#check" x="71" y="54"/>
+      <use href="#check" x="71" y="82"/>
+      <circle cx="71" cy="110" r="7.300" fill="#fff" stroke="#ffbe8c" stroke-width="2.500"/>
+      <path d="M88 50h39M88 78h30M88 106h36" stroke="#4d4649" stroke-width="5" stroke-linecap="round"/>
+      <path d="M88 60h24M88 88h34M88 116h18" stroke="#ffd0a8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <use href="#lens" x="143" y="94"/>
+  </symbol>
+
+  <symbol id="ai" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="142" rx="68" ry="11" fill="url(#shadow)"/>
+    <g transform="rotate(-6 100 80)">
+      <path d="M74 12v16m17-16v16m17-16v16m17-16v16M74 132v14m17-14v14m17-14v14m17-14v14M32 54h16m-16 17h16m-16 17h16m-16 17h16m104-51h14m-14 17h14m-14 17h14m-14 17h14" stroke="#827976" stroke-width="7" stroke-linecap="round"/>
+      <path d="M74 12v16m17-16v16m17-16v16m17-16v16M74 132v14m17-14v14m17-14v14m17-14v14M32 54h16m-16 17h16m-16 17h16m-16 17h16m104-51h14m-14 17h14m-14 17h14m-14 17h14" stroke="#eae3df" stroke-width="4.600" stroke-linecap="round"/>
+      <rect x="42" y="27" width="108" height="108" rx="20" fill="url(#silver)" stroke="#837976"/>
+      <rect x="47" y="23" width="108" height="108" rx="20" fill="url(#shell)" stroke="#827976" stroke-width="1.300"/>
+      <rect x="65" y="41" width="72" height="72" rx="15" fill="url(#graphite)"/>
+      <path d="M98 53q3 21 24 24-21 3-24 24-3-21-24-24 21-3 24-24Z" fill="url(#orange)"/>
+      <path d="M121 52v11m-5.500-5.500h11" stroke="#ffd9b9" stroke-width="2.800" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>

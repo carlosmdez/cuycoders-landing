@@ -155,9 +155,9 @@ for (const locale of ['es', 'en']) {
   const contact = pages.get(es ? '/es/contacto/' : '/en/contact/');
   const plans = pages.get(es ? '/es/alojamiento/' : '/en/managed-hosting/');
   const services = pages.get(es ? '/es/servicios/' : '/en/services/');
-  for (const id of ['web', 'mobile', 'systems', 'tech']) {
+  for (const id of ['web', 'mobile', 'systems', 'support']) {
     assert.ok(contact.includes(`data-id="${id}"`));
-    assert.ok(services.includes(`class="category ${id}"`));
+    assert.ok(services.includes(`class="category ${id}`));
   }
   assert.match(contact, /action="https:\/\/formserve.io\/f\/rvcKqtYUGPA"/);
   assert.match(contact, /method="POST"/);

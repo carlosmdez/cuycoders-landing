@@ -1,6 +1,6 @@
 ---
 import Breadcrumb from './Breadcrumb.astro';
-import LaunchArt from './LaunchArt.astro';
+import Art from './Art.astro';
 import Steps from './Steps.astro';
 import Plans from './Plans.astro';
 import Faq from './Faq.astro';
@@ -38,8 +38,8 @@ const contact = links.contact + '?service=launch';
         </a>
       </div>
     </div>
-    <div class="art">
-      <LaunchArt />
+    <div class="art art-surface">
+      <Art id="launch" />
     </div>
   </header>
 </div>
@@ -140,8 +140,9 @@ const contact = links.contact + '?service=launch';
   .art {
     padding: 28px;
     border-radius: 28px;
-    background: var(--light), var(--tint-lilac);
-    box-shadow: var(--edge);
+  }
+  .art :global(svg) {
+    width: 86%;
   }
   .checks {
     background: var(--tint-sand);

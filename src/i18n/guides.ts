@@ -1,50 +1,14 @@
 import type { Category } from './catalog';
 import type { Locale } from './content';
 
-/** A reader's situation, with the option that fits: an item of the catalog or another service. */
-interface Situation {
-  when: string;
-  why: string;
-  pick: number | Category;
-}
 interface Guide {
-  situations: Situation[];
   /** What we settle with the client before quoting. */
   before: [string, string][];
   faq: [string, string][];
-  /** Related articles, by translation key. */
-  reading: string[];
 }
 
 const es: Record<Category, Guide> = {
   web: {
-    situations: [
-      {
-        when: 'Quieres presentar lo esencial en una sola página',
-        why: 'Qué ofreces, a quién atiendes y cómo contactarte, a la vista desde el inicio.',
-        pick: 0,
-      },
-      {
-        when: 'Quieres que conozcan tu trabajo y tu negocio',
-        why: 'Quién eres, qué ofreces, qué has hecho y cómo contactarte, cada cosa en su lugar.',
-        pick: 1,
-      },
-      {
-        when: 'Publicas artículos o cambias precios con frecuencia',
-        why: 'Actualizas el contenido sin depender de un desarrollador.',
-        pick: 2,
-      },
-      {
-        when: 'Tu empresa tiene varias áreas',
-        why: 'Cada área tiene su sección y sus mensajes llegan a la persona correcta.',
-        pick: 3,
-      },
-      {
-        when: 'Ya tienes un sitio, pero cuesta usarlo en el celular',
-        why: 'Conservamos lo que funciona y reorganizamos lo demás.',
-        pick: 4,
-      },
-    ],
     before: [
       [
         'Tu objetivo',
@@ -73,36 +37,8 @@ const es: Record<Category, Guide> = {
         'Sí. Si todavía no los tienes, te orientamos para elegirlos. El dominio queda a tu nombre y ambos se pagan aparte.',
       ],
     ],
-    reading: ['website-cost', 'google-ai-search', 'privacy-notice'],
   },
   mobile: {
-    situations: [
-      {
-        when: 'Tienes una idea y quieres probarla con usuarios',
-        why: 'Empiezas con la función principal en una plataforma y decides lo siguiente con lo que aprendas.',
-        pick: 0,
-      },
-      {
-        when: 'Ya tienes un sistema y quieres llevarlo al celular',
-        why: 'La app se conecta al servicio que ya usas, sin desarrollarlo de nuevo.',
-        pick: 1,
-      },
-      {
-        when: 'Tus clientes usan tanto iPhone como Android',
-        why: 'Ambas versiones comparten el código, así que la mayoría de los cambios se hace una sola vez.',
-        pick: 2,
-      },
-      {
-        when: 'Tu equipo administrará usuarios, pedidos o contenido',
-        why: 'Además de la app, tienes un panel web para trabajar desde la computadora.',
-        pick: 3,
-      },
-      {
-        when: 'Solo quieres mostrar información',
-        why: 'Quizá no necesitas una app. Un sitio se abre desde un enlace, no se instala y cuesta menos.',
-        pick: 'web',
-      },
-    ],
     before: [
       [
         'La tarea principal',
@@ -120,6 +56,10 @@ const es: Record<Category, Guide> = {
     ],
     faq: [
       [
+        '¿Necesito una app o basta con un sitio web?',
+        'Si solo quieres mostrar información, un sitio se abre desde un enlace, no se instala y cuesta menos. Una app conviene cuando tus clientes la usarán con frecuencia o necesitas funciones del teléfono.',
+      ],
+      [
         '¿Cuánto cuestan las cuentas de las tiendas?',
         'Apple cobra 99 dólares al año y Google Play un registro único de 25 dólares. Las cuentas quedan a tu nombre.',
       ],
@@ -128,36 +68,8 @@ const es: Record<Category, Guide> = {
         'No siempre. Si la mayoría de tus clientes usa un solo sistema, puedes empezar por ese y agregar el otro después.',
       ],
     ],
-    reading: ['app-stores', 'understand-business', 'privacy-notice'],
   },
   systems: {
-    situations: [
-      {
-        when: 'Un proceso depende de hojas de cálculo y mensajes',
-        why: 'Tu equipo registra todo en el mismo lugar y cada persona ve lo que le corresponde.',
-        pick: 0,
-      },
-      {
-        when: 'Tus clientes escriben para preguntar cómo va su trámite',
-        why: 'Entran a su cuenta, consultan el estado y descargan sus documentos.',
-        pick: 1,
-      },
-      {
-        when: 'Se pierden ventas porque nadie da seguimiento',
-        why: 'Cada cliente tiene un responsable, un historial y una siguiente tarea.',
-        pick: 2,
-      },
-      {
-        when: 'Quieres vender tu herramienta a otras empresas',
-        why: 'Cada empresa tiene su espacio separado, sus usuarios y su plan.',
-        pick: 3,
-      },
-      {
-        when: 'Compras, inventario y operación no coinciden',
-        why: 'Los módulos comparten la misma información y se entregan por etapas.',
-        pick: 4,
-      },
-    ],
     before: [
       [
         'El proceso actual',
@@ -183,36 +95,8 @@ const es: Record<Category, Guide> = {
         'Definimos qué puede ver y hacer cada persona. Los respaldos y su frecuencia se acuerdan en el alcance del proyecto.',
       ],
     ],
-    reading: ['custom-software', 'understand-business', 'purposeful-ai'],
   },
-  tech: {
-    situations: [
-      {
-        when: 'Capturas los mismos datos en dos sistemas',
-        why: 'Los conectamos para que la información pase de uno a otro.',
-        pick: 0,
-      },
-      {
-        when: 'Otra app o empresa necesita consultar tu información',
-        why: 'Recibe acceso solo a los datos que autorices, con documentación para usarlos.',
-        pick: 1,
-      },
-      {
-        when: 'Tienes las pantallas de tu app, pero falta lo que hay detrás',
-        why: 'Desarrollamos la parte que guarda los datos, aplica las reglas y controla los accesos.',
-        pick: 2,
-      },
-      {
-        when: 'Vas a cambiar de sistema y necesitas conservar tus registros',
-        why: 'Relacionamos los campos, trasladamos los datos y comprobamos el resultado.',
-        pick: 3,
-      },
-      {
-        when: 'Tu app funciona, pero nadie le da mantenimiento',
-        why: 'Tienes horas cada mes para diagnosticar y corregir errores.',
-        pick: 6,
-      },
-    ],
+  support: {
     before: [
       ['Los accesos', 'Quién tiene el código, las cuentas y la documentación.'],
       ['El estado actual', 'Qué funciona, qué falla y desde cuándo.'],
@@ -232,39 +116,11 @@ const es: Record<Category, Guide> = {
         'Sí. Acordamos quién hace cada parte, cómo se entregan los cambios y quién aprueba cada publicación.',
       ],
     ],
-    reading: ['ai-app-security', 'launch-ai-app', 'purposeful-ai'],
   },
 };
 
 const en: Record<Category, Guide> = {
   web: {
-    situations: [
-      {
-        when: 'You want the essentials on a single page',
-        why: 'What you offer, who you help and how to reach you, visible from the start.',
-        pick: 0,
-      },
-      {
-        when: 'You want people to know your work and your business',
-        why: 'Who you are, what you offer, what you’ve done and how to reach you, each in its place.',
-        pick: 1,
-      },
-      {
-        when: 'You publish articles or change prices often',
-        why: 'You update the content without relying on a developer.',
-        pick: 2,
-      },
-      {
-        when: 'Your company has several departments',
-        why: 'Each one has its own section, and messages reach the right person.',
-        pick: 3,
-      },
-      {
-        when: 'You have a site, but it’s hard to use on a phone',
-        why: 'We keep what works and reorganize the rest.',
-        pick: 4,
-      },
-    ],
     before: [
       ['Your goal', 'What you want visitors to do: call, write, book or buy.'],
       ['The content', 'Which copy and photos you have and which are missing.'],
@@ -284,36 +140,8 @@ const en: Record<Category, Guide> = {
         'Yes. If you don’t have them yet, we help you choose. The domain stays in your name and both are paid separately.',
       ],
     ],
-    reading: ['website-cost', 'google-ai-search', 'privacy-notice'],
   },
   mobile: {
-    situations: [
-      {
-        when: 'You have an idea and want to test it with users',
-        why: 'You start with the main feature on one platform and use what you learn to decide the next step.',
-        pick: 0,
-      },
-      {
-        when: 'You already have a system and want it on phones',
-        why: 'The app connects to the service you already use, without rebuilding it.',
-        pick: 1,
-      },
-      {
-        when: 'Your customers use both iPhone and Android',
-        why: 'Both versions share their code, so most changes are made once.',
-        pick: 2,
-      },
-      {
-        when: 'Your team will manage users, orders or content',
-        why: 'Besides the app, you get a web dashboard to work from a computer.',
-        pick: 3,
-      },
-      {
-        when: 'You only want to show information',
-        why: 'You may not need an app. A website opens from a link, needs no install and costs less.',
-        pick: 'web',
-      },
-    ],
     before: [
       [
         'The main task',
@@ -331,6 +159,10 @@ const en: Record<Category, Guide> = {
     ],
     faq: [
       [
+        'Do I need an app or is a website enough?',
+        'If you only want to show information, a website opens from a link, needs no install and costs less. An app makes sense when customers will use it often or you need phone features.',
+      ],
+      [
         'How much do store accounts cost?',
         'Apple charges 99 US dollars a year and Google Play a one-time 25 dollar registration. The accounts stay in your name.',
       ],
@@ -339,36 +171,8 @@ const en: Record<Category, Guide> = {
         'Not always. If most of your customers use one system, you can start there and add the other later.',
       ],
     ],
-    reading: ['app-stores', 'understand-business', 'privacy-notice'],
   },
   systems: {
-    situations: [
-      {
-        when: 'A process depends on spreadsheets and messages',
-        why: 'Your team records everything in one place and each person sees what concerns them.',
-        pick: 0,
-      },
-      {
-        when: 'Customers write to ask how their request is going',
-        why: 'They sign in, check the status and download their documents.',
-        pick: 1,
-      },
-      {
-        when: 'Sales are lost because nobody follows up',
-        why: 'Every customer has an owner, a history and a next task.',
-        pick: 2,
-      },
-      {
-        when: 'You want to sell your tool to other companies',
-        why: 'Each company has a separate workspace, its users and its plan.',
-        pick: 3,
-      },
-      {
-        when: 'Purchasing, inventory and operations don’t match',
-        why: 'The modules share the same information and are delivered in phases.',
-        pick: 4,
-      },
-    ],
     before: [
       [
         'The current process',
@@ -391,36 +195,8 @@ const en: Record<Category, Guide> = {
         'We define what each person can see and do. Backups and their frequency are agreed in the project scope.',
       ],
     ],
-    reading: ['custom-software', 'understand-business', 'purposeful-ai'],
   },
-  tech: {
-    situations: [
-      {
-        when: 'You enter the same data in two systems',
-        why: 'We connect them so information moves from one to the other.',
-        pick: 0,
-      },
-      {
-        when: 'Another app or company needs to read your data',
-        why: 'They get access only to what you authorize, with documentation to use it.',
-        pick: 1,
-      },
-      {
-        when: 'You have your app’s screens but not what’s behind them',
-        why: 'We build the part that stores data, applies the rules and controls access.',
-        pick: 2,
-      },
-      {
-        when: 'You’re changing systems and must keep your records',
-        why: 'We match the fields, move the data and check the result.',
-        pick: 3,
-      },
-      {
-        when: 'Your app works, but nobody maintains it',
-        why: 'You get hours each month to diagnose and fix problems.',
-        pick: 6,
-      },
-    ],
+  support: {
     before: [
       ['Access', 'Who has the code, the accounts and the documentation.'],
       ['The current state', 'What works, what fails and since when.'],
@@ -437,7 +213,6 @@ const en: Record<Category, Guide> = {
         'Yes. We agree on who does what, how changes are delivered and who approves each release.',
       ],
     ],
-    reading: ['ai-app-security', 'launch-ai-app', 'purposeful-ai'],
   },
 };
 

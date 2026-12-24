@@ -13,8 +13,8 @@ const limits = es
         'Son los datos que tu app envía a quienes la usan. Si cada visita descarga 2 MB, 20 GB alcanzan para unas 10,000 visitas al mes.',
       ],
       [
-        'Horas para ajustes',
-        'Es tiempo de nuestro equipo para corregir un error, cambiar un texto o modificar una pantalla de tu app. Las funciones nuevas se cotizan aparte.',
+        'Ajustes en tu app',
+        'Corregimos un error, cambiamos un texto o modificamos una pantalla existente. Acordamos contigo el alcance mensual antes de contratar. Las funciones nuevas se cotizan aparte.',
       ],
     ]
   : [
@@ -27,8 +27,8 @@ const limits = es
         'The data your app sends to the people using it. If each visit downloads 2 MB, 20 GB covers about 10,000 visits a month.',
       ],
       [
-        'Hours for app changes',
-        'Time from our team to fix a bug, edit copy or change a screen in your app. New features are quoted separately.',
+        'Changes to your app',
+        'We fix a bug, edit copy or change an existing screen. We agree on the monthly scope with you before you sign up. New features are quoted separately.',
       ],
     ];
 const heads = es
@@ -59,7 +59,7 @@ const rows = es
       [
         'Cambios en tu app',
         'Contratas a alguien',
-        '1 hora al mes en Plus y 3 en Pro',
+        'Ajustes incluidos desde el plan Plus',
       ],
       [
         'Costo',
@@ -92,7 +92,7 @@ const rows = es
       [
         'Changes to your app',
         'You hire someone',
-        '1 hour a month on Plus and 3 on Pro',
+        'Changes included from the Plus plan up',
       ],
       [
         'Cost',
@@ -109,7 +109,7 @@ const rows = es
 
 <section class="wrap limits" aria-labelledby="limits-title">
   <h2 id="limits-title">
-    {es ? 'Qué significa cada límite' : 'What each limit means'}
+    {es ? 'Qué cubre tu plan' : 'What your plan covers'}
   </h2>
   <dl>
     {limits.map(([name, text]) => (

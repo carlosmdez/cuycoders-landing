@@ -23,7 +23,7 @@ const { locale, plans, action, service } = Astro.props;
 const es = locale === 'es';
 ---
 
-<div class:list={['plans pastel-cards', { three: plans.length === 3 }]}>
+<div class:list={['plans', { three: plans.length === 3 }]}>
   {plans.map((plan) => (
     <article>
       <h3>{plan.name}</h3>
@@ -98,8 +98,18 @@ const es = locale === 'es';
     gap: 0;
     padding: 28px 24px 24px;
     border-radius: var(--radius-panel);
-    background: var(--light), var(--tint);
+    background: var(--light), var(--tier, #f9c79f);
     box-shadow: var(--edge), var(--lift);
+  }
+  /* One hue that deepens with each plan. */
+  article:nth-child(1) {
+    --tier: #fbf0e6;
+  }
+  article:nth-child(2) {
+    --tier: #fce4d2;
+  }
+  article:nth-child(3) {
+    --tier: #fbd6b8;
   }
   h3 {
     font-size: 25px;

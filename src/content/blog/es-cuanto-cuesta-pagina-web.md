@@ -31,7 +31,7 @@ La gráfica llega hasta $200,000. Las apps complejas superan esa cifra.
 | Página informativa         | $9,900              | 1 a 2 semanas  |
 | Sitio de hasta 5 páginas   | $16,900             | 2 a 4 semanas  |
 | Sitio que puedes editar    | $29,000             | 4 a 6 semanas  |
-| Primera versión de una app | $79,000             | 6 a 10 semanas |
+| Primera versión de una app | $79,000             | Según alcance  |
 
 Estos precios incluyen impuestos. Puedes ver [qué incluye cada opción](/es/servicios/paginas-web/).
 
@@ -53,7 +53,7 @@ Parecen pequeños frente al costo inicial, pero se repiten. Solicita que aparezc
 | Dominio       | Cada año           | Que esté registrado a tu nombre |
 | Alojamiento   | Cada mes o año     | Respaldos y límites             |
 | Correos       | Cada mes o año     | Cuántas cuentas incluye         |
-| Mantenimiento | Cada mes, opcional | Cuántas horas de cambios cubre  |
+| Mantenimiento | Cada mes, opcional | Qué cambios y revisiones cubre  |
 
 > Pide el total del primer año y el de la renovación por separado. Si te ofrecen alojamiento gratis, pregunta cuánto pagarás a partir del mes 13.
 

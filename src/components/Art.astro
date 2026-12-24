@@ -1,0 +1,24 @@
+---
+import sprites from '../assets/art.svg?url';
+/** Every illustration on the site comes from this sprite, so they share materials and light. */
+export type ArtId =
+  | 'web'
+  | 'mobile'
+  | 'systems'
+  | 'support'
+  | 'launch'
+  | 'hosting'
+  | 'tracking'
+  | 'team'
+  | 'price'
+  | 'security'
+  | 'privacy'
+  | 'search'
+  | 'checklist'
+  | 'ai';
+const { id } = Astro.props as { id: ArtId };
+---
+
+<svg viewBox="0 0 200 160" aria-hidden="true">
+  <use href={`${sprites}#${id}`} />
+</svg>

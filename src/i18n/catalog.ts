@@ -14,7 +14,7 @@ export function routes(locale: Locale) {
   };
 }
 
-export const categories = ['web', 'mobile', 'systems', 'tech'] as const;
+export const categories = ['web', 'mobile', 'systems', 'support'] as const;
 export type Category = (typeof categories)[number];
 export const money = (amount: number) => '$' + amount.toLocaleString('en-US');
 
@@ -131,29 +131,22 @@ export function catalog(locale: Locale) {
           79000,
           'Primera versión (MVP)',
           'First release (MVP)',
-          'Un flujo principal en una plataforma para validar la idea con usuarios reales.',
-          'One core workflow on a single platform to test your idea with real users.',
-        ),
-        item(
-          98000,
-          'Android o iOS',
-          'Android or iOS',
-          'Diseño personalizado para una plataforma y conexión a un servicio existente.',
-          'A custom interface on one platform connected to an existing service.',
+          'La función principal de tu app, en Android o iOS, para validar la idea con usuarios reales.',
+          'Your app’s core feature on Android or iOS, to test the idea with real users.',
         ),
         item(
           135000,
-          'Android e iOS',
-          'Android and iOS',
-          'Una base de código compartida con pruebas en ambos sistemas.',
-          'One shared codebase tested on both platforms.',
+          'App para Android e iOS',
+          'App for Android and iOS',
+          'Una app completa que llega a todos tus clientes, sin importar qué teléfono usen.',
+          'A complete app that reaches every customer, whichever phone they use.',
         ),
         item(
           195000,
-          'Aplicación con administración',
-          'App with administration',
-          'Aplicación, servidor de datos y panel web para administrar usuarios y contenido.',
-          'A mobile app, backend and web dashboard for user and content management.',
+          'App con panel de administración',
+          'App with admin dashboard',
+          'Tus clientes usan la app y tu equipo administra pedidos, usuarios y contenido desde la computadora.',
+          'Customers use the app while your team manages orders, users and content from a computer.',
         ),
       ],
       faq: [
@@ -201,39 +194,46 @@ export function catalog(locale: Locale) {
       ),
       items: [
         item(
-          48000,
+          58000,
           'Aplicación web',
           'Web application',
           'Un proceso principal con acceso de usuarios, base de datos y un panel sencillo.',
           'One workflow with user sign-in, a database and a basic dashboard.',
         ),
         item(
-          58000,
+          68000,
           'Portal de clientes',
           'Customer portal',
           'Acceso privado para consultar el estado de solicitudes o documentos.',
           'Private access to documents or request status.',
         ),
         item(
-          95000,
+          110000,
           'Gestión empresarial y CRM',
           'Business management and CRM',
           'Seguimiento de clientes, tareas por responsable y reportes para tu equipo.',
           'Track customer relationships, assign tasks and report on team activity.',
         ),
         item(
-          165000,
+          185000,
           'Plataforma por suscripción (SaaS)',
           'Subscription platform (SaaS)',
           'Espacios separados por cliente, usuarios y administración de planes.',
           'Separate customer workspaces, user accounts and plan management.',
         ),
         item(
-          260000,
+          290000,
           'Gestión de recursos (ERP)',
           'Resource planning (ERP)',
           'Módulos conectados para compras, inventario y operación, con entregas por etapas.',
           'Connected purchasing, inventory and operations modules, delivered in phases.',
+        ),
+        item(
+          38000,
+          'Backend y API a medida',
+          'Custom backend and API',
+          'La parte que guarda tus datos, aplica las reglas de tu negocio y se conecta con tu app o con otras empresas.',
+          'The part that stores your data, applies your business rules and connects to your app or to other companies.',
         ),
       ],
       faq: [
@@ -256,79 +256,50 @@ export function catalog(locale: Locale) {
         ],
       ],
     },
-    tech: {
-      slug: tr('servicios-tecnologicos', 'technical-services'),
-      name: tr('Servicios tecnológicos', 'Technical services'),
+    support: {
+      slug: tr('integraciones-y-soporte', 'integrations-and-support'),
+      name: tr('Integraciones y soporte', 'Integrations and support'),
       hint: tr(
-        'Backend, integraciones y soporte',
-        'Backend, integrations and support',
+        'Conexión, migración y mantenimiento',
+        'Connection, migration and maintenance',
       ),
       title: tr(
-        'Backend, integraciones y mantenimiento de software',
-        'Backend development, integrations and maintenance',
+        'Integraciones, migración de datos y soporte de software',
+        'Integrations, data migration and software support',
       ),
       goal: tr(
-        'Necesito mejorar un sistema existente',
-        'I need help with an existing system',
+        'Ya tengo un sistema y necesito mejorarlo',
+        'I already have a system and need to improve it',
       ),
       summary: tr(
-        'Conecta tu tienda con tu facturación, migra tus datos o contrata mantenimiento para un sistema que ya tienes.',
-        'Connect your store to your invoicing, migrate your data or get maintenance for a system you already have.',
+        'Haz que tus herramientas compartan información y mantén al día el sitio o sistema que ya usas, aunque lo haya desarrollado otro equipo.',
+        'Get your tools to share information and keep your current site or system up to date, even if another team built it.',
       ),
       advice: tr(
-        'Si dos sistemas ya ofrecen una forma de intercambiar datos, suele bastar con una integración. Cuando hay que crear las reglas, permisos y almacenamiento, conviene cotizar un backend propio.',
-        'If two tools already support data exchange, an integration may be enough. When you need custom rules, permissions and storage, consider a dedicated backend.',
+        'Indícanos qué herramientas usas y qué le quita tiempo a tu equipo. Revisamos si basta con conectarlas, si conviene trasladar tus datos o si tu sistema necesita mantenimiento.',
+        'Tell us which tools you use and what costs your team time. We check whether connecting them is enough, whether to move your data or whether your system needs maintenance.',
       ),
       items: [
         item(
-          14000,
-          'Integraciones',
-          'Integrations',
-          'Conexión de dos herramientas mediante una interfaz existente y documentada.',
-          'Connect two tools using an existing documented interface.',
-        ),
-        item(
-          32000,
-          'Desarrollo de API REST',
-          'REST API development',
-          'Una interfaz documentada para consultar y actualizar datos desde otras aplicaciones.',
-          'A documented interface for reading and updating records from other apps.',
-        ),
-        item(
-          48000,
-          'Backend a medida',
-          'Custom backend',
-          'Reglas de negocio, acceso a datos y permisos para tu aplicación.',
-          'Business logic, data access and permissions for your app.',
+          18000,
+          'Integración entre sistemas',
+          'System integration',
+          'Tu tienda, tu facturación y tu inventario comparten los datos sin que tu equipo los capture dos veces.',
+          'Your store, invoicing and inventory share data, so your team never enters it twice.',
         ),
         item(
           18000,
           'Migración de datos',
           'Data migration',
-          'Mapeo, traslado y comprobación de registros entre dos bases de datos.',
-          'Map, move and verify records across two databases.',
-        ),
-        item(
-          7500,
-          'Despliegue de aplicaciones',
-          'Application deployment',
-          'Configuración y publicación de una aplicación existente, incluidas las creadas con IA.',
-          'Setup and deployment of an existing app, including apps built with AI.',
+          'Cambia de sistema y conserva tu información, comprobada antes y después del traslado.',
+          'Change systems and keep your information, checked before and after the move.',
         ),
         item(
           1900,
-          'Mantenimiento web',
-          'Website maintenance',
-          'Revisión mensual, actualizaciones y hasta 1 hora de ajustes en tu sitio.',
-          'A monthly review, updates and up to 1 hour of changes to your website.',
-          true,
-        ),
-        item(
-          3900,
-          'Soporte de aplicaciones',
-          'Application support',
-          'Diagnóstico, correcciones y pruebas, con hasta 3 horas de trabajo al mes.',
-          'Diagnosis, fixes and testing, with up to 3 hours of work per month.',
+          'Mantenimiento y soporte',
+          'Maintenance and support',
+          'Un plan mensual definido según tu sitio o sistema, para mantenerlo actualizado y atender sus fallas.',
+          'A monthly plan shaped around your site or system, to keep it updated and handle its faults.',
           true,
         ),
       ],
@@ -345,12 +316,22 @@ export function catalog(locale: Locale) {
         ],
         [
           tr(
+            '¿Cómo se define mi plan de mantenimiento?',
+            'How is my maintenance plan defined?',
+          ),
+          tr(
+            'Revisamos tu sitio o sistema, qué tan importante es para tu operación y qué cambios sueles necesitar. Con eso te proponemos un plan con su alcance y su costo mensual.',
+            'We look at your site or system, how much your operation depends on it and the changes you usually need. Then we propose a plan with its scope and monthly cost.',
+          ),
+        ],
+        [
+          tr(
             '¿Qué diferencia hay entre mantenimiento y alojamiento?',
             'How does maintenance differ from hosting?',
           ),
           tr(
-            'Nuestros planes de alojamiento cubren la administración del servidor e incluyen horas para ajustes en tu aplicación desde el plan Plus. El mantenimiento por separado es adecuado si tu proyecto está en otro servidor. Las funciones nuevas se cotizan aparte.',
-            'Our hosting plans look after the server and include hours for app changes from the Plus plan up. Standalone maintenance suits projects hosted elsewhere. New features are quoted separately.',
+            'El alojamiento mantiene tu aplicación en línea y cubre la administración del servidor. El mantenimiento cuida el sitio o sistema en sí, aunque se encuentre en otro servidor. Las funciones nuevas se cotizan aparte.',
+            'Hosting keeps your app online and covers server management. Maintenance looks after the site or system itself, even if it runs on another server. New features are quoted separately.',
           ),
         ],
       ],
@@ -363,6 +344,48 @@ export function catalog(locale: Locale) {
   }));
 }
 export type Service = ReturnType<typeof catalog>[number];
+
+/** Services grouped by what the client brings: an idea, or something already running. */
+export function serviceGroups(locale: Locale) {
+  const es = locale === 'es';
+  const links = routes(locale);
+  const entries = catalog(locale).map(({ id, name, href, hint }) => ({
+    id,
+    label: name,
+    href,
+    hint,
+  }));
+  return [
+    {
+      title: es ? 'Para empezar desde cero' : 'To start from scratch',
+      items: entries.filter(({ id }) => id !== 'support'),
+    },
+    {
+      title: es ? 'Para lo que ya tienes' : 'For what you already have',
+      items: [
+        {
+          id: 'launch',
+          label: es
+            ? 'Publicar una app creada con IA'
+            : 'Launch an AI-built app',
+          href: links.launch,
+          hint: es
+            ? 'Revisión, dominio y base de datos'
+            : 'Review, domain and database',
+        },
+        ...entries.filter(({ id }) => id === 'support'),
+        {
+          id: 'hosting',
+          label: es ? 'Alojamiento' : 'Hosting',
+          href: links.hosting,
+          hint: es
+            ? 'Servidor con mantenimiento incluido'
+            : 'Server with maintenance included',
+        },
+      ],
+    },
+  ];
+}
 
 export function navigation(locale: Locale) {
   const links = routes(locale);

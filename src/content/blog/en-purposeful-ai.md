@@ -52,4 +52,4 @@ Thirty cases don’t guarantee the result with thousands, but they soon show whe
 4. Who reviews the errors?
 5. What will you do if the provider changes the model or the price?
 
-If you have a task in mind, [tell us how it’s done today](/en/contact/). We can also [connect AI to a system you already use](/en/services/technical-services/).
+If you have a task in mind, [tell us how it’s done today](/en/contact/). We can also [connect AI to a system you already use](/en/services/integrations-and-support/).
