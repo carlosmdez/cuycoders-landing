@@ -176,7 +176,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-6, 36, 13, 0.7, 0.35, ink);
   }
 
-  function website(t = 0, report = false) {
+  function website(t = 0) {
     ctx.translate(56, 46);
     ctx.rotate(-0.065 + 0.018 * Math.sin(t * 1.5));
     box(-47, -30, 92, 64, 5, rim());
@@ -190,74 +190,17 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-9, -28, 18, 1, 0.5, '#e69f72');
     for (let i = 0; i < 3; i++) box(33, -28.6 + i * 1.2, 6, 0.48, 0.24, ink);
     ctx.textAlign = 'left';
-    text(
-      report ? (es ? 'REPORTE' : 'REPORT') : 'CUY CODERS',
-      -38,
-      -13,
-      2.4,
-      700,
-      '#ab470e',
-    );
-    const title = report
-      ? es
-        ? ['Ventas', 'semanales']
-        : ['Weekly', 'sales']
-      : es
-        ? ['Tu negocio', 'en línea.']
-        : ['Your business', 'online.'];
+    text(es ? 'REPORTE' : 'REPORT', -38, -13, 2.4, 700, '#ab470e');
+    const title = es ? ['Ventas', 'semanales'] : ['Weekly', 'sales'];
     text(title[0], -38, -4, 5.4, 700);
     text(title[1], -38, 2, 5.4, 700);
-    const subtitle = report
-      ? es
-        ? 'Últimos 7 días'
-        : 'Last 7 days'
-      : es
-        ? 'Diseño y desarrollo'
-        : 'Design & development';
+    const subtitle = es ? 'Últimos 7 días' : 'Last 7 days';
     text(subtitle, -38, 9, 3.1, 450, '#5e575b');
     box(-38, 14, 23, 7, 3.5, orange);
     ctx.textAlign = 'center';
     text(es ? 'Ver más' : 'Explore', -26.5, 18.6, 3, 650);
-    if (report) {
-      ctx.translate(4, 17);
-      dashboard(t);
-      return;
-    }
-    // A tilted torus of dots turns inside the page, with warm depth shading.
-    ctx.translate(22, 4);
-    const angle = 0.85 + 0.22 * Math.sin(1.45 * t),
-      ca = Math.cos(angle),
-      sa = Math.sin(angle);
-    function project(a: number, b: number) {
-      const r = 12 + 4.7 * Math.cos(b),
-        x = r * Math.cos(a),
-        y = r * Math.sin(a),
-        z = 4.7 * Math.sin(b);
-      return { x, y: y * ca - z * sa, z: y * sa + z * ca };
-    }
-    ctx.rotate(-0.55 + t * 0.34);
-    const colors = [
-      '#ffb66080',
-      '#ff9c50ad',
-      '#ff8335cf',
-      orange,
-      '#e95008',
-      '#c83c00',
-    ];
-    const layers = colors.map(() => new Path2D());
-    for (let i = 0; i < 80; i++) {
-      for (let j = 0; j < 22; j++) {
-        const p = project((i * tau) / 80 + t * 0.25, (j * tau) / 22 + t * 0.65);
-        const layer = Math.floor(((p.z + 17) / 34) * colors.length);
-        const r = 0.16 + layer * 0.042;
-        layers[layer].moveTo(p.x + r, p.y);
-        layers[layer].arc(p.x, p.y, r, 0, tau);
-      }
-    }
-    layers.forEach((path, i) => {
-      ctx.fillStyle = colors[i];
-      ctx.fill(path);
-    });
+    ctx.translate(4, 17);
+    dashboard(t);
   }
   function dashboard(t: number) {
     const bars = [6, 12, 9, 16, 12, 18, 23];
@@ -302,38 +245,122 @@ export function devices(ctx: CanvasRenderingContext2D) {
   }
 
   function servers(t = 0) {
-    ctx.translate(56, 41);
+    const yaw = 0.57 + 0.105 * Math.sin((t * tau) / 6);
+    const cos = Math.cos(yaw),
+      sin = Math.sin(yaw);
+    const tilt = 0.36,
+      height = 12,
+      radius = 5;
+    const gap = 19.8 + 1.1 * Math.sin((t * tau) / 3);
+    // Orthographic projection of a rounded 56 × 42 chassis. Sweep the visible
+    // rim downwards to make a continuous curved wall between the two faces.
+    const corner = 23 * cos - 16 * sin;
+    const extent = 23 * cos + 16 * sin + radius;
+    const wall: [number, number][] = [];
+    for (const [x, z, start, end] of [
+      [-23, 16, Math.PI - yaw, Math.PI / 2],
+      [23, 16, Math.PI / 2, 0],
+      [23, -16, 0, -yaw],
+    ]) {
+      for (let j = 0; j <= 16; j++) {
+        const a = start + ((end - start) * j) / 16;
+        const u = x + radius * Math.cos(a),
+          v = z + radius * Math.sin(a);
+        wall.push([cos * u - sin * v, (sin * u + cos * v) * tilt]);
+      }
+    }
+    const body = new Path2D();
+    for (const [x, y] of wall) body.lineTo(x, y);
+    for (const [x, y] of wall.reverse()) body.lineTo(x, y + height);
+    body.closePath();
+    const metal = ctx.createLinearGradient(-extent, 0, extent, 0);
+    const stops: [number, string][] = [
+      [-extent, '#686363'],
+      [-extent + 1, '#d3ceca'],
+      [-extent + 3, '#fffdfa'],
+      [corner - 5, '#ebe8e4'],
+      [corner - 1, '#ffffff'],
+      [corner + 1, '#d0cbc7'],
+      [corner + 4, '#96928f'],
+      [extent - 2, '#cbc7c3'],
+      [extent, '#77716e'],
+    ];
+    for (const [x, color] of stops)
+      metal.addColorStop((x + extent) / (2 * extent), color);
+    ctx.translate(56, 40);
     for (let i = 1; i >= -1; i--) {
       ctx.save();
-      ctx.translate(0, i * (20 + 1.6 * Math.sin(t * 2)));
-      ctx.beginPath();
-      ctx.moveTo(-35, 0);
-      ctx.lineTo(0, 13);
-      ctx.lineTo(35, 0);
-      ctx.lineTo(0, -13);
-      ctx.closePath();
-      ctx.fillStyle = porcelain;
-      ctx.fill();
-      line(ink, 0.55);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.transform(side, -13 / 35, 0, 1, 0, 13);
-        box(0, 0, 35, 11, 0.85, side === 1 ? '#e6e2e0' : '#fcfbfa');
-        line(ink, 0.48);
-        if (side === 1) {
-          for (let j = 0; j < 14; j++) box(4 + j * 2, 3, 0.8, 5, 0.4, ink);
-        } else {
-          box(4, 4, 15, 2, 1, ink);
-          box(4, 4, 10 + 4 * Math.sin(t * 3 + i), 2, 1, orange);
-          for (let j = 0; j < 3; j++)
-            beacon(
-              23 + j * 3.7,
-              5,
-              Math.sin(t * 5 + j + i) > 0 ? orange : apricot,
-            );
-        }
-        ctx.restore();
+      ctx.translate(0, i * gap);
+      ctx.fillStyle = metal;
+      ctx.fill(body);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 0.42;
+      ctx.stroke(body);
+
+      // Inset glass status strip and illuminated power switch on the front.
+      ctx.save();
+      ctx.transform(cos, sin * tilt, 0, 1, -21 * sin, 21 * cos * tilt);
+      box(-22, 2.35, 35, 7.5, 3.75, '#ffffff');
+      const inset = ctx.createLinearGradient(0, 2, 0, 10);
+      inset.addColorStop(0, '#08070a');
+      inset.addColorStop(0.55, '#302e31');
+      inset.addColorStop(1, '#514c49');
+      box(-22, 2, 35, 7.4, 3.7, inset);
+      box(-19, 2.55, 28, 0.25, 0.12, '#ffffff52');
+      for (let j = 0; j < 3; j++) {
+        const x = -17.8 + j * 3.5;
+        disc(x, 5.7, 0.91, '#100e10');
+        if (Math.sin(4 * t + i * 2 - j * 1.3) > -0.48) {
+          disc(x, 5.7, 0.7, orange);
+          disc(x - 0.12, 5.54, 0.34, '#ffe1ac');
+        } else disc(x, 5.7, 0.66, '#6d4730');
       }
+      for (let j = 0; j < 10; j++) {
+        const active = j < 6 + 3 * Math.sin(2 * t + i);
+        box(-6 + j * 1.73, 4.27, 1, 2.86, 0.45, active ? apricot : '#151417');
+      }
+      disc(18.4, 5.8, 2.66, '#fff');
+      disc(18.4, 5.53, 2.55, '#706c69');
+      disc(18.4, 5.65, 2.15, '#e7e4e1');
+      ctx.beginPath();
+      ctx.arc(18.4, 5.8, 1.17, -0.84, Math.PI + 0.84);
+      ctx.moveTo(18.4, 4.24);
+      ctx.lineTo(18.4, 5.65);
+      line(ink, 0.42);
+      ctx.restore();
+
+      ctx.save();
+      ctx.transform(sin, -cos * tilt, 0, 1, 28 * cos, 28 * sin * tilt);
+      for (let j = 0; j < 14; j++) {
+        box(-14 + j * 2.1, 3.25, 1.03, 6, 0.51, '#ffffff9c');
+        box(-14 + j * 2.1, 2.83, 1.03, 6, 0.51, ink);
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.transform(cos, sin * tilt, -sin, cos * tilt, 0, 0);
+      const top = ctx.createLinearGradient(-20, -20, 18, 22);
+      top.addColorStop(0, '#e4dfdb');
+      top.addColorStop(0.42, porcelain);
+      top.addColorStop(1, '#f1eeeb');
+      box(-28, -21, 56, 42, radius, top);
+      line('#4a4645', 0.46);
+      box(-27.4, -20.4, 54.8, 40.8, radius - 0.5, 'transparent');
+      line(porcelain, 0.42);
+      if (i === -1) {
+        // A shallow stack emblem etched into the upper lid.
+        for (let j = -1; j <= 1; j++) {
+          box(-5.5, j * 3 - 1, 11, 2.4, 1.2, porcelain);
+          box(-5.5, j * 3 - 1.4, 11, 2.4, 1.2, j === -1 ? orange : '#bbb6b2');
+        }
+      } else {
+        ctx.clip();
+        const shadow = ctx.createRadialGradient(0, 0, 8, 0, 0, 31);
+        shadow.addColorStop(0, '#221b18a6');
+        shadow.addColorStop(1, '#38281f00');
+        disc(0, 0, 31, shadow);
+      }
+      ctx.restore();
       ctx.restore();
     }
   }
