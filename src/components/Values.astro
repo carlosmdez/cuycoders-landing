@@ -43,7 +43,7 @@ const values = [
     {values.map(({ id, title, text }) => (
       <li>
         <div class="art">
-          <ProjectIcon name={id} size={72} />
+          <ProjectIcon name={id} />
         </div>
         <h3>{title}</h3>
         <p>{text}</p>
@@ -65,7 +65,12 @@ const values = [
     list-style: none;
   }
   .art {
-    display: flex;
+    display: grid;
+    place-items: center;
+    padding-block: 10px;
+    background:
+      radial-gradient(ellipse at 50% 65%, #ffdec0, transparent 72%), #fff6ee;
+    border-radius: var(--radius-panel);
   }
   h3 {
     margin-top: 16px;
@@ -98,7 +103,7 @@ const values = [
     .art {
       grid-row: span 2;
       align-self: start;
-      justify-content: center;
+      padding: 5px;
     }
     h3 {
       margin-top: 0;

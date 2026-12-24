@@ -1,81 +1,154 @@
 ---
 interface Props {
-  name:
-    'quote' | 'preview' | 'support' | 'speed' | 'tech' | 'security' | 'code';
-  size?: number;
+  name: 'speed' | 'tech' | 'security' | 'code';
 }
-const { name, size = 64 } = Astro.props;
+const { name } = Astro.props;
+const id = (part: string) => 'project-' + name + '-' + part;
+const paint = (part: string) => 'url(#' + id(part) + ')';
+const shapes = {
+  speed: 'M9 78a51 51 0 0 1 102 0q0 8-8 8H17q-8 0-8-8Z',
+  tech: 'M52 9a40 40 0 1 1 0 80 40 40 0 1 1 0-80Z',
+  security:
+    'M55 9q5-2 10 0l32 12q5 2 5 8v22q0 34-37 53-5 3-10 0Q18 85 18 51V29q0-6 5-8Z',
+  code: 'M10 43Q10 33 20 33h80q10 0 10 10v45q0 10-10 10H20Q10 98 10 88Z',
+};
 ---
 
 <svg
-  width={size}
-  height={size}
-  viewBox="0 0 48 48"
-  fill="white"
-  stroke="var(--accent-hover)"
-  stroke-width="2.25"
+  viewBox="0 0 120 120"
+  width="128"
+  height="128"
+  aria-hidden="true"
   stroke-linecap="round"
   stroke-linejoin="round"
-  aria-hidden="true"
 >
-  <circle cx="24" cy="24" r="23" stroke="none" fill="var(--tint-peach)" />
-  {name === 'quote' && (
-    <>
-      <path d="M12 7h18l6 6v28l-6-3-6 3-6-3-6 3Z" />
-      <path d="M18 14h7m-7 6h12" />
-      <circle cx="32" cy="31" r="9" fill="var(--cuy)" />
-      <path d="M28 31l3 3 5-6" fill="none" />
-    </>
-  )}
-  {name === 'preview' && (
-    <>
-      <rect x="6" y="10" width="36" height="27" rx="5" />
-      <path d="M6 18h36M12 14h1m4 0h1M12 24h8m-8 6h5" />
-      <path fill="var(--cuy)" d="M25 23l17 7-7 3-3 9Z" />
-    </>
-  )}
-  {name === 'support' && (
-    <>
-      <path d="M9 27v-6a15 15 0 0 1 30 0v8q0 11-15 11" fill="none" />
-      <rect x="5" y="20" width="10" height="14" rx="4" />
-      <rect x="33" y="20" width="10" height="14" rx="4" />
-      <rect x="19" y="37" width="10" height="6" rx="3" fill="var(--cuy)" />
-      <path d="M18 25h3l3-7 3 11 2-4h2" fill="none" stroke="var(--accent)" />
-    </>
-  )}
-  {name === 'speed' && (
-    <>
-      <path d="M7 35a19 19 0 1 1 34 0Z" />
-      <path
-        d="M11 27a13 13 0 0 1 26 0"
-        stroke="var(--cuy)"
-        stroke-width="4"
+  <defs>
+    <linearGradient id={id('glass')} x2=".7" y2="1">
+      <stop stop-color="#62595e" />
+      <stop offset=".5" stop-color="#352f33" />
+      <stop offset="1" stop-color="#171416" />
+    </linearGradient>
+    <linearGradient id={id('metal')} x2=".12" y2="1">
+      <stop stop-color="#3e383b" />
+      <stop offset=".24" stop-color="#d9ccca" />
+      <stop offset=".43" stop-color="#94878b" />
+      <stop offset=".76" stop-color="#423b40" />
+      <stop offset=".92" stop-color="#82787a" />
+      <stop offset="1" stop-color="#342e32" />
+    </linearGradient>
+    <linearGradient id={id('orange')} x2=".3" y2="1">
+      <stop stop-color="#ffd5a5" />
+      <stop offset=".42" stop-color="#ffab5e" />
+      <stop offset="1" stop-color="#ff822a" />
+    </linearGradient>
+    <path id={id('body')} d={shapes[name]} />
+  </defs>
+  <g transform="translate(8 -1) skewX(-4) scale(.96 1)">
+    {name === 'tech' && (
+      <g transform="rotate(-43 78 76)">
+        <rect x="68" y="68" width="20" height="48" rx="10" fill="#ac4b16" />
+        <rect
+          x="71"
+          y="68"
+          width="17"
+          height="46"
+          rx="8.5"
+          fill={paint('orange')}
+        />
+        <path d="M74 88v16" stroke="#ffe3c2" stroke-width="2" />
+      </g>
+    )}
+    {name === 'code' && (
+      <>
+        <path
+          d="M5 66V28q0-10 10-10h26l12 10h41q10 0 10 10v28Z"
+          fill={paint('metal')}
+        />
+        <rect
+          x="22"
+          y="16"
+          width="76"
+          height="52"
+          rx="7"
+          fill={paint('orange')}
+          transform="rotate(-7 60 42)"
+        />
+        <rect x="28" y="24" width="74" height="48" rx="6" fill="#fff1e1" />
+      </>
+    )}
+    <use
+      href={'#' + id('body')}
+      x="-5"
+      y="3"
+      stroke={paint('metal')}
+      stroke-width="4"
+      fill={paint('metal')}
+    />
+    <use
+      href={'#' + id('body')}
+      fill={paint('glass')}
+      stroke="#151216"
+      stroke-width="3.2"
+    />
+    <use
+      href={'#' + id('body')}
+      fill="none"
+      stroke="#ffffff45"
+      stroke-width=".8"
+    />
+    {name === 'speed' && (
+      <>
+        <path
+          d="M21 73a39 39 0 0 1 78 0"
+          stroke="#686064"
+          stroke-width="9"
+          fill="none"
+        />
+        <path
+          d="M21 73a39 39 0 0 1 63-30.74"
+          stroke={paint('orange')}
+          stroke-width="9"
+          fill="none"
+        />
+        <path d="M55 67 88 48 65 75Z" fill="#fff3e5" />
+        <circle cx="60" cy="71" r="9" fill="#171416" />
+        <circle cx="60" cy="71" r="6" fill={paint('orange')} />
+      </>
+    )}
+    {name === 'security' && (
+      <>
+        <path d="M60 15 96 29v21q0 30-36 49" fill="#ffffff09" />
+        <path
+          d="M41 53 55 67 81 39"
+          stroke="#160e0a"
+          stroke-width="12"
+          fill="none"
+          transform="translate(-1 3)"
+        />
+        <path
+          d="M41 53 55 67 81 39"
+          stroke={paint('orange')}
+          stroke-width="11"
+          fill="none"
+        />
+      </>
+    )}
+    {(name === 'code' || name === 'tech') && (
+      <g
+        transform={name === 'tech' ? 'translate(52 49)' : 'translate(60 65)'}
         fill="none"
-      />
-      <path d="M21 28l13-10-7 14Z" fill="var(--cuy)" />
-      <circle cx="24" cy="31" r="4" />
-    </>
-  )}
-  {name === 'tech' && (
-    <>
-      <path d="M16 6v36m8-36v36m8-36v36M6 16h36M6 32h36M6 24h36" />
-      <rect x="11" y="11" width="26" height="26" rx="5" />
-      <path d="M24 15q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="var(--cuy)" />
-    </>
-  )}
-  {name === 'security' && (
-    <>
-      <path d="M24 5 40 11v11q0 13-16 21Q8 35 8 22V11Z" />
-      <path d="M19 22v-4a5 5 0 1 1 10 0v4" />
-      <rect x="16" y="21" width="16" height="12" rx="3" fill="var(--cuy)" />
-      <path d="M24 26v2" />
-    </>
-  )}
-  {name === 'code' && (
-    <>
-      <path d="M6 34V13q0-4 4-4h10l5 5h13q4 0 4 4v16Z" fill="var(--cuy)" />
-      <rect x="5" y="18" width="38" height="21" rx="4" />
-      <path d="M17 25l-4 4 4 4m14-8 4 4-4 4m-5-10-4 12" fill="none" />
-    </>
-  )}
+        stroke-width="6"
+      >
+        <path d="M-15-10-26 0l11 10M15-10 26 0 15 10" stroke="#fff3e6" />
+        <path d="M5-16-5 16" stroke={paint('orange')} />
+      </g>
+    )}
+  </g>
 </svg>
+<style>
+  svg {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 9px 7px #50270829);
+  }
+</style>
