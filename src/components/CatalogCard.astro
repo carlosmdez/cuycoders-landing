@@ -1,19 +1,21 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import type { Category } from '../i18n/catalog';
+import Art, { type ArtId } from './Art.astro';
 interface Props {
-  variant: Category;
+  id: ArtId;
   title: string;
   href: string;
-  heading: 'h2' | 'h3';
+  heading: 'h3' | 'h4';
   action: string;
+  /** Artwork beside the text instead of above it. */
+  wide?: boolean;
 }
-const { variant, title, href, heading: Heading, action } = Astro.props;
+const { id, title, href, heading: Heading, action, wide } = Astro.props;
 ---
 
-<a class:list={['category', variant]} href={href}>
-  <div class="art">
-    <slot name="art" />
+<a class:list={['category', id, { wide }]} href={href}>
+  <div class="art art-surface">
+    <Art id={id} />
   </div>
   <div class="copy">
     <Heading>{title}</Heading>
@@ -26,90 +28,100 @@ const { variant, title, href, heading: Heading, action } = Astro.props;
   </div>
 </a>
 <style>
-  .category,
-  .copy > span {
-    display: flex;
-    align-items: center;
-  }
   .category {
-    gap: 24px;
-    --panel: var(--panel-peach);
-    --tile: var(--tint-peach);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: 100%;
   }
-  .mobile {
-    --panel: var(--panel-sky);
-    --tile: var(--tint-sky);
-  }
-  .systems {
-    --panel: var(--panel-lilac);
-    --tile: var(--tint-lilac);
-  }
-  .tech {
-    --panel: var(--panel-sage);
-    --tile: var(--tint-sage);
+  .wide {
+    flex-direction: row;
+    gap: 26px;
   }
   .art {
-    width: 35%;
     flex: none;
-    border-radius: 16px;
-    background: var(--light), var(--tile);
-    box-shadow: var(--edge);
-    display: grid;
-    place-items: center;
-    min-height: 164px;
+    border-radius: var(--radius-panel);
+    aspect-ratio: 1.45;
+  }
+  .wide .art {
+    width: 42%;
+    aspect-ratio: auto;
+    min-height: 190px;
   }
   .art :global(svg) {
-    width: 92%;
+    width: 80%;
     transition: transform 0.35s var(--ease-out);
+  }
+  .wide .art :global(svg) {
+    width: 90%;
   }
   .category:hover .art :global(svg) {
     transform: translateY(-4px) scale(1.04);
   }
-  .category :is(h2, h3) {
-    font-size: clamp(22px, 2vw, 28px);
+  .copy {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  .wide .copy {
+    padding-block: 10px;
+  }
+  .category :is(h3, h4) {
+    font-size: clamp(21px, 2vw, 26px);
   }
   .category p {
-    margin: 9px 0 14px;
+    margin: 9px 0 16px;
     line-height: 1.5;
     text-wrap: pretty;
   }
   .copy > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
     color: var(--accent-hover);
     font-size: 15px;
     font-weight: 600;
-    gap: 8px;
   }
-  @media (max-width: 970px) {
-    .category {
+  @media (max-width: 1050px) {
+    .wide {
       flex-direction: column;
-      align-items: stretch;
-      gap: 16px;
+      gap: 18px;
     }
-    .art {
+    .wide .art {
       width: 100%;
+      min-height: 0;
+      aspect-ratio: 1.45;
     }
-    .art :global(svg) {
-      width: 192px;
+    .wide .art :global(svg) {
+      width: 80%;
     }
   }
-  @media (max-width: 690px) {
-    .category {
+  @media (max-width: 760px) {
+    .category,
+    .wide {
       flex-direction: row;
       align-items: center;
+      height: auto;
       gap: 16px;
     }
+    .art,
+    .wide .art {
+      width: 34%;
+      aspect-ratio: 0.95;
+      border-radius: 16px;
+    }
+    .art :global(svg),
+    .wide .art :global(svg) {
+      width: 98%;
+    }
     .category p {
-      font-size: 14px;
+      margin-block: 6px 10px;
+      font-size: 15px;
     }
-    .art {
-      width: 31%;
-      min-height: 120px;
-    }
-    .art :global(svg) {
-      width: 100%;
-    }
-    .copy {
-      min-width: 0;
+    .wide .copy {
+      padding-block: 0;
     }
   }
 </style>

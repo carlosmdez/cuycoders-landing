@@ -39,8 +39,8 @@ export function launch(locale: Locale) {
             'A report of issues ranked by urgency',
           ),
           tr(
-            'Presupuesto cerrado para publicarla',
-            'A fixed quote to launch it',
+            'Presupuesto por escrito para publicarla',
+            'A written quote to launch it',
           ),
           tr(
             'Se descuenta si publicas con nosotros',
@@ -58,7 +58,6 @@ export function launch(locale: Locale) {
           'Your app online, with your domain and its own database.',
         ),
         features: [
-          tr('Plazo estimado: 1 a 2 semanas', 'Estimated time: 1 to 2 weeks'),
           tr('Incluye la Revisión', 'Review included'),
           tr(
             'Servidor y base de datos configurados',
@@ -81,7 +80,6 @@ export function launch(locale: Locale) {
           'For apps that take payments, store customer data or run your operations.',
         ),
         features: [
-          tr('Plazo estimado: 2 a 4 semanas', 'Estimated time: 2 to 4 weeks'),
           tr('Incluye la Publicación', 'Launch included'),
           tr('Corrección de permisos y accesos', 'Permission and access fixes'),
           tr(

@@ -39,6 +39,21 @@ try {
   const slash = await fetch(`${base}/en`, { redirect: 'manual' });
   assert.equal(slash.status, 308);
   assert.equal(slash.headers.get('location'), '/en/');
+  for (const [from, to] of [
+    [
+      '/es/servicios/servicios-tecnologicos/',
+      '/es/servicios/integraciones-y-soporte/',
+    ],
+    [
+      '/en/services/technical-services/',
+      '/en/services/integrations-and-support/',
+    ],
+  ]) {
+    const moved = await fetch(base + from, { redirect: 'manual' });
+    assert.equal(moved.status, 301, from);
+    assert.equal(moved.headers.get('location'), to);
+    assert.equal((await fetch(base + to)).status, 200, to);
+  }
   for (const path of [
     '/es/',
     '/en/',

@@ -1,0 +1,282 @@
+---
+import parts from '../../assets/art.svg?no-inline';
+export type Service =
+  | 'web'
+  | 'mobile'
+  | 'systems'
+  | 'support'
+  | 'hosting'
+  | 'tracking'
+  | 'subscription'
+  | 'reservation';
+const { id } = Astro.props as { id: Service };
+const routes = [
+  'M100 48V61Q100 74 86 74H45Q34 74 34 86V105',
+  'M100 48V105',
+  'M100 48V61Q100 74 114 74H155Q166 74 166 86V105',
+];
+---
+
+{id === 'web' && (
+  <g transform="rotate(-3.5 100 80)">
+    <use href={`${parts}#browser`} />
+    <path d="M35 67h52" stroke="#d8976b" stroke-width="7" />
+    <path d="M35 80h39m-39 9h47" stroke="#f4d5bd" stroke-width="4" />
+    <rect x="32" y="101" width="35" height="12" rx="6" fill="var(--orange)" />
+    <path d="M44 107h11m-3-3 3 3-3 3" stroke="white" stroke-width="1.4" />
+    <path d="M111 117V83a27 27 0 0 1 54 0v34Z" fill="#ffdfc5" />
+    <circle class="sunrise" cx="143" cy="77" r="10" fill="#ff883c" />
+    <path d="M111 91q17-7 54 16v10h-54Z" fill="#ffbd88" />
+    <path d="M111 112q31-22 54-20v25h-54Z" fill="#f9995a" />
+  </g>
+)}
+{id === 'mobile' && (
+  <g transform="rotate(6 100 80)">
+    <use href={`${parts}#phone`} />
+    <circle cx="101" cy="60" r="23" stroke="#ffe5cf" stroke-width="7" />
+    <g transform="rotate(-90 101 60)">
+      <circle
+        class="progress"
+        cx="101"
+        cy="60"
+        r="23"
+        stroke="var(--orange)"
+        stroke-width="7"
+        pathLength="100"
+        stroke-dasharray="76 100"
+      />
+    </g>
+    <path
+      class="draw"
+      d="M93 60l5 5 11-11"
+      stroke="var(--orange)"
+      stroke-width="3.6"
+      pathLength="1"
+      style="animation-delay:.85s"
+    />
+    <path d="M82 100h38m-31 9h24" stroke="#eac1a6" stroke-width="4" />
+    <rect x="78" y="121" width="46" height="10" rx="5" fill="var(--apricot)" />
+  </g>
+)}
+{id === 'systems' && (
+  <g>
+    {routes.map((d, i) => (
+      <g>
+        <path d={d} stroke="#f7bd8f" stroke-width="2" />
+        <path
+          d={d}
+          class="signal"
+          pathLength="100"
+          stroke="var(--orange)"
+          stroke-width="3"
+          stroke-dasharray="9 110"
+          stroke-dashoffset="9"
+          style={`animation-delay:${i * 0.36}s`}
+        />
+      </g>
+    ))}
+    <circle cx="100" cy="37" r="23" fill="#e5732b" />
+    <circle cx="100" cy="35" r="23" fill="#ff9146" />
+    {[94, 106].map((x) =>
+      [29, 41].map((y) => (
+        <rect x={x - 4} y={y - 4} width="8" height="8" rx="2" fill="white" />
+      )),
+    )}
+    {[34, 100, 166].map((x, i) => (
+      <g transform={`translate(${x} 115)`}>
+        <use href={`${parts}#node`} />
+        <g
+          class="scale-in"
+          style={`animation-delay:${0.45 + i * 0.2}s`}
+          stroke="var(--orange)"
+          stroke-width="2.6"
+        >
+          {i === 0 ? (
+            <path d="M-9-7h3l3 11h9l3-8H-5M-2 8h.1M5 8h.1" />
+          ) : i === 1 ? (
+            <path d="M-8 0l5 5L8-6" />
+          ) : (
+            <path d="M-7 7V0m7 7V-8M7 7V-4" stroke-width="4" />
+          )}
+        </g>
+      </g>
+    ))}
+  </g>
+)}
+{id === 'hosting' && (
+  <g class="bob">
+    <use href={`${parts}#cloud`} />
+    <path
+      class="draw"
+      pathLength="1"
+      d="M57 88h21l8-12 11 26 11-40 10 26h24"
+      stroke="var(--orange)"
+      stroke-width="4"
+    />
+  </g>
+)}
+{id === 'support' && (
+  <g transform="rotate(-38 100 80)">
+    <g class="link-left">
+      <rect
+        x="28"
+        y="56"
+        width="90"
+        height="48"
+        rx="24"
+        stroke="#eb853c"
+        stroke-width="17"
+      />
+      <rect
+        x="28"
+        y="55"
+        width="90"
+        height="48"
+        rx="24"
+        stroke="#ff984e"
+        stroke-width="15"
+      />
+    </g>
+    <g class="link-right">
+      <rect
+        x="82"
+        y="56"
+        width="90"
+        height="48"
+        rx="24"
+        stroke="#e9925b"
+        stroke-width="17"
+      />
+      <rect
+        x="82"
+        y="55"
+        width="90"
+        height="48"
+        rx="24"
+        stroke="var(--paper)"
+        stroke-width="15"
+      />
+    </g>
+    <g class="link-left">
+      <path
+        d="M118 80a24 24 0 0 1-24 24H65"
+        stroke="#eb853c"
+        stroke-width="17"
+      />
+      <path
+        d="M118 79a24 24 0 0 1-24 24H64"
+        stroke="#ff984e"
+        stroke-width="15"
+      />
+    </g>
+  </g>
+)}
+{id === 'tracking' && (
+  <g>
+    <path
+      d="M32 113H85Q112 113 98 95L85 79Q73 61 100 61H135"
+      stroke="#edbe9a"
+      stroke-width="3"
+    />
+    <path
+      class="draw"
+      pathLength="1"
+      d="M32 113H85Q112 113 98 95L85 79Q73 61 100 61H135"
+      stroke="var(--orange)"
+      stroke-width="3"
+    />
+    <circle
+      cx="32"
+      cy="113"
+      r="9"
+      fill="white"
+      stroke="var(--outline)"
+      stroke-width="3"
+    />
+    <g class="bob">
+      <path
+        d="M142 79Q115 51 115 39a27 27 0 1 1 54 0Q169 51 142 79"
+        fill="#ff8a3d"
+      />
+      <circle cx="142" cy="39" r="10" fill="var(--paper)" />
+    </g>
+  </g>
+)}
+{id === 'subscription' && (
+  <g transform="rotate(-8 100 80)">
+    <use href={`${parts}#card`} />
+    <rect x="43" y="51" width="26" height="20" rx="5" fill="var(--apricot)" />
+    <path d="M43 61h26m-13-10v20" stroke="#fcddbe" stroke-width="1.5" />
+    <path d="M46 104h47" stroke="#edbf9b" stroke-width="6" />
+    <circle cx="129" cy="101" r="12" fill="#ffd1aa" />
+    <circle class="pulse" cx="144" cy="101" r="12" fill="var(--orange)" />
+  </g>
+)}
+{id === 'reservation' && (
+  <g transform="rotate(5 100 80)">
+    <rect x="39" y="29" width="122" height="110" rx="14" fill="#d99769" />
+    <rect
+      x="40"
+      y="26"
+      width="122"
+      height="110"
+      rx="14"
+      fill="var(--paper)"
+      stroke="var(--outline)"
+    />
+    <path d="M40 55V40q0-14 14-14h94q14 0 14 14v15Z" fill="#ff9249" />
+    <path d="M69 17v19m64-19v19" stroke="#c96c33" stroke-width="6" />
+    {Array.from({ length: 15 }, (_, i) => (
+      <circle
+        cx={61 + (i % 5) * 20}
+        cy={75 + Math.floor(i / 5) * 20}
+        r={i === 8 ? 8 : 4}
+        class={i === 8 ? 'pulse' : ''}
+        fill={i === 8 ? 'var(--orange)' : '#f4ccb0'}
+      />
+    ))}
+  </g>
+)}
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.animating-scene) .sunrise {
+      animation: rise 4.6s var(--ease-out);
+    }
+    :global(.animating-scene) .progress {
+      animation: progress 2s var(--ease-out) both;
+    }
+    :global(.animating-scene) .signal {
+      animation: flow 2s ease-in-out 2;
+    }
+    :global(.animating-scene) .link-left {
+      animation: connect 2.3s ease-in-out 2;
+    }
+    :global(.animating-scene) .link-right {
+      animation: connect 2.3s ease-in-out 2;
+      --distance: 9px;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translate(-9px, 21px);
+    }
+    65% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes progress {
+    from {
+      stroke-dasharray: 4 100;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes connect {
+    50% {
+      transform: translateX(var(--distance, -9px));
+    }
+  }
+</style>

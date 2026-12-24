@@ -1,5 +1,5 @@
 ---
-import TeamArt from './TeamArt.astro';
+import Art from './Art.astro';
 import { ArrowRight } from '@lucide/astro';
 import { routes } from '../i18n/catalog';
 import type { Locale } from '../i18n/content';
@@ -30,13 +30,13 @@ const es = locale === 'es';
         <ArrowRight size={17} aria-hidden="true" />
       </a>
     </div>
-    <TeamArt locale={locale} />
+    <Art id="team" />
   </div>
 </section>
 <style>
   .studio {
     margin-block: 36px 20px;
-    background: var(--light), var(--tint-sage);
+    background: var(--tint-sand);
   }
   .wrap {
     display: grid;
@@ -44,6 +44,9 @@ const es = locale === 'es';
     align-items: center;
     gap: 64px;
     padding-block: 64px;
+  }
+  .wrap > :global(svg) {
+    width: 100%;
   }
   h2 {
     margin-bottom: 24px;
@@ -60,7 +63,7 @@ const es = locale === 'es';
   p + p {
     margin-top: 18px;
     font-size: var(--text-lead);
-    color: #43503c;
+    color: var(--muted);
   }
   @media (max-width: 760px) {
     .studio {
@@ -70,6 +73,10 @@ const es = locale === 'es';
       grid-template-columns: 1fr;
       gap: 20px;
       padding-block: 40px;
+    }
+    .wrap > :global(svg) {
+      max-width: 360px;
+      margin-inline: auto;
     }
   }
 </style>

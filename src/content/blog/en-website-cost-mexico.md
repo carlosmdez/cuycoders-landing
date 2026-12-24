@@ -31,7 +31,7 @@ The chart stops at $200,000. Complex apps go beyond that figure.
 | Landing page               | $9,900        | 1 to 2 weeks   |
 | Website with up to 5 pages | $16,900       | 2 to 4 weeks   |
 | Website you can edit       | $29,000       | 4 to 6 weeks   |
-| First version of an app    | $79,000       | 6 to 10 weeks  |
+| First version of an app    | $79,000       | Based on scope |
 
 These prices include taxes. See [what each option includes](/en/services/websites/).
 
@@ -53,7 +53,7 @@ They look small next to the initial cost, but they repeat. Ask for them separate
 | Domain      | Yearly            | It’s registered in your name        |
 | Hosting     | Monthly or yearly | Backups and limits                  |
 | Email       | Monthly or yearly | How many accounts are included      |
-| Maintenance | Monthly, optional | How many hours of changes it covers |
+| Maintenance | Monthly, optional | Which changes and reviews it covers |
 
 > Ask for separate totals for the first year and the renewal. If hosting is included at no charge, ask how much you’ll pay starting in month 13.
 

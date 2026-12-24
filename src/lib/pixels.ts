@@ -1,11 +1,8 @@
+import { orange, apricot, edge } from './motionPalette';
 import { devices } from './devices';
 import { drawGlobe } from './globe';
 const width = 112,
   height = 92;
-const black = '#282326',
-  gray = '#6b6266',
-  orange = '#f2954b',
-  apricot = '#fbc79b';
 type Pixel = { x: number; y: number; color: string };
 function drawings(ctx: CanvasRenderingContext2D) {
   const { phone, website } = devices(ctx);
@@ -67,7 +64,7 @@ export function animatePixels(root: HTMLElement) {
   );
   const duration = 5600;
   const shared = Math.min(...scenes.map((scene) => scene.length));
-  const colors = [black, orange, gray, apricot];
+  const colors = ['#ffc99e', orange, edge, apricot];
   const render = (time: number) => {
     const step = Math.floor(time / duration) % scenes.length;
     const phase = time % duration;
@@ -75,14 +72,6 @@ export function animatePixels(root: HTMLElement) {
     const entering = phase < 1000;
     const scene = scenes[step];
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    // A few loose squares frame the assembled shape.
-    for (let i = 0; i < 90; i++) {
-      const { x, y, scale } = cloud[i];
-      if (Math.hypot((x - 56) / 54, (y - 46) / 43) < 0.79) continue;
-      ctx.globalAlpha = 0.55;
-      ctx.fillStyle = colors[i % 4];
-      ctx.fillRect(x * 10, y * 10, scale * 14, scale * 14);
-    }
     // As particles settle, reveal the original paths at full canvas resolution.
     const progress = Math.min(phase, untilExit) / 1000;
     const detail = ease((progress - 0.72) / 0.28);

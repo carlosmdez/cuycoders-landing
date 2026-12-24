@@ -35,10 +35,7 @@ export function hosting(locale: Locale) {
         'For an app in use that needs occasional fixes.',
       ),
       features: [
-        tr(
-          '1 hora al mes para ajustes en tu app',
-          '1 hour of app changes per month',
-        ),
+        tr('Correcciones menores en tu app', 'Minor fixes to your app'),
         tr('Mantenimiento del servidor', 'Server maintenance'),
         ...capacity(3, 50),
       ],
@@ -52,10 +49,7 @@ export function hosting(locale: Locale) {
         'For an app with more users that changes every month.',
       ),
       features: [
-        tr(
-          '3 horas al mes para ajustes en tu app',
-          '3 hours of app changes per month',
-        ),
+        tr('Correcciones y ajustes cada mes', 'Fixes and changes every month'),
         tr('Mantenimiento del servidor', 'Server maintenance'),
         ...capacity(5, 100),
       ],
@@ -71,7 +65,7 @@ export function hosting(locale: Locale) {
       ),
       features: [
         tr('Servidor virtual exclusivo', 'Private virtual server'),
-        tr('Horas de ajustes a la medida', 'Custom hours for app changes'),
+        tr('Ajustes según tu operación', 'Changes to suit your operation'),
         tr('Mantenimiento del servidor', 'Server maintenance'),
         tr('Capacidad a la medida', 'Custom capacity'),
       ],

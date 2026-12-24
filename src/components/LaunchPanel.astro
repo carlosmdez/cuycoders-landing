@@ -1,10 +1,15 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import Playback from './Playback.astro';
+import Art from './Art.astro';
 import { routes } from '../i18n/catalog';
 import type { Locale } from '../i18n/content';
-const { locale, onHosting = false } = Astro.props as {
+const {
+  locale,
+  onHosting = false,
+  heading: Heading = 'h2',
+} = Astro.props as {
   locale: Locale;
+  heading?: 'h2' | 'h3' | 'h4';
   onHosting?: boolean;
 };
 const es = locale === 'es';
@@ -32,54 +37,67 @@ const copy = onHosting
     };
 ---
 
-<section class="launch wrap" aria-labelledby="launch-title">
+<section
+  class:list={['launch', { wrap: onHosting }]}
+  aria-labelledby="launch-title"
+>
   <div>
-    <h2 id="launch-title">{copy.title}</h2>
+    <Heading id="launch-title">{copy.title}</Heading>
     <p>{copy.text}</p>
     <a class="button button-primary" href={copy.href}>
       {copy.action}
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   </div>
-  <div class="deployment" data-deploy data-locale={locale}>
-    <canvas width="920" height="660" aria-hidden="true"></canvas>
-    <Playback es={es} />
-  </div>
+  <Art id="launch" />
 </section>
 <style>
   .launch {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
     align-items: center;
-    gap: 48px;
-    margin-block: 40px 72px;
-    padding: 44px 48px 44px 56px;
+    gap: 40px;
+    padding: 40px 48px 40px 56px;
     border-radius: 28px;
-    background: var(--light), var(--tint-lilac);
-    box-shadow: var(--edge), var(--lift);
+    background: var(--light), var(--tint-peach);
+    box-shadow: var(--edge);
   }
-  h2 {
+  .launch.wrap {
+    margin-block: 40px 72px;
+  }
+  .launch :is(h2, h3, h4) {
     max-width: 17ch;
+    font-size: var(--text-headline);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    color: var(--ink);
   }
   p {
     margin-top: 18px;
     max-width: 52ch;
     font-size: var(--text-lead);
+    color: var(--muted);
     text-wrap: pretty;
   }
   .button {
     margin-top: 28px;
   }
+  .launch > :global(svg) {
+    width: 100%;
+    max-width: 400px;
+    margin-inline: auto;
+  }
   @media (max-width: 800px) {
     .launch {
       grid-template-columns: 1fr;
-      gap: 24px;
-      margin-block: 28px 48px;
+      gap: 20px;
       padding: 32px 28px;
     }
-    .deployment {
-      max-width: 380px;
-      margin-inline: auto;
+    .launch.wrap {
+      margin-block: 28px 48px;
+    }
+    .launch > :global(svg) {
+      max-width: 300px;
     }
   }
   @media (max-width: 540px) {
@@ -87,33 +105,11 @@ const copy = onHosting
       padding: 28px 22px;
       border-radius: 22px;
     }
+    .launch :is(h2, h3, h4) {
+      font-size: var(--text-headline-sm);
+    }
     p {
       font-size: 16px;
     }
-  }
-</style>
-<script>
-  import { playback } from '../lib/playback';
-  import { deployment } from '../lib/deployment';
-  document.querySelectorAll<HTMLElement>('[data-deploy]').forEach((root) => {
-    const ctx = root.querySelector('canvas')!.getContext('2d');
-    if (!ctx) return;
-    const draw = deployment(ctx, root.dataset.locale === 'es');
-    playback(root, 1, 9000, (_, t) => draw(t));
-  });
-</script>
-<style>
-  .deployment {
-    position: relative;
-    width: 100%;
-  }
-  canvas {
-    width: 100%;
-    height: auto;
-  }
-  .deployment :global(button) {
-    position: absolute;
-    right: 0;
-    bottom: 0;
   }
 </style>

@@ -1,0 +1,119 @@
+---
+import Article, { isTopic, type Topic } from './art/Article.astro';
+import Services, { type Service } from './art/Services.astro';
+import Conversation from './art/Conversation.astro';
+import Launch from './art/Launch.astro';
+
+export type ArtId = Service | Topic | 'team' | 'launch';
+const { id } = Astro.props as { id: ArtId };
+---
+
+<svg
+  class="illustration"
+  viewBox="0 0 200 160"
+  aria-hidden="true"
+  data-scene={id}
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {id === 'team' ? (
+    <Conversation />
+  ) : id === 'launch' ? (
+    <Launch />
+  ) : isTopic(id) ? (
+    <Article id={id} />
+  ) : (
+    <Services id={id} />
+  )}
+</svg>
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        entry.target.classList.toggle(
+          'animating-scene',
+          entry.intersectionRatio >= 0.2,
+        );
+    },
+    { threshold: 0.2 },
+  );
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll<SVGSVGElement>('[data-scene]').forEach((scene) => {
+    observer.observe(scene);
+    // Clear the class only after the last staggered detail has settled.
+    scene.addEventListener('animationend', () => {
+      const busy = scene
+        .getAnimations({ subtree: true })
+        .some(
+          (motion) =>
+            motion instanceof CSSAnimation && motion.playState === 'running',
+        );
+      if (!busy) scene.classList.remove('animating-scene');
+    });
+    scene.addEventListener('pointerenter', () => {
+      if (hover.matches) scene.classList.add('animating-scene');
+    });
+  });
+</script>
+<style is:global>
+  .illustration {
+    --apricot: #ffb77b;
+    --orange: #fa7628;
+    --outline: #ee9861;
+    --paper: #fffaf6;
+    filter: drop-shadow(0 6px 5px #7338151a);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .illustration.animating-scene {
+      .draw {
+        stroke-dasharray: 1;
+        animation: ink-line 1.8s var(--ease-out) both;
+      }
+      .appear {
+        animation: soft-arrival 0.7s var(--ease-out) backwards;
+      }
+      .pulse {
+        animation: status-light 2.2s ease-in-out 2;
+      }
+      .bob {
+        animation: art-bob 2.4s ease-in-out 2;
+      }
+      .scale-in {
+        transform-origin: center;
+        transform-box: fill-box;
+        animation: art-zoom 0.85s var(--ease-out) backwards;
+      }
+    }
+  }
+  @keyframes ink-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes soft-arrival {
+    from {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+  }
+  @keyframes status-light {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes art-bob {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes art-zoom {
+    from {
+      transform: scale(0.75);
+      opacity: 0;
+    }
+  }
+</style>

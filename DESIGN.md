@@ -2,8 +2,8 @@
 name: Cuy Coders
 description: A warm, clear design system for a bilingual software studio.
 colors:
-  cuy: '#f2a25f'
-  cuy-hover: '#ea9148'
+  cuy: '#fb9148'
+  cuy-hover: '#f37f2f'
   accent: '#b4501a'
   accent-hover: '#96410f'
   accent-display: '#d05a1c'
@@ -13,12 +13,7 @@ colors:
   ink: '#211d1f'
   muted: '#5e575b'
   line: '#eae4e3'
-  violet: '#6b57b0'
-  violet-deep: '#43347a'
-  tint-sage: '#e4f2ea'
   tint-peach: '#fce4d2'
-  tint-sky: '#e0eef5'
-  tint-lilac: '#ebe6f8'
   tint-sand: '#faf1e8'
 typography:
   display:
@@ -223,20 +218,21 @@ components:
 
 **Creative North Star: "The Warm Systems Workshop"**
 
-This is a code-led name for the implemented visual language, not an approved visual comp or a separately confirmed brand phrase. The site presents software work with the calm clarity of a well-kept studio: paper-toned space, dark readable type, warm orange calls to action, and sage panels that bring a quiet natural counterweight. The overall density is open, with generous section spacing and short, structured content groups.
+This is a code-led name for the implemented visual language, not an approved visual comp or a separately confirmed brand phrase. The site presents software work with the calm clarity of a well-kept studio: paper-toned space, dark readable type, warm orange calls to action, and minimal illustrations of the software in use. The overall density is open, with generous section spacing and short, structured content groups.
 
-Bricolage Grotesque gives headings warmth and character; Inter Tight keeps paragraphs, labels, and controls compact and legible. A small dashboard illustration, outlined route diagrams, and soft geometry make the software subject tangible while keeping the presentation approachable and professional. The product context is bilingual, so the same system supports Spanish and English content without depending on language-specific styling.
+Bricolage Grotesque gives headings warmth and character; Inter Tight keeps paragraphs, labels, and controls compact and legible. Each illustration communicates one idea through a distinct silhouette. Leave explanations in the adjacent copy. The product context is bilingual, so the same system supports Spanish and English content without depending on language-specific styling.
 
 **Key Characteristics:**
 
 - Warm ivory surfaces with charcoal text and a restrained orange action color.
-- Violet and pastel tints provide secondary surfaces and illustration colors.
+- One hue: orange, with peach and sand as its only tints.
+- Use warm white shapes with thin peach edges and flat orange accents.
 - Clear display/body type contrast and spacious, modular sections.
 - Friendly interface details within a professional software-services presentation.
 
 ## Colors
 
-One palette drives the UI, the hero canvas and the illustrations. The CC monogram pairs charcoal with orange; violet is the second brand voice. Neutrals are a warm black and its grays, taken from the monogram.
+The palette follows the CC monogram: graphite and orange on warm paper. There is no second hue.
 
 ### Orange, for action
 
@@ -244,35 +240,37 @@ One palette drives the UI, the hero canvas and the illustrations. The CC monogra
 - **Toasted Orange** (`--accent`): Text accents on paper only (5:1). On any pastel tint use `--accent-hover` (5.6:1 or better).
 - **Logo Orange** (`--accent-display`): Display-size emphasis only (3.9:1 on paper).
 
-### Violet, for support
+### Tints
 
-- **Violet** (`--violet`): Drawn illustrations only; interface icons use the orange accent. Never a button fill, and not used in the hero.
-- **Deep Violet** (`--violet-deep`): Reserved for illustrations.
+- **Peach** (`--tint-peach`): Behind every illustration, through the shared `.art-surface` class, and on callout panels.
+- **Sand** (`--tint-sand`): Full-width bands that separate sections.
 
-### Pastel tints
+Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
 
-Peach, sky, lilac, sage and sand (`--tint-*`) are surfaces. Cards and panels share one finish: light from above (`--light`), a fine edge (`--edge`) and, when they hold an action, a soft lift (`--lift`). Peach, sky, lilac and sage have a stronger partner (`--panel-*`) used inside illustrations. Lilac marks the launch offer and contact, peach closes a page with a call to action, sand separates full-width bands, and sage belongs to the team section and its illustration.
+### Launch panel
+
+`LaunchPanel.astro` uses the same light peach surface as the service illustrations. A paper plane follows a curved route to represent publishing.
 
 ### Neutral
 
 Paper (`--paper`), raised paper, black ink and muted gray (6.8:1 on paper, 5.7:1 or better on every tint), and a quiet divider.
 
-The hero scenes live in `src/lib/globe.ts`, `devices.ts` and `pixels.ts`. Canvas cannot read CSS tokens cheaply per frame, so their black, cream and orange values are written there. Change both when the palette changes.
+The canvas scenes share their base colors through `src/lib/motionPalette.ts`. Keep these colors aligned with the CSS palette.
 
-**The Single Action Rule.** Orange means action. Violet and pastels never compete with it as button colors.
+**The Single Hue Rule.** Orange carries the brand and the actions. Do not add violet, blue or green.
 
 ## Typography
 
 **Display Font:** Bricolage Grotesque Variable (with sans-serif fallback)  
 **Body Font:** Inter Tight Variable (with sans-serif fallback)  
 **Label Font:** Inter Tight Variable.  
-**Code Font:** the platform monospace stack (`ui-monospace, SF Mono, Menlo, Consolas`), used only inside the Services code-editor illustration.
+**Code Font:** the platform monospace stack (`ui-monospace, SF Mono, Menlo, Consolas`), used only for code in articles.
 
 **Character:** Bricolage Grotesque is a warm, slightly quirky grotesque with character, giving headings a confident, human voice. Inter Tight is a compact, highly legible UI sans that keeps supporting copy and controls easy to scan without making the layout feel formal or technical.
 
 ### Hierarchy
 
-Every UI font size is a `--text-*` token in `:root` (src/styles/global.css) and a `typography` entry above. Drawn illustrations (src/styles/illustrations.css) keep their own micro scale and are intentionally outside this ramp.
+Every UI font size is a `--text-*` token in `:root` (src/styles/global.css) and a `typography` entry above.
 
 **Display and headings (Bricolage Grotesque, weight 650)**
 
@@ -306,14 +304,12 @@ Section heads, service rows, card grids, and process steps share a modular rhyth
 
 ## Elevation & Depth
 
-Depth is hybrid but restrained: section-to-section separation mostly comes from paper and sage color fields, while the hand-built dashboard, floating note, and small illustration windows use soft ambient shadows. Borders remain thin and low-contrast. Keep large informational sections flat; reserve shadows for illustrative surfaces and overlays.
+Depth is hybrid but restrained: section-to-section separation mostly comes from paper and sand fields, while panels, plan columns and menus use soft warm shadows (`--lift`). Borders remain thin and low-contrast. Keep large informational sections flat; reserve shadows for illustrative surfaces and overlays.
 
 ### Shadow Vocabulary
 
-- **Dashboard** (`0 28px 42px -20px #2e3e3333`): Softly lifts the hero product illustration from its sage backdrop.
-- **Floating Note** (`0 10px 26px -9px #313c3a26`): Separates the overlapping hero callout.
-- **Compact Illustration Surface** (`0 12px 20px -10px #78472025`): Adds depth to the small SaaS-window motif.
-- **Phone Illustration** (`0 15px 25px -12px #2e5c6540`): Separates the phone mockup in an illustrative case tile.
+- **Lift** (`--lift`): Plan columns and the closing panel.
+- **Edge** (`--edge`): Inner highlight on tinted surfaces.
 - **Mobile Menu** (`0 12px 25px #24292315`): Distinguishes the open menu from the page behind it.
 
 ## Shapes
@@ -326,7 +322,7 @@ Corners come from a five-step scale exposed as `--radius-*` tokens, plus 50% for
 - **Card** (`--radius-card`, 12px): Case tiles, journal covers, the About note and other containers.
 - **Pill** (`--radius-pill`, 999px): The header CTA and rotating step chips.
 
-Field and card borders are quiet rather than decorative. The hero's sage backdrop is the signature departure from rectangles: a large rotated organic oval sits behind a slightly tilted dashboard, with a counter-rotated note. Drawn illustrations may use their own shapes (declared in illustrations.css) and are outside this scale.
+Field and card borders are quiet rather than decorative.
 
 ## Components
 
@@ -342,8 +338,8 @@ Confident, compact actions use a warm fill and a small lift on hover.
 
 ### Plans, steps and questions
 
-- **Plans** (`Plans.astro`): Pastel columns (`--radius-panel`, 20px) on a subgrid so prices, lists and buttons align. The suggested plan gets the only filled button; no badge.
-- **Steps** (`Steps.astro`): Numbered lilac discs for real sequences.
+- **Plans** (`Plans.astro`): Columns in a single orange ramp (`--radius-panel`, 20px) on a subgrid so prices, lists and buttons align. The suggested plan gets the only filled button; no badge.
+- **Steps** (`Steps.astro`): Numbered peach discs for real sequences.
 - **Panels** (`LaunchPanel.astro`, `Closing.astro`): 28px corners, one filled button each.
 - **Questions** (`Faq.astro`): Native disclosure rows.
 
@@ -351,17 +347,16 @@ Confident, compact actions use a warm fill and a small lift on hover.
 
 Cards keep content readable and illustrations soft-edged.
 
-- **Case tiles:** Illustrative panels are 220px high on desktop, 12px rounded, and use distinct sage, clay, or blue-gray backgrounds. Their content remains unboxed beneath.
-- **Journal covers:** 207px high on desktop, 12px rounded, with abstract CSS illustrations; card metadata and text sit below the cover.
-- **Hero dashboard:** Cream-white surface with 12px corners, clipped contents, and a soft shadow; small stat tiles use peach and sky tints and 7px corners.
-- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a fine orbital pattern on the right; the checklist sits unboxed below with toasted-orange checks.
-- **Technology panels:** Two tiles in the case-tile language: a sky panel with stacked Web/Mobile/Cloud chips and a lilac panel with a question bubble (cuy orange) and an AI reply chip; heading and copy sit below.
+- **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
+- **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
+- **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
+- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
 
 ### Inputs / Fields
 
 The contact fields are understated and warm.
 
-- **Style:** Cream-tinted input surface, muted sage-gray 1px border, 6px radius, and 12px 14px padding. Labels sit above with an 8px gap.
+- **Style:** White input surface, warm gray 1px border, 6px radius, and 12px 14px padding. Labels sit above with an 8px gap.
 - **Focus:** Shared 3px orange focus-visible outline with 5px offset; caret also uses orange.
 - **Layout:** Name and email share a row on desktop; service and message span the full form width. All fields stack on narrow screens. Textareas remain vertically resizable with a 125px minimum height.
 
@@ -374,9 +369,14 @@ Navigation stays light and directly attached to the page canvas.
 - **Mobile:** At 800px, links and CTA collapse; a 44px square native disclosure control opens a 220px minimum-width paper menu with a light border, 8px corners, and a modest shadow.
 - **Footer:** Brand and links sit in a two-column row, followed by a full-width divider and copyright; at phone width the content stacks.
 
-### Signature Illustration
+### Illustration
 
-The hero illustration turns an abstract service promise into a compact software workspace: dashboard statistics, a small chart, overlapping status note, and hand-placed code mark. Its rotation and organic sage backdrop are specific to the hero composition; keep them out of unrelated content panels.
+Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a thin warm edge and a soft shadow.
+
+- **SVG scenes** live in `src/components/art/`. Place them with `<Art id="…" />` and reuse the browser and phone frames from `src/assets/art.svg`. Use a 200 by 160 viewBox. Animate one action briefly on entry, allow replay on hover and keep the complete composition readable without motion.
+- **Canvas scenes** in `src/lib` power the hero, project benefits (`Values.astro`), Experience and About. The home page pairs four selectable benefits with one animated scene. Keep the software examples on the About page. Keep playback controls and use `src/lib/motionPalette.ts`.
+
+Lucide line icons in orange cover small interface cues.
 
 ## Do's and Don'ts
 
@@ -384,14 +384,14 @@ The hero illustration turns an abstract service promise into a compact software 
 
 - **Do** keep page backgrounds warm and text charcoal for the primary reading surface.
 - **Do** use orange for brand emphasis and important actions, with a deeper orange on button hover.
-- **Do** use violet and pastels to support the orange without competing with it.
+- **Do** place every illustration on the shared peach surface.
 - **Do** keep large layouts open, then stack the hero and card content at the implemented breakpoints.
 - **Do** preserve the orange focus outline and remove animation and smooth scrolling when reduced motion is requested.
 - **Do** keep the bilingual navigation and typography consistent across Spanish and English pages.
 
 ### Don't:
 
-- **Don't** promote violet or pastel hues into competing primary action colors.
+- **Don't** introduce a second hue or color-code the services.
 - **Don't** add heavy shadows to broad content sections; depth belongs to compact illustrative surfaces and overlays.
-- **Don't** generalize the hero's tilted dashboard and organic shape into every card.
+- **Don't** mix illustration styles or stack multiple devices in one scene.
 - **Don't** make the mobile menu or form fields smaller than their existing accessible target and control treatment.

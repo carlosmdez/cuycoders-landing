@@ -1,0 +1,67 @@
+---
+import { ArrowRight } from '@lucide/astro';
+const { es, name, href, rows } = Astro.props as {
+  es: boolean;
+  name: string;
+  href: string;
+  rows: [string, string][];
+};
+---
+
+<details>
+  <summary
+    aria-label={(es ? 'Comparar precios de ' : 'Compare prices for ') + name}
+  >
+    {es ? 'Comparar precios' : 'Compare prices'}
+  </summary>
+  {rows.map(([title, price]) => (
+    <div>
+      {title}
+      <b>{price}</b>
+    </div>
+  ))}
+  <a class="text-link" href={href}>
+    {es ? 'Ver qué incluye cada opción' : 'See what’s included'}{' '}
+    <ArrowRight size={16} />
+  </a>
+</details>
+<style>
+  details {
+    align-self: start;
+    margin-top: 18px;
+    border-block: 1px solid var(--line);
+  }
+  summary,
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    color: var(--accent-hover);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  div {
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  b {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    margin: 10px 0 18px;
+  }
+</style>

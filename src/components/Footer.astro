@@ -1,6 +1,6 @@
 ---
 import { hosting } from '../i18n/hosting';
-import { catalog, routes } from '../i18n/catalog';
+import { routes, serviceGroups } from '../i18n/catalog';
 import Brand from './Brand.astro';
 import { getCopy, type Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
@@ -9,27 +9,17 @@ const es = locale === 'es';
 const links = routes(locale);
 const { path, terms } = hosting(locale);
 const groups = [
-  {
-    title: es ? 'Servicios' : 'Services',
-    items: catalog(locale).map((s) => [s.name, s.href]),
-  },
-  {
-    title: es ? 'Tu app en línea' : 'Your app online',
-    items: [
-      [
-        es ? 'Publicar una app creada con IA' : 'Launch an AI-built app',
-        links.launch,
-      ],
-      [es ? 'Planes de alojamiento' : 'Hosting plans', links.hosting],
-      [terms, path],
-    ],
-  },
+  ...serviceGroups(locale).map(({ title, items }) => ({
+    title,
+    items: items.map(({ label, href }) => [label, href]),
+  })),
   {
     title: 'Cuy Coders',
     items: [
       [es ? 'Nosotros' : 'About', links.about],
       ['Blog', links.blog],
       [es ? 'Contacto' : 'Contact', links.contact],
+      [terms, path],
     ],
   },
 ];

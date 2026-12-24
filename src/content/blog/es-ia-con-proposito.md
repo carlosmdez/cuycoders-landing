@@ -52,4 +52,4 @@ Treinta casos no garantizan el resultado con miles, pero muestran pronto si la i
 4. ¿Quién revisa los errores?
 5. ¿Qué haces si el proveedor cambia el modelo o el precio?
 
-Si tienes una tarea en mente, [cuéntanos cómo se hace hoy](/es/contacto/). También podemos [conectar la IA con un sistema que ya usas](/es/servicios/servicios-tecnologicos/).
+Si tienes una tarea en mente, [cuéntanos cómo se hace hoy](/es/contacto/). También podemos [conectar la IA con un sistema que ya usas](/es/servicios/integraciones-y-soporte/).

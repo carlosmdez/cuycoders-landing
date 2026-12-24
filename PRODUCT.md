@@ -20,11 +20,11 @@ Understand the customer's need end to end, continuously review quality and provi
 
 ## Capabilities and Constraints
 
-Static Astro website, Spanish and English, web, Android/iOS, enterprise software, SaaS and practical AI integrations. Contact form sends to the owner-provided Formserve endpoint, with localized loading/error states and an animated confirmation after successful delivery. Starting prices are published in MXN with taxes included; the final price and guarantee terms are agreed per project. Managed hosting includes server maintenance, plus monthly hours for app changes from the Plus plan up. See docs/pricing-research-2026-12.md. No verified case studies or testimonials supplied; use illustrative use cases.
+Static Astro website, Spanish and English, web, Android/iOS, enterprise software, SaaS and practical AI integrations. Contact form sends to the owner-provided Formserve endpoint, with localized loading/error states and an animated confirmation after successful delivery. Starting prices are published in MXN with taxes included; the final price and guarantee terms are agreed per project. Managed hosting includes server maintenance, plus app changes from the Plus plan up. Never publish an amount of hours: the scope is agreed with each client and stated in the quote. See docs/pricing-research-2026-12.md. No verified case studies or testimonials supplied; use illustrative use cases.
 
 ## Brand Commitments
 
-Orange with violet and pastel support, approachable and professional. Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
+Graphite and orange on warm paper, approachable and professional. One illustration system of porcelain 3D objects (see DESIGN.md). Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
 
 ## Evidence on Hand
 

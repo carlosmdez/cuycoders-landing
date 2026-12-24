@@ -1,7 +1,7 @@
 import type { Locale } from './content';
 
 /** Days after delivery in which we fix faults in what we built, at no cost. */
-export const supportDays = 30;
+export const supportDays = 90;
 
 /** Commitments that apply to every project we develop. */
 export function commitments(locale: Locale) {
