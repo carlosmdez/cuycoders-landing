@@ -1,5 +1,6 @@
 ---
-import { Code, Gauge, Layers, ShieldCheck } from '@lucide/astro';
+import { Code, Gauge, Cpu, LockKeyhole } from '@lucide/astro';
+import Playback from './Playback.astro';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
@@ -12,14 +13,14 @@ const values = [
       : 'We keep images and code light so your customers don’t wait, even on mobile data.',
   },
   {
-    Icon: Layers,
-    title: es ? 'Tecnología actual' : 'Current technology',
+    Icon: Cpu,
+    title: es ? 'Tecnología de vanguardia' : 'Leading-edge technology',
     text: es
-      ? 'Investigamos y elegimos herramientas recientes, con mantenimiento activo, según lo que tu proyecto necesita.'
-      : 'We research and choose recent, actively maintained tools based on what your project needs.',
+      ? 'Elegimos herramientas modernas que se adaptan a tu proyecto y reciben actualizaciones frecuentes.'
+      : 'We evaluate the latest tools and choose the ones that fit your project and receive regular updates.',
   },
   {
-    Icon: ShieldCheck,
+    Icon: LockKeyhole,
     title: es ? 'Seguridad desde el diseño' : 'Security by design',
     text: es
       ? 'Protegemos claves, limitamos lo que puede ver cada usuario y seguimos buenas prácticas contra vulnerabilidades.'
@@ -35,74 +36,235 @@ const values = [
 ];
 ---
 
-<section class="values wrap" aria-labelledby="values-title">
+<section class="values wrap" aria-labelledby="values-title" data-values>
   <h2 id="values-title">
     {es ? 'Lo que recibes con tu proyecto' : 'What you get with your project'}
   </h2>
   <ul>
-    {values.map(({ Icon, title, text }) => (
+    {values.map(({ Icon, title, text }, i) => (
       <li>
-        <Icon size={28} stroke-width={1.75} aria-hidden="true" />
-        <h3>{title}</h3>
-        <p>{text}</p>
+        <h3>
+          <button
+            type="button"
+            data-choice
+            disabled
+            aria-describedby={`value-${i}`}
+          >
+            <Icon size={22} stroke-width={1.75} aria-hidden="true" />
+            {title}
+          </button>
+        </h3>
+        <p id={`value-${i}`} data-panel>
+          {text}
+        </p>
       </li>
     ))}
   </ul>
+  <div class="stage art-surface">
+    <canvas width="1000" height="800" aria-hidden="true"></canvas>
+    <Playback es={es} />
+  </div>
 </section>
+
+<script>
+  import { playback } from '../lib/playback';
+  import { benefitScenes } from '../lib/benefitScenes';
+  document.querySelectorAll<HTMLElement>('[data-values]').forEach((root) => {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const scenes = benefitScenes(ctx);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let previous = 0;
+    root
+      .querySelectorAll<HTMLButtonElement>('[data-choice]')
+      .forEach((button) => (button.disabled = false));
+    playback(root, scenes.length, 6000, (index, seconds) => {
+      if (
+        previous !== index &&
+        !reduced.matches &&
+        root.style.getPropertyValue('--play-state') === 'running'
+      ) {
+        canvas.animate(
+          [
+            { opacity: 0.35, transform: 'translateY(5px) scale(.96)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' },
+        );
+      }
+      previous = index;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.scale(5, 5);
+      ctx.translate(100, 80);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      scenes[index](seconds);
+      ctx.restore();
+    });
+  });
+</script>
 
 <style>
   .values {
-    padding-block: 24px 0;
+    padding-block: 24px 52px;
   }
-  ul {
+  .ready {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 32px 24px;
-    margin: 32px 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 1.07fr 1fr;
+    column-gap: clamp(36px, 6vw, 84px);
+    align-items: center;
   }
-  li :global(svg) {
-    display: block;
+  h2 {
+    grid-column: 1/-1;
+    margin-bottom: 32px;
+    text-wrap: balance;
+  }
+  .stage {
+    display: none;
+  }
+  .ready .stage {
+    display: grid;
+    position: relative;
+    align-self: stretch;
+    border-radius: var(--radius-panel);
+    min-width: 0;
+  }
+  canvas {
+    width: min(94%, 480px);
+    height: auto;
+    filter: drop-shadow(0 10px 9px #7338151c);
+  }
+  .stage :global(button) {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  li {
+    position: relative;
+    padding: 16px 0 16px 22px;
+  }
+  li::before,
+  [data-choice]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  li:has([aria-pressed='true'])::before {
+    background: var(--accent-soft);
+  }
+  [data-choice]::before {
+    transform-origin: top;
+    transform: scaleY(var(--progress, 0));
+    background: var(--accent);
+  }
+  [data-choice]:disabled {
+    cursor: default;
+  }
+  [data-choice] {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-align: left;
+    font: 650 var(--text-title)/1.15 var(--display);
+    letter-spacing: -0.025em;
+  }
+  [data-choice]:enabled {
+    cursor: pointer;
+  }
+  [data-choice] :global(svg) {
+    color: var(--accent);
+    flex: none;
+  }
+  [data-choice]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  [data-choice][aria-pressed='true'],
+  [data-choice]:enabled:hover {
     color: var(--accent-hover);
   }
-  h3 {
-    margin-top: 14px;
-    font-size: var(--text-title);
-  }
   p {
-    margin-top: 8px;
-    font-size: var(--text-button);
-    line-height: 1.6;
+    margin-top: 7px;
+    font-size: 16px;
+    line-height: 1.5;
     text-wrap: pretty;
   }
-  @media (max-width: 1000px) {
-    ul {
-      grid-template-columns: 1fr 1fr;
+  @media (max-width: 800px) {
+    .values {
+      padding-block: 10px 30px;
+    }
+    .ready {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    h2 {
+      margin: 0;
+    }
+    .ready .stage {
+      grid-row: 2;
+    }
+    canvas {
+      width: min(92%, 340px);
+    }
+    .ready ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+    }
+    .ready li {
+      display: contents;
+    }
+    .ready li::before,
+    .ready [data-choice]::before {
+      display: none;
+    }
+    .ready h3 {
+      display: flex;
+    }
+    .ready [data-choice] {
+      position: relative;
+      width: 100%;
+      font-size: 16px;
+      line-height: 1.2;
+      border-bottom: 2px solid var(--line);
+      padding: 10px 0;
+      gap: 8px;
+    }
+    .ready [data-choice][aria-pressed='true'] {
+      border-color: var(--accent-soft);
+    }
+    .ready [data-choice]::after {
+      inset: auto 0 -2px;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(var(--progress, 0));
+    }
+    .ready p {
+      grid-area: 3/1/4/-1;
+      visibility: hidden;
+    }
+    .ready p.current {
+      visibility: visible;
     }
   }
-  @media (max-width: 560px) {
-    .values {
-      padding-top: 0;
+  @media (max-width: 480px) {
+    .ready [data-choice] {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      text-wrap: balance;
     }
-    ul {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    li {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      column-gap: 16px;
-    }
-    li :global(svg) {
-      grid-row: span 2;
-    }
-    h3 {
-      margin-top: 0;
-      font-size: 19px;
-    }
-    p {
-      margin-top: 4px;
+    .stage :global(button) {
+      top: 8px;
+      right: 8px;
     }
   }
 </style>

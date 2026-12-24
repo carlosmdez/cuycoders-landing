@@ -218,15 +218,15 @@ components:
 
 **Creative North Star: "The Warm Systems Workshop"**
 
-This is a code-led name for the implemented visual language, not an approved visual comp or a separately confirmed brand phrase. The site presents software work with the calm clarity of a well-kept studio: paper-toned space, dark readable type, warm orange calls to action, and one set of porcelain objects lit in orange. The overall density is open, with generous section spacing and short, structured content groups.
+This is a code-led name for the implemented visual language, not an approved visual comp or a separately confirmed brand phrase. The site presents software work with the calm clarity of a well-kept studio: paper-toned space, dark readable type, warm orange calls to action, and minimal illustrations of the software in use. The overall density is open, with generous section spacing and short, structured content groups.
 
-Bricolage Grotesque gives headings warmth and character; Inter Tight keeps paragraphs, labels, and controls compact and legible. Browsers, phones, stacked layers and servers drawn as solid objects make the software subject tangible while keeping the presentation approachable and professional. The product context is bilingual, so the same system supports Spanish and English content without depending on language-specific styling.
+Bricolage Grotesque gives headings warmth and character; Inter Tight keeps paragraphs, labels, and controls compact and legible. Each illustration communicates one idea through a distinct silhouette. Leave explanations in the adjacent copy. The product context is bilingual, so the same system supports Spanish and English content without depending on language-specific styling.
 
 **Key Characteristics:**
 
 - Warm ivory surfaces with charcoal text and a restrained orange action color.
 - One hue: orange, with peach and sand as its only tints.
-- One illustration system: white porcelain, metal edges, graphite details and orange light.
+- Use warm white shapes with thin peach edges and flat orange accents.
 - Clear display/body type contrast and spacious, modular sections.
 - Friendly interface details within a professional software-services presentation.
 
@@ -247,9 +247,9 @@ The palette follows the CC monogram: graphite and orange on warm paper. There is
 
 Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
 
-### Ink panel
+### Launch panel
 
-`LaunchPanel.astro` is the one dark surface, ink with an orange glow. Use it at most once per page.
+`LaunchPanel.astro` uses the same light peach surface as the service illustrations. A paper plane follows a curved route to represent publishing.
 
 ### Neutral
 
@@ -308,7 +308,7 @@ Depth is hybrid but restrained: section-to-section separation mostly comes from 
 
 ### Shadow Vocabulary
 
-- **Lift** (`--lift`): Plan columns, the ink panel and the closing panel.
+- **Lift** (`--lift`): Plan columns and the closing panel.
 - **Edge** (`--edge`): Inner highlight on tinted surfaces.
 - **Mobile Menu** (`0 12px 25px #24292315`): Distinguishes the open menu from the page behind it.
 
@@ -350,7 +350,7 @@ Cards keep content readable and illustrations soft-edged.
 - **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
 - **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
 - **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
-- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a fine orbital pattern on the right; the checklist sits unboxed below with toasted-orange checks.
+- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
 
 ### Inputs / Fields
 
@@ -371,12 +371,12 @@ Navigation stays light and directly attached to the page canvas.
 
 ### Illustration
 
-Every illustration is a solid object made of the same materials: white porcelain faces, metal edges, graphite details and orange light. Two sources share that look:
+Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a thin warm edge and a soft shadow.
 
-- **Static:** symbols in `src/assets/art.svg`, placed with `<Art id="…" />` on `.art-surface`. Reuse its gradients when adding one, and keep the 200 by 160 viewBox.
-- **Animated:** canvas scenes in `src/lib` (hero, Experience and About), colored from `src/lib/motionPalette.ts`.
+- **SVG scenes** live in `src/components/art/`. Place them with `<Art id="…" />` and reuse the browser and phone frames from `src/assets/art.svg`. Use a 200 by 160 viewBox. Animate one action briefly on entry, allow replay on hover and keep the complete composition readable without motion.
+- **Canvas scenes** in `src/lib` power the hero, project benefits (`Values.astro`), Experience and About. The home page pairs four selectable benefits with one animated scene. Keep the software examples on the About page. Keep playback controls and use `src/lib/motionPalette.ts`.
 
-Lucide line icons in orange cover small interface cues. Do not add flat, cartoon or character illustrations.
+Lucide line icons in orange cover small interface cues.
 
 ## Do's and Don'ts
 
@@ -393,5 +393,5 @@ Lucide line icons in orange cover small interface cues. Do not add flat, cartoon
 
 - **Don't** introduce a second hue or color-code the services.
 - **Don't** add heavy shadows to broad content sections; depth belongs to compact illustrative surfaces and overlays.
-- **Don't** mix illustration styles, or use the ink panel twice on a page.
+- **Don't** mix illustration styles or stack multiple devices in one scene.
 - **Don't** make the mobile menu or form fields smaller than their existing accessible target and control treatment.

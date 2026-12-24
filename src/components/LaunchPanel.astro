@@ -52,7 +52,6 @@ const copy = onHosting
   <Art id="launch" />
 </section>
 <style>
-  /* The one dark surface: it marks the offer for people who already built an app. */
   .launch {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
@@ -60,9 +59,8 @@ const copy = onHosting
     gap: 40px;
     padding: 40px 48px 40px 56px;
     border-radius: 28px;
-    background:
-      radial-gradient(circle at 78% 58%, #e2641f73, transparent 46%), var(--ink);
-    box-shadow: var(--lift);
+    background: var(--light), var(--tint-peach);
+    box-shadow: var(--edge);
   }
   .launch.wrap {
     margin-block: 40px 72px;
@@ -72,13 +70,13 @@ const copy = onHosting
     font-size: var(--text-headline);
     line-height: 1.15;
     letter-spacing: -0.035em;
-    color: #fff;
+    color: var(--ink);
   }
   p {
     margin-top: 18px;
     max-width: 52ch;
     font-size: var(--text-lead);
-    color: #dcd2cd;
+    color: var(--muted);
     text-wrap: pretty;
   }
   .button {
@@ -94,9 +92,6 @@ const copy = onHosting
       grid-template-columns: 1fr;
       gap: 20px;
       padding: 32px 28px;
-      background:
-        radial-gradient(circle at 50% 80%, #e2641f73, transparent 50%),
-        var(--ink);
     }
     .launch.wrap {
       margin-block: 28px 48px;

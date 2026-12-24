@@ -65,8 +65,8 @@ const areas = [
     const canvas = root.querySelector('canvas')!;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const { booking, website, servers } = devices(ctx);
-    const scenes = [booking, website, servers];
+    const { booking, website, connected } = devices(ctx);
+    const scenes = [booking, website, connected];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let previous = 0;
     playback(root, 3, 6000, (index, t) => {
@@ -95,7 +95,18 @@ const areas = [
     padding-block: clamp(44px, 6vw, 80px);
   }
   [data-services] {
-    text-align: center;
+    display: grid;
+    gap: 24px;
+  }
+  .ready {
+    grid-template-columns: 1.22fr 1fr;
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: clamp(32px, 5vw, 80px);
+  }
+  h2 {
+    align-self: end;
+    max-width: 17ch;
+    text-wrap: balance;
   }
   .stage,
   .choices,
@@ -104,19 +115,16 @@ const areas = [
   }
   .ready .choices {
     display: flex;
-    justify-content: center;
-    margin: 28px auto 0;
-    gap: clamp(8px, 3vw, 42px);
+    gap: clamp(12px, 1.5vw, 18px);
   }
   [data-choice] {
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    font: 600 clamp(14px, 1.5vw, 18px) var(--display);
+    gap: 7px;
+    font: 600 clamp(14px, 1.16vw, 15.5px)/1.2 var(--display);
     color: var(--muted);
-    padding: 12px 5px;
+    padding-block: 12px;
     border-bottom: 2px solid var(--line);
     cursor: pointer;
   }
@@ -139,54 +147,71 @@ const areas = [
   .ready .stage {
     position: relative;
     display: grid;
-    justify-items: center;
-    margin: 14px auto;
-    max-width: 690px;
-    background: radial-gradient(ellipse closest-side, #ffdcc0, transparent);
+    grid-area: 1/2/4/3;
+    place-items: center;
+    border-radius: var(--radius-panel);
+    background: var(--light), var(--tint-peach);
+    box-shadow: var(--edge);
   }
   canvas {
-    width: min(78%, 410px);
+    width: min(88%, 440px);
     height: auto;
-    z-index: 1;
     filter: drop-shadow(0 14px 10px #64371c22);
   }
   .stage :global(button) {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: 2;
+    top: 14px;
+    right: 14px;
   }
   .copy {
-    max-width: 660px;
-    margin: auto;
     display: grid;
     gap: 20px;
     font-size: var(--text-lead);
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   .ready [data-panel] {
     grid-area: 1/1;
     visibility: hidden;
     opacity: 0;
-    transition: opacity 0.28s;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.24s;
+    }
   }
   .ready .current {
     visibility: visible;
     opacity: 1;
   }
-  @media (max-width: 620px) {
-    canvas {
-      width: 100%;
-    }
+  @media (max-width: 1250px) {
     [data-choice] {
       flex: 1;
       flex-direction: column;
-      padding: 10px 0;
-      line-height: 1.2;
       text-wrap: balance;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 800px) {
+    .ready {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 18px;
+    }
+    .ready .stage {
+      grid-area: auto;
+    }
+    canvas {
+      width: min(90%, 350px);
     }
     .copy {
       font-size: 16px;
+    }
+  }
+  @media (max-width: 450px) {
+    .ready .stage {
+      padding-block: 22px 8px;
+    }
+    .stage :global(button) {
+      top: 8px;
+      right: 8px;
     }
   }
 </style>
