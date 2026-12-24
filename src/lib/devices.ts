@@ -48,7 +48,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
   }
   function rim() {
     const metal = ctx.createLinearGradient(0, -40, 0, 40);
-    [edge, '#fff0ce', apricot, '#cc591f', '#ffdfb3', orange].forEach(
+    ['#373337', '#e4dbd8', '#797277', ink, '#beb4b3', '#484145'].forEach(
       (color, i) => metal.addColorStop(i / 5, color),
     );
     return metal;
@@ -60,8 +60,8 @@ export function devices(ctx: CanvasRenderingContext2D) {
     box(-22, -39, 42, 80, 8, rim());
     box(-22.5, -18, 1, 8, 0.5, orange);
     box(20.6, -15, 1, 11, 0.5, orange);
-    box(-20.5, -40, 42, 80, 8, porcelain);
-    line(edge, 0.36);
+    box(-20.5, -40, 42, 80, 8, ink);
+    line('#81787d', 0.32);
     box(-19, -38.5, 39, 77, 6.6, glass(-17, -25, 62));
     ctx.clip();
     // A flowing surface made of pinpoints, with two travelling highlights.
@@ -149,7 +149,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
       return { x, y: y * ca - z * sa, z: y * sa + z * ca };
     }
     ctx.rotate(-0.55 + t * 0.34);
-    const colors = ['#ffbc7380', '#ff892aba', orange, '#c9440c'];
+    const colors = ['#ffbc7380', '#ff892aba', orange, ink];
     const layers = colors.map(() => new Path2D());
     for (let i = 0; i < 80; i++) {
       for (let j = 0; j < 22; j++) {
@@ -188,8 +188,8 @@ export function devices(ctx: CanvasRenderingContext2D) {
     ctx.rotate(0.08 - angle * 0.19);
     ctx.transform(Math.cos(angle), -0.09 * angle, 0, 1, 0, 0);
     box(-21 - 5 * angle, -40, 42, 80, 8, rim());
-    box(-21, -40, 42, 80, 8, porcelain);
-    line(edge, 0.38);
+    box(-21, -40, 42, 80, 8, ink);
+    line('#81787d', 0.32);
     box(-19.5, -38.5, 39, 77, 6.6, glass(-17, -25, 62));
     box(-5, -37, 10, 2.7, 1.4, ink);
     disc(-11, -24, 4.4, orange);
@@ -241,10 +241,9 @@ export function devices(ctx: CanvasRenderingContext2D) {
         box(0, 0, 35, 11, 0.85, side === 1 ? '#ffcfaa' : '#fffbf6');
         line(edge, 0.45);
         if (side === 1) {
-          for (let j = 0; j < 14; j++)
-            box(4 + j * 2, 3, 0.8, 5, 0.4, '#da7940');
+          for (let j = 0; j < 14; j++) box(4 + j * 2, 3, 0.8, 5, 0.4, ink);
         } else {
-          box(4, 4, 15, 2, 1, '#ffe0cd');
+          box(4, 4, 15, 2, 1, ink);
           box(4, 4, 10 + 4 * Math.sin(t * 3 + i), 2, 1, orange);
           for (let j = 0; j < 3; j++)
             beacon(

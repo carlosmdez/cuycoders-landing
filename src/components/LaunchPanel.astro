@@ -41,7 +41,7 @@ const copy = onHosting
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
   </div>
-  <div class="deployment" data-deploy data-locale={locale}>
+  <div class="deployment" data-deploy>
     <canvas width="920" height="660" aria-hidden="true"></canvas>
     <Playback es={es} />
   </div>
@@ -98,8 +98,8 @@ const copy = onHosting
   document.querySelectorAll<HTMLElement>('[data-deploy]').forEach((root) => {
     const ctx = root.querySelector('canvas')!.getContext('2d');
     if (!ctx) return;
-    const draw = deployment(ctx, root.dataset.locale === 'es');
-    playback(root, 1, 9000, (_, t) => draw(t));
+    const draw = deployment(ctx);
+    playback(root, 1, 8000, (_, t) => draw(t));
   });
 </script>
 <style>

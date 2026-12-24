@@ -94,9 +94,9 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.lineWidth = 0.15;
   ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#ffab55');
-  light.addColorStop(0.55, orange);
-  light.addColorStop(1, '#d54306');
+  light.addColorStop(0, '#736d70');
+  light.addColorStop(0.55, ink);
+  light.addColorStop(1, '#151315');
   ctx.fillStyle = light;
   ctx.beginPath();
   for (const p of dots) {
@@ -116,7 +116,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? ink : orange;
+    const color = i % 2 ? '#ff9238' : orange;
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);
@@ -136,7 +136,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   for (const { x, y, z } of nodes) {
     if (z <= 0) continue;
     circle(x, y, 1.8, '#ff9d4d55');
-    circle(x, y, 1, ink);
+    circle(x, y, 1, orange);
     circle(x, y, 0.55, porcelain);
   }
   // Only the near half of the satellite trail crosses the globe.
