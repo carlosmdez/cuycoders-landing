@@ -13,9 +13,9 @@ const { locale } = Astro.props as { locale: Locale };
     const coast = id === 'coast';
     const skin = coast ? '#e29d6d' : night ? '#c77d52' : '#ffbe8e';
     const shirt = coast
-      ? 'var(--panel-mist)'
+      ? 'var(--panel-sky)'
       : night
-        ? 'var(--panel-sand)'
+        ? 'var(--panel-sage)'
         : 'var(--panel-peach)';
 
     return (
@@ -24,7 +24,7 @@ const { locale } = Astro.props as { locale: Locale };
           <linearGradient id={id} x2="0" y2="1">
             <stop
               stop-color={
-                coast ? 'var(--panel-mist)' : night ? '#29233e' : '#ffac66'
+                coast ? 'var(--panel-sky)' : night ? '#29233e' : '#ffac66'
               }
             />
             <stop

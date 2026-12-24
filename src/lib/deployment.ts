@@ -125,14 +125,16 @@ export function deployment(c: CanvasRenderingContext2D) {
     dot(0, -17, 19.3, steel(19));
     dot(0, -17, 17.4, enamel(-17, 17));
     dot(0, -17, 15, ink);
-    const glass = c.createRadialGradient(-6, -25, 1, 0, -17, 14);
-    glass.addColorStop(0, '#736d69');
-    glass.addColorStop(0.63, '#343134');
-    glass.addColorStop(1, '#131114');
+    const glass = c.createRadialGradient(4, -12, 1, 0, -17, 14);
+    glass.addColorStop(0, '#fffdf8');
+    glass.addColorStop(0.7, '#e3e8e9');
+    glass.addColorStop(0.93, '#cad1d3');
+    glass.addColorStop(1, '#999fa2');
     dot(0, -17, 14, glass);
-    shape('M-11 -20Q-9 -28 1 -28', 'transparent', '#ffffffad', 1.45);
-    shape('M6 -6Q10 -8 11 -12', 'transparent', '#ffbc7877', 0.8);
-    if (loaded === 3) shape('M-7 -17l5 5 10-11', 'transparent', porcelain, 3);
+    shape('M-12 -16Q-12 -30 4 -28L-9 -12Z', '#ffffff73');
+    shape('M-11 -20Q-9 -28 1 -28', 'transparent', porcelain, 1.45);
+    shape('M6 -6Q10 -8 11 -12', 'transparent', '#ffffffda', 0.8);
+    if (loaded === 3) shape('M-7 -17l5 5 10-11', 'transparent', ink, 3);
     box(-12, 8.6, 24, 7, 3.5, ink);
     for (let i = 0; i < 3; i++) {
       const x = (i - 1) * 7.3;
@@ -194,8 +196,10 @@ export function deployment(c: CanvasRenderingContext2D) {
     );
     box(-31, 0, 31, 23, 3, finish(-31, 0, ['#f9a658', '#ffdbac', '#ffbd7d']));
     shape('M-27 13l8-9m-4 14 11-13', 'transparent', '#ffffff96', 2);
-    box(7, 0, 23, 34, 3, finish(7, 30, ['#595458', ink]));
-    dot(12, 18, 1.8, apricot);
+    box(6, -1, 25, 35, 3, edge);
+    box(8, 1, 21, 32, 1.5, finish(8, 29, ['#ccd4d6', porcelain, '#dfe5e5']));
+    shape('M11 15l9-11m-6 16 12-14', 'transparent', porcelain, 2);
+    box(10, 16, 2.6, 8, 1.3, '#605958');
     box(-46, 33, 92, 5, 2.5, steel(46));
     for (let i = 0; i < 5; i++) {
       const x = -45 + i * 18;

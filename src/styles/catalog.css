@@ -22,14 +22,32 @@
   grid-template-columns: 1fr 1fr;
   gap: 32px 44px;
 }
+@media (min-width: 691px) {
+  /* Share the card height while keeping the price comparison in its own row. */
+  .catalog .collection {
+    row-gap: 0;
+  }
+  .catalog .collection > div {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+  .catalog .collection > div:nth-child(n + 3) {
+    margin-top: 32px;
+  }
+  .catalog .collection details {
+    align-self: start;
+  }
+}
 @media (max-width: 970px) {
   .catalog .collection {
-    gap: 28px;
+    column-gap: 28px;
   }
 }
 @media (max-width: 690px) {
   .catalog .collection {
     grid-template-columns: 1fr;
+    row-gap: 28px;
   }
   .catalog > header {
     flex-wrap: wrap;

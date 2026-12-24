@@ -21,13 +21,20 @@
   /* Logo orange, for large display type only. */
   --accent-display: #d05a1c;
   --accent-soft: #fbd3b1;
-  /* Peach highlights actions. Warm neutrals separate content and artwork. */
-  --tint-peach: #ffe6d3;
-  --tint-sand: #fbf3eb;
-  --tint-mist: #efedeb;
-  --panel-peach: #ffac68;
-  --panel-mist: #ccc6c2;
-  --panel-sand: #ffdab9;
+  /* Violet is the second brand voice: icons and supporting surfaces. */
+  --violet: #6b57b0;
+  --violet-deep: #43347a;
+  /* Pastel surfaces, each with a stronger partner used inside illustrations. */
+  --tint-peach: #fce4d2;
+  --tint-lilac: #ebe6f8;
+  --tint-sky: #e0eef5;
+  --tint-sage: #e4f2ea;
+  --tint-sand: #faf1e8;
+  --panel-peach: #fab278;
+  --panel-lilac: #b9b0e6;
+  --panel-sky: #abd8ed;
+  --panel-sage: #b9d7c4;
+  /* Finish shared by every pastel surface: light from above, a fine edge, a soft lift. */
   --light: linear-gradient(180deg, #ffffffa6, #ffffff00 75%);
   --edge: inset 0 0 0 1px #211d1f12;
   --lift: 0 1px 2px #211d1f0a, 0 20px 36px -28px #211d1f59;
@@ -72,6 +79,33 @@
   --radius-card: 12px;
   --radius-panel: 20px;
   --radius-pill: 999px;
+}
+/* Keep the color of a service consistent from its card to the detail page. */
+[data-service-art='web'],
+.pastel-cards > :nth-child(4n + 1) {
+  --tint: var(--tint-peach);
+  --panel: var(--panel-peach);
+}
+[data-service-art='mobile'],
+.pastel-cards > :nth-child(4n + 2) {
+  --tint: var(--tint-sky);
+  --panel: var(--panel-sky);
+}
+[data-service-art='systems'],
+.pastel-cards > :nth-child(4n + 3) {
+  --tint: var(--tint-lilac);
+  --panel: var(--panel-lilac);
+}
+[data-service-art='tech'],
+.pastel-cards > :nth-child(4n + 4) {
+  --tint: var(--tint-sage);
+  --panel: var(--panel-sage);
+}
+[data-service-art] {
+  background: var(--light), var(--tint);
+  box-shadow: var(--edge);
+  display: grid;
+  place-items: center;
 }
 * {
   box-sizing: border-box;
@@ -155,7 +189,7 @@ textarea {
   caret-color: var(--accent);
 }
 * {
-  scrollbar-color: #d7ccc5 var(--paper);
+  scrollbar-color: #cfc3d6 var(--paper);
   scrollbar-width: thin;
 }
 .wrap {
@@ -565,7 +599,7 @@ textarea {
 }
 .case-visual {
   height: 220px;
-  background: var(--tint-sand);
+  background: var(--tint-sage);
   border-radius: var(--radius-card);
   display: grid;
   place-items: center;
@@ -575,7 +609,7 @@ textarea {
   background: var(--tint-peach);
 }
 .case-2 .case-visual {
-  background: var(--tint-mist);
+  background: var(--tint-sky);
 }
 .case-item h3 {
   margin-top: 23px;
@@ -761,7 +795,7 @@ textarea {
 }
 /* Contact */
 .contact-section {
-  background: var(--tint-sand);
+  background: var(--tint-lilac);
 }
 .contact-grid {
   display: grid;
@@ -817,14 +851,14 @@ textarea {
   font-weight: 600;
 }
 .field:focus-within label {
-  color: var(--ink);
+  color: var(--violet-deep);
 }
 .field label::after {
   content: '';
   flex: none;
   width: 17px;
   height: 16px;
-  background: var(--accent-hover);
+  background: var(--violet);
   clip-path: polygon(
     35% 15%,
     46% 47%,
@@ -854,25 +888,25 @@ textarea {
 .field select,
 .field textarea {
   background: var(--paper-raised);
-  border: 1px solid #998e87;
+  border: 1px solid #9c93ac;
   border-radius: 10px;
   padding: 12px 14px;
   font-size: var(--text-body);
   width: 100%;
   color: var(--ink);
-  caret-color: var(--accent-hover);
+  caret-color: var(--violet);
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease;
 }
 .field :is(input, select, textarea):focus {
-  border-color: var(--accent-hover);
-  outline: 1px solid var(--accent-hover);
+  border-color: var(--violet);
+  outline: 1px solid var(--violet);
   outline-offset: 0;
-  box-shadow: 0 0 0 5px #fa691c1c;
+  box-shadow: 0 0 0 5px #6b57b01c;
 }
 .field:focus-within .select-wrap > svg {
-  color: var(--accent-hover);
+  color: var(--violet);
 }
 @media (forced-colors: active) {
   .field :is(input, select, textarea):focus {
@@ -882,7 +916,7 @@ textarea {
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--muted);
+  color: #71667a;
 }
 .field textarea {
   resize: vertical;
@@ -894,7 +928,7 @@ textarea {
   overflow: hidden;
 }
 .contact-form .button:focus-visible {
-  outline: 2px solid var(--accent-hover);
+  outline: 2px solid var(--violet);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {

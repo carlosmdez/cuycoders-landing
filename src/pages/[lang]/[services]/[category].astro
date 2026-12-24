@@ -94,7 +94,7 @@ const schema = [
           <ArrowUpRight size={18} />
         </a>
       </div>
-      <div class:list={['art', s.id]}>
+      <div class="art" data-service-art={s.id}>
         <ServiceArt id={s.id} />
       </div>
     </header>
@@ -105,9 +105,9 @@ const schema = [
           ? 'Precios iniciales en pesos mexicanos, con impuestos incluidos. Los plazos son estimados y cuentan desde que tenemos el contenido y los accesos. En la propuesta confirmamos alcance, fecha y total.'
           : 'Starting prices in Mexican pesos, taxes included. Timelines are estimates that begin once we have the content and access. The proposal confirms scope, date and total.'}
       </p>
-      <div class="offers">
+      <div class="offers pastel-cards">
         {options.map((item) => (
-          <article class:list={['offer', s.id]}>
+          <article class="offer">
             <div class="summary">
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
@@ -245,25 +245,11 @@ const schema = [
   }
   .art {
     border-radius: 28px;
-    --tint: var(--tint-peach);
-    background: var(--light), var(--tint);
-    box-shadow: var(--edge);
-    display: grid;
-    place-items: center;
     padding: 24px;
   }
   .art :global(svg) {
     width: 82%;
     max-width: 320px;
-  }
-  .mobile {
-    --tint: var(--tint-mist);
-  }
-  .systems {
-    --tint: var(--tint-sand);
-  }
-  .tech {
-    --tint: var(--tint-sand);
   }
   .options {
     grid-template-columns: 1fr 1.65fr;
@@ -384,17 +370,7 @@ const schema = [
   .summary {
     display: flex;
     flex-direction: column;
-    --tint: var(--tint-peach);
-    background: var(--tint);
-  }
-  .mobile .summary {
-    --tint: var(--tint-mist);
-  }
-  .systems .summary {
-    --tint: var(--tint-sand);
-  }
-  .tech .summary {
-    --tint: var(--tint-sand);
+    background: var(--light), var(--tint);
   }
   .summary h3 {
     font-size: 23px;

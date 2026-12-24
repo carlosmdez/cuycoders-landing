@@ -12,7 +12,7 @@ const { variant, title, href, heading: Heading, action } = Astro.props;
 ---
 
 <a class:list={['category', variant]} href={href}>
-  <div class="art">
+  <div class="art" data-service-art={variant}>
     <slot name="art" />
   </div>
   <div class="copy">
@@ -33,29 +33,11 @@ const { variant, title, href, heading: Heading, action } = Astro.props;
   }
   .category {
     gap: 24px;
-    --panel: var(--panel-peach);
-    --tile: var(--tint-peach);
-  }
-  .mobile {
-    --panel: var(--panel-mist);
-    --tile: var(--tint-mist);
-  }
-  .systems {
-    --panel: var(--panel-sand);
-    --tile: var(--tint-sand);
-  }
-  .tech {
-    --panel: var(--panel-sand);
-    --tile: var(--tint-sand);
   }
   .art {
     width: 35%;
     flex: none;
     border-radius: 16px;
-    background: var(--light), var(--tile);
-    box-shadow: var(--edge);
-    display: grid;
-    place-items: center;
     min-height: 164px;
   }
   .art :global(svg) {
@@ -78,6 +60,20 @@ const { variant, title, href, heading: Heading, action } = Astro.props;
     font-size: 15px;
     font-weight: 600;
     gap: 8px;
+  }
+  @media (min-width: 691px) {
+    .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-self: stretch;
+      flex: 1;
+    }
+  }
+  @media (min-width: 971px) {
+    .copy {
+      padding-block: 8px;
+    }
   }
   @media (max-width: 970px) {
     .category {
