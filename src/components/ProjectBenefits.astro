@@ -1,7 +1,6 @@
 ---
 import { FileText, PanelsTopLeft, LifeBuoy } from '@lucide/astro';
 import type { Locale } from '../i18n/content';
-import { supportDays } from '../i18n/values';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const benefits = [
@@ -22,11 +21,11 @@ const benefits = [
   {
     Icon: LifeBuoy,
     title: es
-      ? `${supportDays} días de soporte`
-      : `${supportDays} days of support`,
+      ? 'Soporte real para tus aplicaciones'
+      : 'Real support for your apps',
     body: es
-      ? 'Si falla algo de lo que entregamos, lo corregimos sin costo. Después puedes contratar mantenimiento mensual.'
-      : 'If something we delivered fails, we fix it at no cost. Monthly maintenance is available afterwards.',
+      ? 'Adaptamos el soporte a tu operación. Monitoreamos las funciones clave de tu app y corregimos lo que no funcione como acordamos.'
+      : 'We tailor support to how you work. We monitor your app’s key features and fix anything that doesn’t work as agreed.',
   },
 ];
 ---
