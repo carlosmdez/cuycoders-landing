@@ -94,7 +94,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.lineWidth = 0.15;
   ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#75696c');
+  light.addColorStop(0, '#a39590');
   light.addColorStop(0.55, graphiteSoft);
   light.addColorStop(1, graphite);
   ctx.fillStyle = light;
@@ -116,7 +116,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? '#ff9238' : orange;
+    const color = i % 2 ? '#fda05c' : orange;
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);

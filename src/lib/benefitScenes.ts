@@ -92,7 +92,7 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       ctx.beginPath();
       ctx.moveTo(x * r, y * r);
       ctx.lineTo(x * 40, y * 40);
-      stroke(i / 16 <= value ? mist : '#75696c', i % 4 === 0 ? 2.2 : 1.5);
+      stroke(i / 16 <= value ? mist : '#a39590', i % 4 === 0 ? 2.2 : 1.5);
     }
     ctx.rotate(start + sweep * value);
     ctx.beginPath();

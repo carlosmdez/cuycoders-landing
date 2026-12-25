@@ -152,7 +152,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     ctx.translate(56, 46);
     ctx.rotate(-0.08);
     const phase = (t / 3) % 1;
-    const accent = '#fa7628';
+    const accent = '#fb9148';
     for (const sign of [-1, 1]) {
       ctx.save();
       ctx.scale(sign, sign);
