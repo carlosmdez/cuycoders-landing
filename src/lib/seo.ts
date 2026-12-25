@@ -43,7 +43,6 @@ export function serviceSchema(
     description: service.description,
     serviceType: service.type,
     url: new URL(service.path, site).href,
-    areaServed: { '@type': 'Country', name: 'México' },
     provider: { '@type': 'Organization', name: 'Cuy Coders', url: site?.href },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

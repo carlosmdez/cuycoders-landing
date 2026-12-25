@@ -40,8 +40,8 @@ export function catalog(locale: Locale) {
       name: tr('Páginas web', 'Websites'),
       hint: tr('Para darte a conocer', 'To introduce your business'),
       title: tr(
-        'Diseño y desarrollo de páginas web en México',
-        'Website design and development in Mexico',
+        'Diseño y desarrollo de páginas web',
+        'Website design and development',
       ),
       goal: tr(
         'Quiero conseguir clientes por internet',

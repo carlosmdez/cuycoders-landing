@@ -95,8 +95,7 @@ const copy = {
         'Recibimos tu mensaje. Nos pondremos en contacto contigo en breve.',
     },
     footer: {
-      tagline:
-        'Páginas web, aplicaciones y sistemas a medida para negocios en México y otros países.',
+      tagline: 'Páginas web, aplicaciones y sistemas a medida para negocios.',
       rights: 'Todos los derechos reservados.',
     },
     common: {
@@ -199,8 +198,7 @@ const copy = {
       success: 'We’ve received your message. We’ll contact you shortly.',
     },
     footer: {
-      tagline:
-        'Websites, apps and custom systems for businesses in Mexico and abroad.',
+      tagline: 'Websites, apps and custom systems for businesses.',
       rights: 'All rights reserved.',
     },
     common: {
