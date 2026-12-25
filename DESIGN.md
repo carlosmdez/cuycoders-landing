@@ -376,7 +376,9 @@ Navigation stays light and directly attached to the page canvas.
 
 ### Illustration
 
-Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a thin warm edge and a soft shadow.
+Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a soft shadow.
+
+Graphite carries the main shape (frames, handles, lids), white and peach fill surfaces, and orange marks one or two details, preferably the one that moves. On graphite sections, invert it: light shapes with the orange detail.
 
 - **SVG scenes** live in `src/components/art/`. Place them with `<Art id="…" />` and reuse the browser and phone frames from `src/assets/art.svg`. Use a 200 by 160 viewBox. Animate one action briefly on entry, allow replay on hover and keep the complete composition readable without motion.
 - **Canvas scenes** in `src/lib` power the hero, project benefits (`Values.astro`), Experience and About. The home page pairs four selectable benefits with one animated scene. Keep the software examples on the About page. Keep playback controls and use `src/lib/motionPalette.ts`.

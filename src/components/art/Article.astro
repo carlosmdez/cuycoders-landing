@@ -18,7 +18,7 @@ const { id } = Astro.props as { id: Topic };
 {id === 'checklist' && (
   <g transform="rotate(-6 100 80)">
     <use href={`${parts}#sheet`} />
-    <rect x="78" y="10" width="44" height="14" rx="6" fill="#ff9147" />
+    <rect x="78" y="10" width="44" height="14" rx="6" fill="var(--graphite)" />
     {[0, 1, 2].map((i) => (
       <g transform={`translate(73 ${52 + i * 28})`}>
         <path
@@ -31,7 +31,7 @@ const { id } = Astro.props as { id: Topic };
         />
         <path
           d={`M20 0h${i === 1 ? 28 : 39}`}
-          stroke="#f4c7a4"
+          stroke="var(--line-soft)"
           stroke-width="6"
         />
       </g>
@@ -42,13 +42,11 @@ const { id } = Astro.props as { id: Topic };
   <g transform="rotate(6 100 80)">
     <path
       d="M99 21Q75 38 47 39v34q0 49 52 72 52-23 52-72V39Q123 38 99 21"
-      fill="#d88a56"
+      fill="var(--ink-deep)"
     />
     <path
       d="M100 18Q76 35 48 36v34q0 49 52 72 52-23 52-72V36Q124 35 100 18"
-      fill="var(--paper)"
-      stroke="var(--outline)"
-      stroke-width="1.2"
+      fill="var(--graphite)"
     />
     <path
       class="draw"
@@ -63,10 +61,17 @@ const { id } = Astro.props as { id: Topic };
   <g transform="rotate(-6 100 80)">
     <path
       d="M72 70V47a28 28 0 1 1 56 0V70"
-      stroke="#f8a867"
+      stroke="var(--graphite)"
       stroke-width="12"
     />
-    <rect x="49" y="60" width="100" height="80" rx="17" fill="#dc9361" />
+    <rect
+      x="49"
+      y="60"
+      width="100"
+      height="80"
+      rx="17"
+      fill="var(--ink-deep)"
+    />
     <rect
       x="50"
       y="57"
@@ -74,7 +79,8 @@ const { id } = Astro.props as { id: Topic };
       height="80"
       rx="17"
       fill="var(--paper)"
-      stroke="var(--outline)"
+      stroke="var(--graphite)"
+      stroke-width="1.6"
     />
     <g class="pulse" fill="var(--orange)">
       <circle cx="100" cy="91" r="10" />
@@ -86,37 +92,22 @@ const { id } = Astro.props as { id: Topic };
   <g class="lens">
     <path d="M117 98l40 39" stroke="#df7a36" stroke-width="17" />
     <path d="M118 96l40 39" stroke="#ff9a51" stroke-width="16" />
-    <circle
-      cx="86"
-      cy="65"
-      r="44"
-      fill="var(--paper)"
-      stroke="#ed965d"
-      stroke-width="1.2"
-    />
-    <circle
-      cx="86"
-      cy="65"
-      r="35"
-      fill="#ffead9"
-      stroke="#ffcea9"
-      stroke-width="1.2"
-    />
-    <path d="M64 61q2-15 18-18" stroke="white" stroke-width="6" />
+    <circle cx="86" cy="65" r="44" fill="var(--graphite)" />
+    <circle cx="86" cy="65" r="35" fill="var(--paper)" />
+    <path d="M64 61q2-15 18-18" stroke="var(--tint-peach)" stroke-width="6" />
   </g>
 )}
 {id === 'price' && (
   <g transform="rotate(-33 100 80)">
     <path
       d="M41 42h84l40 40-40 40H41q-10 0-10-10V52q0-10 10-10"
-      fill="#d88d5a"
+      fill="var(--ink-deep)"
     />
     <path
       d="M43 40h84l40 40-40 40H43q-10 0-10-10V50q0-10 10-10"
-      fill="var(--paper)"
-      stroke="var(--outline)"
+      fill="var(--graphite)"
     />
-    <circle cx="133" cy="80" r="7" fill="#ffddbc" stroke="#ef9b69" />
+    <circle cx="133" cy="80" r="7" fill="var(--tint-peach)" />
     <path
       class="draw"
       pathLength="1"
@@ -138,9 +129,7 @@ const { id } = Astro.props as { id: Topic };
     <path
       class="pulse"
       d="M149 14Q152 36 173 39Q152 42 149 64Q146 42 125 39Q146 36 149 14"
-      fill="var(--paper)"
-      stroke="var(--outline)"
-      stroke-width="1.4"
+      fill="var(--graphite)"
     />
   </g>
 )}

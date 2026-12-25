@@ -6,46 +6,46 @@
       <stop offset="1" stop-color="#ffecdf"/>
     </radialGradient>
     <linearGradient id="edge" x2="0" y2="1">
-      <stop stop-color="#fce1cd"/>
-      <stop offset=".67" stop-color="#e8b495"/>
-      <stop offset="1" stop-color="#ac8575"/>
+      <stop stop-color="#4a4043"/>
+      <stop offset="1" stop-color="#171314"/>
     </linearGradient>
   </defs>
   <g id="browser">
     <rect x="15" y="24" width="168" height="116" rx="10" fill="url(#edge)"/>
-    <rect x="16" y="21" width="168" height="116" rx="10" fill="url(#paper)" stroke="#ef9a65" stroke-width=".95"/>
-    <path d="M16 38H184" stroke="#ffcaa6" stroke-width=".55"/>
+    <rect x="16" y="21" width="168" height="116" rx="10" fill="url(#paper)" stroke="#292326" stroke-width="1.6"/>
+    <path d="M16 38V31a10 10 0 0 1 10-10H174a10 10 0 0 1 10 10V38Z" fill="#292326"/>
     <circle cx="27" cy="29.5" r="2" fill="#fa691c"/>
-    <circle cx="34" cy="29.5" r="2" fill="#ffae63"/>
-    <circle cx="41" cy="29.5" r="2" fill="#ffdcc4"/>
-    <rect x="64" y="26" width="72" height="7" rx="3.5" fill="#ffeadd"/>
-    <rect x="84" y="28.5" width="32" height="2" rx="1" fill="#e9a479"/>
-    <path d="M161 27h10m-10 2.5h10m-10 2.5h10" stroke="#463936" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="34" cy="29.5" r="2" fill="#fce4d2"/>
+    <circle cx="41" cy="29.5" r="2" fill="#cbbdb5"/>
+    <rect x="64" y="26" width="72" height="7" rx="3.5" fill="#4a4043"/>
+    <rect x="84" y="28.5" width="32" height="2" rx="1" fill="#cbbdb5"/>
+    <path d="M161 27h10m-10 2.5h10m-10 2.5h10" stroke="#fdfbf9" stroke-width=".9" stroke-linecap="round"/>
   </g>
   <g id="phone">
     <rect x="61.5" y="11" width="76" height="140" rx="13" fill="url(#edge)"/>
-    <rect x="63" y="9" width="76" height="140" rx="13" fill="url(#paper)" stroke="#ef9a65" stroke-width=".95"/>
-    <rect x="92" y="14" width="18" height="2.8" rx="1.4" fill="#c0886b"/>
-    <rect x="91" y="143" width="20" height="1.5" rx=".75" fill="#dfa98a"/>
+    <rect x="63" y="9" width="76" height="140" rx="13" fill="#292326"/>
+    <rect x="67" y="13" width="68" height="132" rx="9.5" fill="url(#paper)"/>
+    <rect x="92" y="17" width="18" height="4" rx="2" fill="#292326"/>
+    <rect x="91" y="140" width="20" height="1.5" rx=".75" fill="#cbbdb5"/>
   </g>
   <g id="cloud">
     <path d="M54 125a29 29 0 0 1-1-58 42 42 0 0 1 81-9 34 34 0 0 1 12 67Z" fill="url(#edge)"/>
-    <path d="M55 122a29 29 0 0 1-1-58 42 42 0 0 1 81-9 34 34 0 0 1 12 67Z" fill="url(#paper)" stroke="#ef9a65" stroke-width="1.2"/>
+    <path d="M55 122a29 29 0 0 1-1-58 42 42 0 0 1 81-9 34 34 0 0 1 12 67Z" fill="#292326"/>
   </g>
   <g id="bubble" stroke-linejoin="round">
-    <path d="M43 30h79a18 18 0 0 1 18 18v30a18 18 0 0 1-18 18H62L38 109l3-13q-16-2-16-18V48a18 18 0 0 1 18-18Z" fill="url(#edge)"/>
-    <path d="M44 28h79a18 18 0 0 1 18 18v30a18 18 0 0 1-18 18H62L39 106l3-12q-16-2-16-18V46a18 18 0 0 1 18-18Z" fill="url(#paper)" stroke="#ef9a65"/>
+    <path d="M43 30h79a18 18 0 0 1 18 18v30a18 18 0 0 1-18 18H62L38 109l3-13q-16-2-16-18V48a18 18 0 0 1 18-18Z" fill="#cbbdb5"/>
+    <path d="M44 28h79a18 18 0 0 1 18 18v30a18 18 0 0 1-18 18H62L39 106l3-12q-16-2-16-18V46a18 18 0 0 1 18-18Z" fill="url(#paper)"/>
   </g>
   <g id="node">
     <circle cy="2" r="20" fill="url(#edge)"/>
-    <circle r="20" fill="url(#paper)" stroke="#ef9a65"/>
+    <circle r="20" fill="url(#paper)" stroke="#292326" stroke-width="1.6"/>
   </g>
   <g id="sheet">
     <rect x="50" y="18" width="98" height="128" rx="12" fill="url(#edge)"/>
-    <rect x="51" y="15" width="98" height="128" rx="12" fill="url(#paper)" stroke="#ef9a65"/>
+    <rect x="51" y="15" width="98" height="128" rx="12" fill="url(#paper)" stroke="#292326" stroke-width="1.6"/>
   </g>
   <g id="card">
     <rect x="26" y="35" width="146" height="96" rx="13" fill="url(#edge)"/>
-    <rect x="27" y="32" width="146" height="96" rx="13" fill="url(#paper)" stroke="#ef9a65"/>
+    <rect x="27" y="32" width="146" height="96" rx="13" fill="#292326"/>
   </g>
 </svg>
