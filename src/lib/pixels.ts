@@ -1,4 +1,4 @@
-import { orange, apricot, edge } from './motionPalette';
+import { graphite, mist, orange, peach } from './motionPalette';
 import { devices } from './devices';
 import { drawGlobe } from './globe';
 const width = 112,
@@ -64,7 +64,7 @@ export function animatePixels(root: HTMLElement) {
   );
   const duration = 5600;
   const shared = Math.min(...scenes.map((scene) => scene.length));
-  const colors = ['#ffc99e', orange, edge, apricot];
+  const colors = [peach, orange, graphite, mist];
   const render = (time: number) => {
     const step = Math.floor(time / duration) % scenes.length;
     const phase = time % duration;

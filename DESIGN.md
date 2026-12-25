@@ -247,6 +247,11 @@ The palette follows the CC monogram: graphite and orange on warm paper. There is
 
 Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
 
+### Graphite blocks
+
+- **Graphite** (`--graphite`, through the `.on-graphite` class): The team band (`Studio.astro`) and the closing panel (`Closing.astro`). Headings use `--on-graphite`, paragraphs `--on-graphite-muted`, and the focus ring switches to `--cuy`.
+- Use it for at most two blocks per page, never next to each other, so the filled orange button inside stands out.
+
 ### Launch panel
 
 `LaunchPanel.astro` uses the same light peach surface as the service illustrations. A paper plane follows a curved route to represent publishing.
@@ -349,7 +354,7 @@ Cards keep content readable and illustrations soft-edged.
 
 - **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
 - **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
-- **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
+- **Offer tickets** (`[category].astro`): One full-width white ticket per option: name and audience, what it includes, and a peach stub past a dashed perforation with the price, time and a quiet button that prefills the contact message. A graphite strip offers a recommendation.
 - **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
 
 ### Inputs / Fields
@@ -371,7 +376,9 @@ Navigation stays light and directly attached to the page canvas.
 
 ### Illustration
 
-Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a thin warm edge and a soft shadow.
+Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a soft shadow.
+
+A softened graphite (`#857570`, lighter than the page sections) carries the main shape (frames, handles, lids), white and peach fill surfaces, and orange marks one or two details, preferably the one that moves. Large shapes that hold an orange mark stay white with a graphite outline. On graphite sections, invert it: light shapes with the orange detail.
 
 - **SVG scenes** live in `src/components/art/`. Place them with `<Art id="…" />` and reuse the browser and phone frames from `src/assets/art.svg`. Use a 200 by 160 viewBox. Animate one action briefly on entry, allow replay on hover and keep the complete composition readable without motion.
 - **Canvas scenes** in `src/lib` power the hero, project benefits (`Values.astro`), Experience and About. The home page pairs four selectable benefits with one animated scene. Keep the software examples on the About page. Keep playback controls and use `src/lib/motionPalette.ts`.

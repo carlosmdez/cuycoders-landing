@@ -1,9 +1,15 @@
-import { apricot, edge, orange, porcelain } from './motionPalette';
+import {
+  graphite,
+  graphiteDeep,
+  graphiteSoft,
+  mist,
+  orange,
+  peach,
+  porcelain,
+} from './motionPalette';
 
 const pi = Math.PI;
 const turn = 2 * pi;
-const peach = '#ffe1ca';
-const trim = '#cf804b';
 
 function ease(t: number, start: number, end: number) {
   const u = Math.max(0, Math.min(1, (t - start) / (end - start)));
@@ -68,8 +74,8 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       0.69 * ease(t, 0.75, 2.2) -
       0.12 * ease(t, 2.2, 2.7) +
       0.07 * Math.sin(t * 3) * ease(t, 2.7, 3.4);
-    disc(-1, 3, 60, '#cf9068');
-    disc(0, 0, 60, paper, edge);
+    disc(-1, 3, 60, graphiteDeep);
+    disc(0, 0, 60, paper, graphite);
     for (const [fraction, color] of [
       [1, peach],
       [value, orange],
@@ -86,7 +92,7 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       ctx.beginPath();
       ctx.moveTo(x * r, y * r);
       ctx.lineTo(x * 40, y * 40);
-      stroke(i / 16 <= value ? trim : '#f2c6a9', i % 4 === 0 ? 2.2 : 1.5);
+      stroke(i / 16 <= value ? graphite : mist, i % 4 === 0 ? 2.2 : 1.5);
     }
     ctx.rotate(start + sweep * value);
     ctx.beginPath();
@@ -95,8 +101,8 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
     ctx.lineTo(42, 0.8);
     ctx.lineTo(-7, 3.4);
     ctx.closePath();
-    fill(orange);
-    disc(0, 0, 8, orange);
+    fill(graphite);
+    disc(0, 0, 8, graphite);
     disc(0, 0, 3.3, porcelain);
   }
 
@@ -108,13 +114,13 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       for (let i = -2; i <= 2; i++) {
         const x = i * 15;
         const phase = (t * 0.65 + side * 0.25 + i * 0.07 + 1) % 1;
-        box(x - 2.4, -58, 4.8, 16, 2, apricot);
-        disc(x, -56 + 12 * phase, 2.4, orange);
+        box(x - 2.4, -58, 4.8, 16, 2, graphite);
+        disc(x, -56 + 12 * phase, 2, orange);
       }
     }
-    box(-46, -42, 90, 90, 16, '#d59164');
-    box(-45, -45, 90, 90, 16, paper, edge);
-    box(-34, -34, 68, 68, 11, '#fff0e4', '#ffd4b5');
+    box(-46, -42, 90, 90, 16, graphiteDeep);
+    box(-45, -45, 90, 90, 16, graphite);
+    box(-34, -34, 68, 68, 11, paper);
     const scale = 0.88 + 0.12 * Math.sin(t * 3);
     ctx.scale(scale, scale);
     ctx.rotate((pi / 2) * ease(t, 1.2, 3));
@@ -138,10 +144,10 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
     ctx.lineTo(-26, -28);
     ctx.arc(0, -28, 26, pi, turn);
     ctx.lineTo(26, -3);
-    stroke('#f9a360', 11);
+    stroke(graphite, 11);
     ctx.restore();
-    box(-49, -10, 96, 70, 15, '#df9766');
-    box(-48, -13, 96, 70, 15, paper, edge);
+    box(-49, -10, 96, 70, 15, graphiteDeep);
+    box(-48, -13, 96, 70, 15, paper, graphite);
     const confirmed = ease(t, 2.8, 3.1);
     ctx.globalAlpha = 1 - confirmed;
     disc(0, 17, 9, orange);
@@ -159,26 +165,26 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
     ctx.translate(0, 8 - 8 * packed);
     ctx.rotate(-0.055 * (1 - closed));
     const top = -14 - 10 * packed;
-    box(-21, top - 21, 42, 30, 8, apricot);
-    box(-14, top - 14, 28, 22, 3, '#fce6d5');
-    box(-61, top, 122, 70, 12, trim);
+    box(-21, top - 21, 42, 30, 8, graphiteSoft);
+    box(-14, top - 14, 28, 22, 3, peach);
+    box(-61, top, 122, 70, 12, graphiteDeep);
 
     ctx.save();
     ctx.beginPath();
     ctx.rect(-60, -80, 120, 119);
     ctx.clip();
     ctx.translate(0, -33 + 70 * packed);
-    box(-43, -30, 86, 61, 7, paper, edge);
+    box(-43, -30, 86, 61, 7, paper, graphite);
     path('M-17 -9l-10 9 10 9M17 -9l10 9-10 9M5 -14l-10 28', orange, 4);
     ctx.restore();
 
-    box(-62, 3, 124, 49, 11, '#d67634');
-    box(-62, 0, 124, 49, 11, '#ff974c');
+    box(-62, 3, 124, 49, 11, graphiteDeep);
+    box(-62, 0, 124, 49, 11, graphite);
     if (closed > 0) {
       ctx.save();
       ctx.translate(0, top);
       ctx.scale(1, closed);
-      box(-62, 0, 124, 39, 11, paper, edge);
+      box(-62, 0, 124, 39, 11, paper, graphite);
       box(-10, 32, 20, 14, 4, orange);
       box(-5, 38, 10, 2, 1, porcelain);
       ctx.restore();

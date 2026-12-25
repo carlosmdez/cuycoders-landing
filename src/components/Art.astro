@@ -58,11 +58,13 @@ const { id } = Astro.props as { id: ArtId };
 </script>
 <style is:global>
   .illustration {
-    --apricot: #ffb77b;
-    --orange: #fa7628;
-    --outline: #ee9861;
+    /* Orange marks one or two details per scene; a softened graphite carries the shape. */
+    --graphite: #857570;
+    --orange: #fb9148;
+    --ink-deep: #6b5c57;
+    --line-soft: #dccfc8;
     --paper: #fffaf6;
-    filter: drop-shadow(0 6px 5px #7338151a);
+    filter: drop-shadow(0 6px 5px #2923262e);
   }
   @media (prefers-reduced-motion: no-preference) {
     .illustration.animating-scene {

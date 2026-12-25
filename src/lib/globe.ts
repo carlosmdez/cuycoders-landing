@@ -1,4 +1,4 @@
-import { orange, porcelain } from './motionPalette';
+import { graphite, graphiteSoft, orange, porcelain } from './motionPalette';
 import { land } from './land';
 const radians = Math.PI / 180;
 const radius = 37;
@@ -75,7 +75,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ocean.addColorStop(0, '#ffffff');
   ocean.addColorStop(0.65, '#fffcfa');
   ocean.addColorStop(0.95, '#ffe5ce');
-  ocean.addColorStop(1, '#ffbd86');
+  ocean.addColorStop(1, '#efcdb4');
   circle(0, 0, radius, ocean);
   // Meridians turn with the continents. Only draw their visible arcs.
   ctx.beginPath();
@@ -90,13 +90,13 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       visible = z > 0;
     }
   }
-  ctx.strokeStyle = '#ef8e483d';
+  ctx.strokeStyle = graphite + '33';
   ctx.lineWidth = 0.15;
   ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#f2b383');
-  light.addColorStop(0.55, '#d48655');
-  light.addColorStop(1, '#ac653a');
+  light.addColorStop(0, '#bcaea8');
+  light.addColorStop(0.55, graphiteSoft);
+  light.addColorStop(1, graphite);
   ctx.fillStyle = light;
   ctx.beginPath();
   for (const p of dots) {
@@ -116,7 +116,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? '#ff9238' : orange;
+    const color = i % 2 ? '#fda05c' : orange;
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);

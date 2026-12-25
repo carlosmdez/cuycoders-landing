@@ -9,7 +9,7 @@ import { offers } from '../../../i18n/offers';
 import { commitments } from '../../../i18n/values';
 import Faq from '../../../components/Faq.astro';
 import { breadcrumbSchema, serviceSchema } from '../../../lib/seo';
-import { ArrowUpRight, ArrowRight, Check } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight, Check, Clock } from '@lucide/astro';
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
@@ -87,37 +87,22 @@ const schema = [
       </div>
     </header>
     <section class="fit">
-      <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
-      <p class="lead">{s.advice}</p>
-      <p class="lead">
-        {es
-          ? 'Los precios son iniciales, en pesos mexicanos y con impuestos incluidos. En tu propuesta confirmamos el alcance, la fecha de entrega y el total antes de empezar.'
-          : 'Prices are starting points in Mexican pesos, taxes included. Your proposal confirms the scope, delivery date and total before we begin.'}
-      </p>
+      <div class="intro">
+        <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
+        <p>{s.advice}</p>
+      </div>
       <div class="offers">
-        {options.map((item) => (
+        {options.map((item, i) => (
           <article class="offer">
-            <div class="summary">
+            <div class="about">
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
-              <p class="price">
-                {es ? 'Desde' : 'From'} <b>{money(item.amount)}</b>{' '}
-                {item.monthly ? (es ? 'al mes' : 'per month') : 'MXN'}
+              <p class="ideal">
+                <span>{es ? 'Ideal para' : 'Ideal for'}</span>
+                {item.ideal}
               </p>
             </div>
-            <dl class="facts">
-              <div>
-                <dt>{es ? 'Ideal para' : 'Ideal for'}</dt>
-                <dd>{item.ideal}</dd>
-              </div>
-              {item.time && (
-                <div>
-                  <dt>{es ? 'Plazo estimado' : 'Estimated time'}</dt>
-                  <dd>{item.time}</dd>
-                </div>
-              )}
-            </dl>
-            <div>
+            <div class="includes">
               <h4>{es ? 'Incluye' : 'Includes'}</h4>
               <ul>
                 {item.includes.map((text) => (
@@ -128,9 +113,54 @@ const schema = [
                 ))}
               </ul>
             </div>
+            <div class="stub">
+              <p class="price">
+                <span>{es ? 'Desde' : 'From'}</span>
+                <b>{money(item.amount)}</b>{' '}
+                {item.monthly ? (es ? 'MXN al mes' : 'MXN per month') : 'MXN'}
+              </p>
+              {item.time && (
+                <p class="time">
+                  <Clock size={15} aria-hidden="true" />
+                  <span class="sr-only">
+                    {es ? 'Plazo estimado:' : 'Estimated time:'}
+                  </span>
+                  {item.time}
+                </p>
+              )}
+              <a
+                class="button button-secondary"
+                href={`${contact}&plan=${s.id}-${i + 1}`}
+                aria-label={(es ? 'Cotizar ' : 'Get a quote for ') + item.title}
+              >
+                {es ? 'Cotizar' : 'Get a quote'}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
           </article>
         ))}
+        <div class="help on-graphite">
+          <div>
+            <h3>
+              {es ? '¿No sabes cuál elegir?' : 'Not sure which one to choose?'}
+            </h3>
+            <p>
+              {es
+                ? 'Cuéntanos qué necesitas y te recomendamos una opción.'
+                : 'Tell us what you need and we’ll recommend an option.'}
+            </p>
+          </div>
+          <a class="button button-primary" href={contact}>
+            {es ? 'Pedir recomendación' : 'Get a recommendation'}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
       </div>
+      <p class="terms">
+        {es
+          ? 'Los precios son iniciales, en pesos mexicanos y con impuestos incluidos. En tu propuesta confirmamos el alcance, la fecha de entrega y el total antes de empezar.'
+          : 'Prices are starting points in Mexican pesos, taxes included. Your proposal confirms the scope, delivery date and total before we begin.'}
+      </p>
       <h3 class="included-title">{included.title}</h3>
       <dl class="included">
         {included.items.map(([name, text]) => (
@@ -232,10 +262,20 @@ const schema = [
     padding-block: 64px;
     border-top: 1px solid var(--line);
   }
-  .lead {
-    margin-top: 14px;
-    max-width: 68ch;
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 14px 7%;
+  }
+  .intro p,
+  .terms {
     text-wrap: pretty;
+  }
+  .terms {
+    margin-top: 22px;
+    max-width: 92ch;
+    font-size: var(--text-ui);
   }
   ul {
     margin: 0;
@@ -259,43 +299,124 @@ const schema = [
   }
   .offers {
     display: grid;
-    gap: 16px;
-    margin-top: 32px;
+    gap: 30px;
+    margin-top: 36px;
   }
+  /* A ticket: details on the left, price on a peach stub to tear off. */
   .offer {
     display: grid;
-    grid-template-columns: 1.15fr 1fr 1.1fr;
-    border-radius: var(--radius-panel);
+    grid-template-columns: 1.1fr 1.15fr 262px;
+    border-radius: 22px;
     background: var(--paper-raised);
-    border: 1px solid var(--line);
-    overflow: hidden;
+    box-shadow: var(--edge), var(--lift);
   }
-  .offer > * {
-    padding: 26px 28px;
+  .about,
+  .includes {
+    padding: 30px 0 30px 32px;
   }
-  .summary {
-    display: flex;
-    flex-direction: column;
-    background: var(--light), var(--tint-peach);
+  .includes {
+    padding-right: 28px;
   }
-  .summary h3 {
-    font-size: 23px;
+  .offer h3 {
+    font-size: 27px;
   }
-  .summary p {
-    margin-top: 8px;
-    font-size: var(--text-button);
+  .about p {
+    margin-top: 10px;
+    font-size: var(--text-body);
     line-height: 1.5;
     text-wrap: pretty;
   }
-  .summary .price {
-    margin-top: auto;
-    padding-top: 20px;
+  .about .ideal {
+    margin-top: 18px;
+    color: var(--ink);
+    font-size: var(--text-button);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .ideal span,
+  h4 {
+    display: block;
+    font: 400 var(--text-sm) / 1.5 var(--body);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .stub {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 24px 24px 28px;
+    border-left: 2px dashed #e2b594;
+    border-radius: 0 22px 22px 0;
+    background: var(--light), var(--tint-peach);
+  }
+  .price {
     font-size: var(--text-ui);
+    line-height: 1.4;
+  }
+  .price span {
+    display: block;
   }
   b {
-    font: 650 28px/1.1 var(--display);
-    letter-spacing: -0.03em;
+    font: 650 36px/1.1 var(--display);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
     color: var(--ink);
+  }
+  .time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .time :global(svg) {
+    color: var(--accent-hover);
+  }
+  .stub .button {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    padding-inline: 18px;
+  }
+  .stub :is(.price, .time):has(+ .button) {
+    margin-bottom: 22px;
+  }
+  .help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding: 30px 32px;
+    border-radius: 22px;
+  }
+  .help h3 {
+    font-size: 27px;
+    text-wrap: balance;
+  }
+  .help p {
+    margin-top: 8px;
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+  .help .button {
+    flex: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .offer .button {
+      transition:
+        background-color var(--duration-hover) ease,
+        transform var(--duration-press) var(--ease-out);
+    }
+    .offer:hover .button {
+      background: var(--cuy);
+      box-shadow: none;
+    }
+    .offer .button:hover {
+      background: var(--cuy-hover);
+    }
   }
   .included-title {
     margin-top: 44px;
@@ -324,24 +445,6 @@ const schema = [
       grid-template-columns: 1fr;
       gap: 20px;
     }
-  }
-  .facts {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 14px;
-  }
-  .facts dt,
-  h4 {
-    font: 400 var(--text-sm) / 1.4 var(--body, inherit);
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-  .facts dd {
-    margin-top: 2px;
-    color: var(--ink);
-    font-size: var(--text-button);
-    font-weight: 600;
-    line-height: 1.4;
   }
   .offer ul {
     display: grid;
@@ -376,17 +479,53 @@ const schema = [
     .fit {
       padding-block: 36px;
     }
-    .offer {
-      grid-template-columns: 1fr;
-    }
-    .offer > * {
-      padding: 20px;
-    }
-    .offer > div:last-child {
-      padding-top: 0;
-    }
     .detail {
       padding-bottom: 30px;
+    }
+  }
+  @media (max-width: 1050px) {
+    .offer {
+      grid-template-columns: 1fr 232px;
+    }
+    .about {
+      padding: 26px 24px 0;
+    }
+    .includes {
+      grid-row: 2;
+      padding: 20px 24px 26px;
+    }
+    .stub {
+      grid-area: 1/2/3/3;
+      padding: 24px 20px 20px 24px;
+    }
+  }
+  @media (max-width: 640px) {
+    .intro,
+    .offer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* The stub tears off the bottom instead of the side. */
+    .stub {
+      grid-area: auto;
+      flex-flow: row wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0 16px;
+      padding: 22px 20px 20px;
+      border-left: 0;
+      border-top: 2px dashed #e2b594;
+      border-radius: 0 0 22px 22px;
+    }
+    .stub .button {
+      margin-top: 18px;
+    }
+    .stub :is(.price, .time):has(+ .button) {
+      margin-bottom: 0;
+    }
+    .help {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 28px 24px 24px;
     }
   }
   @media (max-width: 540px) {
