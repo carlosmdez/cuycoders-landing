@@ -36,3 +36,4 @@ yarn.lock
 # Local client proposals
 /output/pdf/
 /[Pp]ropuesta*.pdf
+.wrangler/
