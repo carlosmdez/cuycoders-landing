@@ -24,8 +24,6 @@
   /* Warm surfaces: peach holds artwork, sand holds full-width bands. */
   --tint-peach: #fce4d2;
   --tint-sand: #faf1e8;
-  /* Petrol, the cool counterpart to orange: a tint behind some artwork, never an action. */
-  --tint-petrol: #cfe3e4;
   /* Graphite from the monogram, for the one or two blocks a page should stop at. */
   --graphite: #292326;
   --on-graphite: #fdfbf9;
@@ -93,9 +91,6 @@
   box-shadow: var(--edge);
   display: grid;
   place-items: center;
-}
-.art-surface.cool {
-  background: var(--light), var(--tint-petrol);
 }
 * {
   box-sizing: border-box;
