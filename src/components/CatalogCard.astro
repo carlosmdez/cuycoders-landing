@@ -9,12 +9,14 @@ interface Props {
   action: string;
   /** Artwork beside the text instead of above it. */
   wide?: boolean;
+  /** Petrol surface, to break up a row of peach ones. */
+  cool?: boolean;
 }
-const { id, title, href, heading: Heading, action, wide } = Astro.props;
+const { id, title, href, heading: Heading, action, wide, cool } = Astro.props;
 ---
 
 <a class:list={['category', id, { wide }]} href={href}>
-  <div class="art art-surface">
+  <div class:list={['art', 'art-surface', { cool }]}>
     <Art id={id} />
   </div>
   <div class="copy">

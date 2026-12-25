@@ -225,14 +225,14 @@ Bricolage Grotesque gives headings warmth and character; Inter Tight keeps parag
 **Key Characteristics:**
 
 - Warm ivory surfaces with charcoal text and a restrained orange action color.
-- One hue: orange, with peach and sand as its only tints.
+- One leading hue, orange, with peach and sand as its tints and a pale petrol as its cool counterpart.
 - Use warm white shapes with thin peach edges and flat orange accents.
 - Clear display/body type contrast and spacious, modular sections.
 - Friendly interface details within a professional software-services presentation.
 
 ## Colors
 
-The palette follows the CC monogram: graphite and orange on warm paper. There is no second hue.
+The palette follows the CC monogram: graphite and orange on warm paper. A pale petrol is the only second hue.
 
 ### Orange, for action
 
@@ -243,6 +243,7 @@ The palette follows the CC monogram: graphite and orange on warm paper. There is
 ### Tints
 
 - **Peach** (`--tint-peach`): Behind every illustration, through the shared `.art-surface` class, and on callout panels.
+- **Petrol** (`--tint-petrol`, `.art-surface.cool`): Behind some service illustrations, alternating with peach so a row does not read as one block. It follows position, not service.
 - **Sand** (`--tint-sand`): Full-width bands that separate sections.
 
 Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
@@ -262,7 +263,7 @@ Paper (`--paper`), raised paper, black ink and muted gray (6.8:1 on paper, 5.7:1
 
 The canvas scenes share their base colors through `src/lib/motionPalette.ts`. Keep these colors aligned with the CSS palette.
 
-**The Single Hue Rule.** Orange carries the brand and the actions. Do not add violet, blue or green.
+**The Leading Hue Rule.** Orange carries the brand and every action. Petrol is only a background tint: never use it for buttons, links or text, and do not add other hues.
 
 ## Typography
 
@@ -352,7 +353,7 @@ Confident, compact actions use a warm fill and a small lift on hover.
 
 Cards keep content readable and illustrations soft-edged.
 
-- **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
+- **Service cards** (`CatalogCard.astro`): Illustration on alternating peach and petrol, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
 - **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
 - **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
 - **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
@@ -389,14 +390,14 @@ Lucide line icons in orange cover small interface cues.
 
 - **Do** keep page backgrounds warm and text charcoal for the primary reading surface.
 - **Do** use orange for brand emphasis and important actions, with a deeper orange on button hover.
-- **Do** place every illustration on the shared peach surface.
+- **Do** place every illustration on the shared `.art-surface`, in peach or petrol.
 - **Do** keep large layouts open, then stack the hero and card content at the implemented breakpoints.
 - **Do** preserve the orange focus outline and remove animation and smooth scrolling when reduced motion is requested.
 - **Do** keep the bilingual navigation and typography consistent across Spanish and English pages.
 
 ### Don't:
 
-- **Don't** introduce a second hue or color-code the services.
+- **Don't** introduce hues beyond orange and petrol, or color-code the services.
 - **Don't** add heavy shadows to broad content sections; depth belongs to compact illustrative surfaces and overlays.
 - **Don't** mix illustration styles or stack multiple devices in one scene.
 - **Don't** make the mobile menu or form fields smaller than their existing accessible target and control treatment.

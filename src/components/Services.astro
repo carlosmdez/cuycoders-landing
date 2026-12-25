@@ -54,10 +54,11 @@ const from = (amount: string, monthly = false) =>
   )}
   <Group class="group">{fresh.title}</Group>
   <div class="build">
-    {build.map((s) => (
+    {build.map((s, i) => (
       <div>
         <CatalogCard
           id={s.id}
+          cool={i % 2 === 1}
           title={s.name}
           href={s.href}
           heading={Label}
@@ -82,6 +83,7 @@ const from = (amount: string, monthly = false) =>
     <div>
       <CatalogCard
         wide
+        cool
         id="support"
         title={support.name}
         href={support.href}
