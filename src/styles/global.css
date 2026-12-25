@@ -24,6 +24,10 @@
   /* Warm surfaces: peach holds artwork, sand holds full-width bands. */
   --tint-peach: #fce4d2;
   --tint-sand: #faf1e8;
+  /* Graphite from the monogram, for the one or two blocks a page should stop at. */
+  --graphite: #292326;
+  --on-graphite: #fdfbf9;
+  --on-graphite-muted: #d0c7c4;
   /* Finish shared by every tinted surface: light from above, a fine edge, a soft lift. */
   --light: linear-gradient(180deg, #ffffffa6, #ffffff00 75%);
   --edge: inset 0 0 0 1px #211d1f12;
@@ -69,6 +73,17 @@
   --radius-card: 12px;
   --radius-panel: 20px;
   --radius-pill: 999px;
+}
+/* Dark block: light text, and a focus ring that stays visible. */
+.on-graphite {
+  background: var(--graphite);
+  color: var(--on-graphite);
+}
+.on-graphite p {
+  color: var(--on-graphite-muted);
+}
+.on-graphite :focus-visible {
+  outline-color: var(--cuy);
 }
 /* The one surface behind every illustration. */
 .art-surface {

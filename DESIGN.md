@@ -247,6 +247,11 @@ The palette follows the CC monogram: graphite and orange on warm paper. There is
 
 Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
 
+### Graphite blocks
+
+- **Graphite** (`--graphite`, through the `.on-graphite` class): The team band (`Studio.astro`) and the closing panel (`Closing.astro`). Headings use `--on-graphite`, paragraphs `--on-graphite-muted`, and the focus ring switches to `--cuy`.
+- Use it for at most two blocks per page, never next to each other, so the filled orange button inside stands out.
+
 ### Launch panel
 
 `LaunchPanel.astro` uses the same light peach surface as the service illustrations. A paper plane follows a curved route to represent publishing.
