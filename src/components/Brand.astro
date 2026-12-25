@@ -4,8 +4,50 @@ const { href = '/es/' } = Astro.props;
 ---
 
 <a class="brand" href={href}>
-  <CuyMark class="brand-mark" />
+  <span class="mark">
+    <CuyMark class="brand-mark" />
+    <svg class="santa-hat" viewBox="0 0 48 40" aria-hidden="true">
+      <path
+        fill="#d93a2b"
+        d="M39 30C38 14 31 4 21 4 12 4 6 10 5 20c4-4 8-5 11-4-4 4-5 9-6 14Z"
+      ></path>
+      <path
+        fill="#b52a20"
+        d="M16 16c3-3 7-4 11-3-5 1-9 6-10 17h-7c1-5 2-10 6-14Z"
+      ></path>
+      <g fill="#fff" stroke="#b9cbd9" stroke-width="1.2">
+        <circle cx="5.5" cy="20.5" r="4.7"></circle>
+        <rect x="5" y="27" width="38" height="10" rx="5"></rect>
+      </g>
+    </svg>
+  </span>
   <span>
     Cuy<span class="brand-weight">Coders</span>
   </span>
 </a>
+<style>
+  .mark {
+    position: relative;
+  }
+  /* Shown only in Christmas week; Snow.astro sets the class. */
+  .santa-hat {
+    display: none;
+    position: absolute;
+    left: -17%;
+    top: -39%;
+    width: 84%;
+    overflow: visible;
+    pointer-events: none;
+    transform: rotate(-16deg);
+    transform-origin: 50% 90%;
+    transition: transform 320ms var(--ease-out);
+  }
+  :global(.christmas) .santa-hat {
+    display: block;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover .santa-hat {
+      transform: translateY(-3px) rotate(-6deg);
+    }
+  }
+</style>

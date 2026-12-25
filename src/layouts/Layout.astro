@@ -6,6 +6,7 @@ import bodyFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-w
 import { serializeJsonLd } from '../lib/seo';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Snow from '../components/Snow.astro';
 import { getCopy, type Locale } from '../i18n/content';
 interface Props {
   locale: Locale;
@@ -128,5 +129,6 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
       <slot />
     </main>
     <Footer locale={locale} />
+    <Snow locale={locale} />
   </body>
 </html>
