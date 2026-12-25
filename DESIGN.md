@@ -354,7 +354,7 @@ Cards keep content readable and illustrations soft-edged.
 
 - **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
 - **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
-- **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
+- **Offer cards** (`[category].astro`): White cards in columns on a subgrid. A peach header holds the name, price and time; then who it suits, what it includes and a quiet button that prefills the contact message. A graphite tile offers a recommendation.
 - **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
 
 ### Inputs / Fields

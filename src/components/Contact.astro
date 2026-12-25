@@ -36,6 +36,14 @@ const interest = Object.fromEntries([
         : `I’m interested in the ${name} hosting plan with monthly billing. `,
     ],
   ]),
+  ...catalog(locale).flatMap((service) =>
+    service.items.map((item, i) => [
+      `${service.id}-${i + 1}`,
+      isSpanish
+        ? `Me interesa la opción «${item.title}». `
+        : `I’m interested in the “${item.title}” option. `,
+    ]),
+  ),
   ...offer.packages.map((item) => [
     item.id,
     isSpanish

@@ -10,7 +10,10 @@ const STORAGE_KEY = 'cuy-snow';
 const LEDGES: { selector: string; depth: number; flat?: boolean }[] = [
   { selector: '.header-cta', depth: 6 },
   { selector: '.hero .button-primary', depth: 8 },
-  { selector: '.category .art, .plans > article', depth: 14 },
+  {
+    selector: '.category .art, .plans > article, .offer, .help > div',
+    depth: 14,
+  },
   { selector: '.case-visual, .blog-cover, .about-visual', depth: 15 },
   { selector: '.launch, .closing, .values .stage', depth: 18 },
   { selector: '.benefits, .studio, .contact-section', depth: 17, flat: true },

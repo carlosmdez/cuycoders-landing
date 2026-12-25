@@ -9,7 +9,7 @@ import { offers } from '../../../i18n/offers';
 import { commitments } from '../../../i18n/values';
 import Faq from '../../../components/Faq.astro';
 import { breadcrumbSchema, serviceSchema } from '../../../lib/seo';
-import { ArrowUpRight, ArrowRight, Check } from '@lucide/astro';
+import { ArrowUpRight, ArrowRight, Check, Clock } from '@lucide/astro';
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
@@ -87,36 +87,45 @@ const schema = [
       </div>
     </header>
     <section class="fit">
-      <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
-      <p class="lead">{s.advice}</p>
-      <p class="lead">
-        {es
-          ? 'Los precios son iniciales, en pesos mexicanos y con impuestos incluidos. En tu propuesta confirmamos el alcance, la fecha de entrega y el total antes de empezar.'
-          : 'Prices are starting points in Mexican pesos, taxes included. Your proposal confirms the scope, delivery date and total before we begin.'}
-      </p>
-      <div class="offers">
-        {options.map((item) => (
+      <div class="intro">
+        <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
+        <p>{s.advice}</p>
+      </div>
+      <div
+        class:list={[
+          'offers',
+          {
+            even: options.length % 2 === 0,
+            thirds: options.length % 3 === 0,
+          },
+        ]}
+      >
+        {options.map((item, i) => (
           <article class="offer">
             <div class="summary">
               <h3>{item.title}</h3>
-              <p>{item.detail}</p>
               <p class="price">
-                {es ? 'Desde' : 'From'} <b>{money(item.amount)}</b>{' '}
-                {item.monthly ? (es ? 'al mes' : 'per month') : 'MXN'}
+                <span>{es ? 'Desde' : 'From'}</span>
+                <b>{money(item.amount)}</b>{' '}
+                {item.monthly ? (es ? 'MXN al mes' : 'MXN per month') : 'MXN'}
+              </p>
+              {item.time && (
+                <p class="time">
+                  <Clock size={15} aria-hidden="true" />
+                  <span class="sr-only">
+                    {es ? 'Plazo estimado:' : 'Estimated time:'}
+                  </span>
+                  {item.time}
+                </p>
+              )}
+            </div>
+            <div class="about">
+              <p>{item.detail}</p>
+              <p class="ideal">
+                <span>{es ? 'Ideal para' : 'Ideal for'}</span>
+                {item.ideal}
               </p>
             </div>
-            <dl class="facts">
-              <div>
-                <dt>{es ? 'Ideal para' : 'Ideal for'}</dt>
-                <dd>{item.ideal}</dd>
-              </div>
-              {item.time && (
-                <div>
-                  <dt>{es ? 'Plazo estimado' : 'Estimated time'}</dt>
-                  <dd>{item.time}</dd>
-                </div>
-              )}
-            </dl>
             <div>
               <h4>{es ? 'Incluye' : 'Includes'}</h4>
               <ul>
@@ -128,9 +137,43 @@ const schema = [
                 ))}
               </ul>
             </div>
+            <a
+              class="button button-secondary"
+              href={`${contact}&plan=${s.id}-${i + 1}`}
+              aria-label={(es ? 'Cotizar ' : 'Get a quote for ') + item.title}
+            >
+              {es ? 'Cotizar' : 'Get a quote'}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </article>
         ))}
+        <div class="help">
+          <div class="on-graphite">
+            <div>
+              <h3>
+                {es
+                  ? '¿No sabes cuál elegir?'
+                  : 'Not sure which one to choose?'}
+              </h3>
+              <p>
+                {es
+                  ? 'Cuéntanos qué necesitas y te recomendamos una opción.'
+                  : 'Tell us what you need and we’ll recommend an option.'}
+              </p>
+            </div>
+            <Art id="team" />
+            <a class="button button-primary" href={contact}>
+              {es ? 'Pedir recomendación' : 'Get a recommendation'}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
+      <p class="terms">
+        {es
+          ? 'Los precios son iniciales, en pesos mexicanos y con impuestos incluidos. En tu propuesta confirmamos el alcance, la fecha de entrega y el total antes de empezar.'
+          : 'Prices are starting points in Mexican pesos, taxes included. Your proposal confirms the scope, delivery date and total before we begin.'}
+      </p>
       <h3 class="included-title">{included.title}</h3>
       <dl class="included">
         {included.items.map(([name, text]) => (
@@ -232,10 +275,20 @@ const schema = [
     padding-block: 64px;
     border-top: 1px solid var(--line);
   }
-  .lead {
-    margin-top: 14px;
-    max-width: 68ch;
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 14px 7%;
+  }
+  .intro p,
+  .terms {
     text-wrap: pretty;
+  }
+  .terms {
+    margin-top: 22px;
+    max-width: 92ch;
+    font-size: var(--text-ui);
   }
   ul {
     margin: 0;
@@ -259,43 +312,160 @@ const schema = [
   }
   .offers {
     display: grid;
-    gap: 16px;
-    margin-top: 32px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 34px 22px;
+    margin-top: 36px;
   }
   .offer {
     display: grid;
-    grid-template-columns: 1.15fr 1fr 1.1fr;
-    border-radius: var(--radius-panel);
+    /* Shared rows keep prices, lists and buttons aligned across options. */
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    gap: 0;
+    padding: 10px;
+    border-radius: 24px;
     background: var(--paper-raised);
-    border: 1px solid var(--line);
-    overflow: hidden;
+    box-shadow: var(--edge), var(--lift);
   }
-  .offer > * {
-    padding: 26px 28px;
+  .offer > div {
+    padding: 20px 14px 0;
   }
-  .summary {
+  .offer > .summary {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: end;
+    align-content: space-between;
+    justify-content: space-between;
+    gap: 18px 12px;
+    padding: 20px 18px;
+    border-radius: 16px;
     background: var(--light), var(--tint-peach);
   }
   .summary h3 {
+    width: 100%;
     font-size: 23px;
   }
-  .summary p {
-    margin-top: 8px;
+  .price {
+    font-size: var(--text-ui);
+    line-height: 1.4;
+  }
+  .price span {
+    display: block;
+  }
+  b {
+    font: 650 34px/1.1 var(--display);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px 5px 9px;
+    border-radius: var(--radius-pill);
+    background: #ffffffb8;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .time :global(svg) {
+    color: var(--accent-hover);
+  }
+  .about {
     font-size: var(--text-button);
     line-height: 1.5;
     text-wrap: pretty;
   }
-  .summary .price {
-    margin-top: auto;
-    padding-top: 20px;
-    font-size: var(--text-ui);
-  }
-  b {
-    font: 650 28px/1.1 var(--display);
-    letter-spacing: -0.03em;
+  .ideal {
+    margin-top: 14px;
     color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .ideal span,
+  h4 {
+    display: block;
+    font: 400 var(--text-sm) / 1.5 var(--body);
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .offer h4 {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .offer .button {
+    justify-content: space-between;
+    margin: 24px 4px 4px;
+    padding-inline: 20px;
+  }
+  /* Fills the space beside the last option, or a row of its own. */
+  .help {
+    grid-row: span 4;
+    container-type: inline-size;
+  }
+  .thirds .help {
+    grid-column: 1/-1;
+    grid-row: auto;
+  }
+  .help > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    height: 100%;
+    padding: 32px 28px 28px;
+    border-radius: 24px;
+  }
+  .help h3 {
+    font-size: 30px;
+    text-wrap: balance;
+  }
+  .help p {
+    margin-top: 12px;
+    font-size: var(--text-lead);
+    text-wrap: pretty;
+  }
+  .help .button {
+    flex: none;
+  }
+  .help :global(svg.illustration) {
+    width: 100%;
+    max-width: 270px;
+    margin: auto;
+  }
+  @container (min-width: 600px) {
+    .help > div {
+      flex-direction: row;
+      align-items: center;
+      padding: 32px 36px;
+    }
+    .help :global(svg.illustration) {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .offer {
+      transition:
+        box-shadow var(--duration-hover) ease,
+        transform var(--duration-hover) var(--ease-out);
+    }
+    .offer:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        var(--edge),
+        0 26px 40px -26px #211d1f73;
+    }
+    .offer:hover .button {
+      background: var(--cuy);
+      box-shadow: none;
+    }
+    .offer .button:hover {
+      background: var(--cuy-hover);
+    }
   }
   .included-title {
     margin-top: 44px;
@@ -324,24 +494,6 @@ const schema = [
       grid-template-columns: 1fr;
       gap: 20px;
     }
-  }
-  .facts {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 14px;
-  }
-  .facts dt,
-  h4 {
-    font: 400 var(--text-sm) / 1.4 var(--body, inherit);
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-  .facts dd {
-    margin-top: 2px;
-    color: var(--ink);
-    font-size: var(--text-button);
-    font-weight: 600;
-    line-height: 1.4;
   }
   .offer ul {
     display: grid;
@@ -376,17 +528,43 @@ const schema = [
     .fit {
       padding-block: 36px;
     }
-    .offer {
-      grid-template-columns: 1fr;
-    }
-    .offer > * {
-      padding: 20px;
-    }
-    .offer > div:last-child {
-      padding-top: 0;
-    }
     .detail {
       padding-bottom: 30px;
+    }
+  }
+  @media (max-width: 1050px) {
+    .offers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 18px;
+    }
+    .offers .help {
+      grid-column: auto;
+      grid-row: span 4;
+    }
+    .offers.even .help {
+      grid-column: 1/-1;
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 640px) {
+    .intro,
+    .offers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .offer {
+      display: block;
+    }
+    .offer .button {
+      display: flex;
+    }
+    .offers .help {
+      grid-row: auto;
+    }
+    .help > div {
+      padding: 28px 24px 24px;
+    }
+    .help :global(svg.illustration) {
+      display: none;
     }
   }
   @media (max-width: 540px) {
