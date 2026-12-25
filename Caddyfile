@@ -23,9 +23,17 @@
 		-Server
 	}
 
+	# Vite dev-server probes (CVE-2026-140097): there is no dev server here, so
+	# they must not receive the app shell.
+	@devTools path_regexp devTools (?i)(__vite-browser|__vite-optional-peer-dep|import\.meta\.glob|/@vite/|/@fs/|/@id/|/@react-refresh)
+
 	# Reject sensitive path segments before redirects, rewrites or static serving.
 	@sensitive path_regexp sensitive (?i)(^|/)(\.(env([._-][^/]*)?|envrc|git(-credentials|config|ignore|modules)?|svn|hg|aws|ssh|htaccess|htpasswd|npmrc|netrc|dockerignore|ds_store|idea|vscode)|([^/]+\.)?dockerfile(\.[^/]+)?|caddyfile(\.[^/]+)?|(docker-)?compose(\.[^/]+)?\.ya?ml|(package(-lock)?|tsconfig|jsconfig|biome|railpack)\.json|bun\.lockb?|pnpm-lock\.yaml|yarn\.lock|(credentials|secrets)\.(ini|json|toml|txt|xml|ya?ml)|id_(rsa|dsa|ecdsa|ed25519)|backups?([._-][0-9][0-9._-]*)?\.(tgz|zip|tar(\.(gz|bz2|xz|zst))?)|[^/]+\.(bak|backup|key|old|p12|pem|pfx|sql(\.(gz|bz2|xz|zst|zip))?|swp))(/|$)
 	route {
+		handle @devTools {
+			header Cache-Control "no-store"
+			respond 404
+		}
 		handle @sensitive {
 			header Cache-Control "no-store"
 			respond 404
