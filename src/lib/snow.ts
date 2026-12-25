@@ -11,7 +11,7 @@ const LEDGES: { selector: string; depth: number; flat?: boolean }[] = [
   { selector: '.header-cta', depth: 6 },
   { selector: '.hero .button-primary', depth: 8 },
   {
-    selector: '.category .art, .plans > article, .offer, .help > div',
+    selector: '.category .art, .plans > article, .offer, .help',
     depth: 14,
   },
   { selector: '.case-visual, .blog-cover, .about-visual', depth: 15 },

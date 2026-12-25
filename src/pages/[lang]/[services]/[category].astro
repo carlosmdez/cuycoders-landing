@@ -91,19 +91,29 @@ const schema = [
         <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
         <p>{s.advice}</p>
       </div>
-      <div
-        class:list={[
-          'offers',
-          {
-            even: options.length % 2 === 0,
-            thirds: options.length % 3 === 0,
-          },
-        ]}
-      >
+      <div class="offers">
         {options.map((item, i) => (
           <article class="offer">
-            <div class="summary">
+            <div class="about">
               <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              <p class="ideal">
+                <span>{es ? 'Ideal para' : 'Ideal for'}</span>
+                {item.ideal}
+              </p>
+            </div>
+            <div class="includes">
+              <h4>{es ? 'Incluye' : 'Includes'}</h4>
+              <ul>
+                {item.includes.map((text) => (
+                  <li>
+                    <Check size={17} aria-hidden="true" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="stub">
               <p class="price">
                 <span>{es ? 'Desde' : 'From'}</span>
                 <b>{money(item.amount)}</b>{' '}
@@ -118,55 +128,32 @@ const schema = [
                   {item.time}
                 </p>
               )}
+              <a
+                class="button button-secondary"
+                href={`${contact}&plan=${s.id}-${i + 1}`}
+                aria-label={(es ? 'Cotizar ' : 'Get a quote for ') + item.title}
+              >
+                {es ? 'Cotizar' : 'Get a quote'}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
             </div>
-            <div class="about">
-              <p>{item.detail}</p>
-              <p class="ideal">
-                <span>{es ? 'Ideal para' : 'Ideal for'}</span>
-                {item.ideal}
-              </p>
-            </div>
-            <div>
-              <h4>{es ? 'Incluye' : 'Includes'}</h4>
-              <ul>
-                {item.includes.map((text) => (
-                  <li>
-                    <Check size={17} aria-hidden="true" />
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <a
-              class="button button-secondary"
-              href={`${contact}&plan=${s.id}-${i + 1}`}
-              aria-label={(es ? 'Cotizar ' : 'Get a quote for ') + item.title}
-            >
-              {es ? 'Cotizar' : 'Get a quote'}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
           </article>
         ))}
-        <div class="help">
-          <div class="on-graphite">
-            <div>
-              <h3>
-                {es
-                  ? '¿No sabes cuál elegir?'
-                  : 'Not sure which one to choose?'}
-              </h3>
-              <p>
-                {es
-                  ? 'Cuéntanos qué necesitas y te recomendamos una opción.'
-                  : 'Tell us what you need and we’ll recommend an option.'}
-              </p>
-            </div>
-            <Art id="team" />
-            <a class="button button-primary" href={contact}>
-              {es ? 'Pedir recomendación' : 'Get a recommendation'}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+        <div class="help on-graphite">
+          <div>
+            <h3>
+              {es ? '¿No sabes cuál elegir?' : 'Not sure which one to choose?'}
+            </h3>
+            <p>
+              {es
+                ? 'Cuéntanos qué necesitas y te recomendamos una opción.'
+                : 'Tell us what you need and we’ll recommend an option.'}
+            </p>
           </div>
+          <a class="button button-primary" href={contact}>
+            {es ? 'Pedir recomendación' : 'Get a recommendation'}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </div>
       <p class="terms">
@@ -312,76 +299,37 @@ const schema = [
   }
   .offers {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 34px 22px;
+    gap: 30px;
     margin-top: 36px;
   }
+  /* A ticket: details on the left, price on a peach stub to tear off. */
   .offer {
     display: grid;
-    /* Shared rows keep prices, lists and buttons aligned across options. */
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    gap: 0;
-    padding: 10px;
-    border-radius: 24px;
+    grid-template-columns: 1.1fr 1.15fr 262px;
+    border-radius: 22px;
     background: var(--paper-raised);
     box-shadow: var(--edge), var(--lift);
   }
-  .offer > div {
-    padding: 20px 14px 0;
+  .about,
+  .includes {
+    padding: 30px 0 30px 32px;
   }
-  .offer > .summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    align-content: space-between;
-    justify-content: space-between;
-    gap: 18px 12px;
-    padding: 20px 18px;
-    border-radius: 16px;
-    background: var(--light), var(--tint-peach);
+  .includes {
+    padding-right: 28px;
   }
-  .summary h3 {
-    width: 100%;
-    font-size: 23px;
+  .offer h3 {
+    font-size: 27px;
   }
-  .price {
-    font-size: var(--text-ui);
-    line-height: 1.4;
-  }
-  .price span {
-    display: block;
-  }
-  b {
-    font: 650 34px/1.1 var(--display);
-    letter-spacing: -0.035em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-  .time {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px 5px 9px;
-    border-radius: var(--radius-pill);
-    background: #ffffffb8;
-    color: var(--ink);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    line-height: 1.4;
-    white-space: nowrap;
-  }
-  .time :global(svg) {
-    color: var(--accent-hover);
-  }
-  .about {
-    font-size: var(--text-button);
+  .about p {
+    margin-top: 10px;
+    font-size: var(--text-body);
     line-height: 1.5;
     text-wrap: pretty;
   }
-  .ideal {
-    margin-top: 14px;
+  .about .ideal {
+    margin-top: 18px;
     color: var(--ink);
+    font-size: var(--text-button);
     font-weight: 600;
     line-height: 1.4;
   }
@@ -392,72 +340,75 @@ const schema = [
     letter-spacing: 0;
     color: var(--muted);
   }
-  .offer h4 {
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
-  .offer .button {
-    justify-content: space-between;
-    margin: 24px 4px 4px;
-    padding-inline: 20px;
-  }
-  /* Fills the space beside the last option, or a row of its own. */
-  .help {
-    grid-row: span 4;
-    container-type: inline-size;
-  }
-  .thirds .help {
-    grid-column: 1/-1;
-    grid-row: auto;
-  }
-  .help > div {
+  .stub {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: flex-start;
-    gap: 28px;
-    height: 100%;
-    padding: 32px 28px 28px;
-    border-radius: 24px;
+    padding: 26px 24px 24px 28px;
+    border-left: 2px dashed #e2b594;
+    border-radius: 0 22px 22px 0;
+    background: var(--light), var(--tint-peach);
+  }
+  .price {
+    font-size: var(--text-ui);
+    line-height: 1.4;
+  }
+  .price span {
+    display: block;
+  }
+  b {
+    font: 650 36px/1.1 var(--display);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .time :global(svg) {
+    color: var(--accent-hover);
+  }
+  .stub .button {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    padding-inline: 18px;
+  }
+  .stub :is(.price, .time):has(+ .button) {
+    margin-bottom: 22px;
+  }
+  .help {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding: 30px 32px;
+    border-radius: 22px;
   }
   .help h3 {
-    font-size: 30px;
+    font-size: 27px;
     text-wrap: balance;
   }
   .help p {
-    margin-top: 12px;
+    margin-top: 8px;
     font-size: var(--text-lead);
     text-wrap: pretty;
   }
   .help .button {
     flex: none;
   }
-  .help :global(svg.illustration) {
-    width: 100%;
-    max-width: 270px;
-    margin: auto;
-  }
-  @container (min-width: 600px) {
-    .help > div {
-      flex-direction: row;
-      align-items: center;
-      padding: 32px 36px;
-    }
-    .help :global(svg.illustration) {
-      display: none;
-    }
-  }
   @media (hover: hover) and (pointer: fine) {
-    .offer {
+    .offer .button {
       transition:
-        box-shadow var(--duration-hover) ease,
-        transform var(--duration-hover) var(--ease-out);
-    }
-    .offer:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        var(--edge),
-        0 26px 40px -26px #211d1f73;
+        background-color var(--duration-hover) ease,
+        transform var(--duration-press) var(--ease-out);
     }
     .offer:hover .button {
       background: var(--cuy);
@@ -533,38 +484,48 @@ const schema = [
     }
   }
   @media (max-width: 1050px) {
-    .offers {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px 18px;
+    .offer {
+      grid-template-columns: 1fr 232px;
     }
-    .offers .help {
-      grid-column: auto;
-      grid-row: span 4;
+    .about {
+      padding: 26px 24px 0;
     }
-    .offers.even .help {
-      grid-column: 1/-1;
-      grid-row: auto;
+    .includes {
+      grid-row: 2;
+      padding: 20px 24px 26px;
+    }
+    .stub {
+      grid-area: 1/2/3/3;
+      padding: 24px 20px 20px 24px;
     }
   }
   @media (max-width: 640px) {
     .intro,
-    .offers {
+    .offer {
       grid-template-columns: minmax(0, 1fr);
     }
-    .offer {
-      display: block;
+    /* The stub tears off the bottom instead of the side. */
+    .stub {
+      grid-area: auto;
+      flex-flow: row wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 0 16px;
+      padding: 22px 20px 20px;
+      border-left: 0;
+      border-top: 2px dashed #e2b594;
+      border-radius: 0 0 22px 22px;
     }
-    .offer .button {
-      display: flex;
+    .stub .button {
+      margin-top: 18px;
     }
-    .offers .help {
-      grid-row: auto;
+    .stub :is(.price, .time):has(+ .button) {
+      margin-bottom: 0;
     }
-    .help > div {
+    .help {
+      flex-direction: column;
+      align-items: flex-start;
       padding: 28px 24px 24px;
-    }
-    .help :global(svg.illustration) {
-      display: none;
     }
   }
   @media (max-width: 540px) {
