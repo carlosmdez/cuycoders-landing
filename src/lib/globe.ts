@@ -94,7 +94,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.lineWidth = 0.15;
   ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#a39590');
+  light.addColorStop(0, '#bcaea8');
   light.addColorStop(0.55, graphiteSoft);
   light.addColorStop(1, graphite);
   ctx.fillStyle = light;

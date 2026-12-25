@@ -75,9 +75,9 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       0.12 * ease(t, 2.2, 2.7) +
       0.07 * Math.sin(t * 3) * ease(t, 2.7, 3.4);
     disc(-1, 3, 60, graphiteDeep);
-    disc(0, 0, 60, graphite);
+    disc(0, 0, 60, paper, graphite);
     for (const [fraction, color] of [
-      [1, graphiteSoft],
+      [1, peach],
       [value, orange],
     ] as const) {
       ctx.beginPath();
@@ -92,7 +92,7 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
       ctx.beginPath();
       ctx.moveTo(x * r, y * r);
       ctx.lineTo(x * 40, y * 40);
-      stroke(i / 16 <= value ? mist : '#a39590', i % 4 === 0 ? 2.2 : 1.5);
+      stroke(i / 16 <= value ? graphite : mist, i % 4 === 0 ? 2.2 : 1.5);
     }
     ctx.rotate(start + sweep * value);
     ctx.beginPath();
@@ -101,9 +101,9 @@ export function benefitScenes(ctx: CanvasRenderingContext2D) {
     ctx.lineTo(42, 0.8);
     ctx.lineTo(-7, 3.4);
     ctx.closePath();
-    fill(porcelain);
-    disc(0, 0, 8, porcelain);
-    disc(0, 0, 3.3, orange);
+    fill(graphite);
+    disc(0, 0, 8, graphite);
+    disc(0, 0, 3.3, porcelain);
   }
 
   function technology(t: number) {
