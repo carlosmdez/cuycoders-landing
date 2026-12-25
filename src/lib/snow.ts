@@ -45,6 +45,8 @@ interface Flake {
   spin: number;
   crystal: boolean;
   lands: boolean;
+  /** Out-of-focus flake right in front of the visitor. */
+  blurred: boolean;
   /** Push received from the pointer (px/s). */
   vx: number;
   vy: number;
@@ -141,7 +143,7 @@ function drawLedge(ledge: Ledge) {
   ledge.dirty = false;
 }
 
-/** Pre-rendered flakes: a soft dot and a six-armed crystal. */
+/** Pre-rendered flakes: a soft dot or a six-armed crystal. */
 function sprite(crystal: boolean) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 48;
@@ -193,6 +195,7 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
   let frame = 0;
   let last = 0;
   let sinceGrowth = 0;
+  let gust = { start: 0, length: 0, strength: 0 };
   let scroll = scrollY;
 
   const ledges: Ledge[] = LEDGES.flatMap(({ selector, depth, flat = false }) =>
@@ -223,7 +226,22 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     }),
   );
 
-  function newFlake(anywhere: boolean): Flake {
+  function newFlake(anywhere: boolean, blurred = false): Flake {
+    if (blurred)
+      return {
+        x: Math.random() * width,
+        y: anywhere ? Math.random() * height : -30,
+        near: 1.5,
+        size: 24 + Math.random() * 22,
+        speed: 85 + Math.random() * 45,
+        phase: Math.random() * Math.PI * 2,
+        spin: 0,
+        crystal: false,
+        lands: false,
+        blurred,
+        vx: 0,
+        vy: 0,
+      };
     const near = Math.random() ** 1.6;
     const isCrystal = near > 0.55 && Math.random() < 0.45;
     return {
@@ -236,6 +254,7 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
       spin: (Math.random() - 0.5) * 0.8,
       crystal: isCrystal,
       lands: Math.random() < 0.6,
+      blurred: false,
       vx: 0,
       vy: 0,
     };
@@ -283,8 +302,13 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     sky.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const count = Math.round(Math.min(110, (width * height) / 10000));
-    flakes = flakes.slice(0, count);
-    while (flakes.length < count) flakes.push(newFlake(true));
+    const blurred = Math.max(2, Math.round(width / 240));
+    flakes = Array.from({ length: count + blurred }, (_, i) => {
+      const flake = flakes[i];
+      return flake?.blurred === i < blurred
+        ? flake
+        : newFlake(true, i < blurred);
+    });
   }
 
   const inView = (ledge: Ledge) =>
@@ -449,14 +473,51 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     ctx.globalAlpha = 1;
   }
 
+  /** Every so often a gust builds up, leans the whole snowfall and fades. */
+  function gustAt(now: number) {
+    if (now > gust.start + gust.length)
+      gust = {
+        start: now + 5000 + Math.random() * 11000,
+        length: 3500 + Math.random() * 2500,
+        strength: (Math.random() < 0.5 ? -1 : 1) * (70 + Math.random() * 80),
+      };
+    const progress = (now - gust.start) / gust.length;
+    const force =
+      progress > 0 ? gust.strength * Math.sin(Math.PI * progress) ** 2 : 0;
+    const root = document.documentElement;
+    root.classList.toggle('gusty', progress > 0);
+    root.style.setProperty('--gust', gust.strength < 0 ? '1' : '-1');
+    return force;
+  }
+
+  /** Strong wind lifts a little powder off the banks. */
+  function blowPowder(force: number, seconds: number, visible: Ledge[]) {
+    if (Math.abs(force) < 50) return;
+    for (const ledge of visible) {
+      if (Math.random() > (ledge.width / 260) * seconds) continue;
+      const x = Math.random() * ledge.width;
+      const p = profile(ledge, x);
+      const amount = ledge.fill[Math.round(x / STEP)] ?? 0;
+      if (amount < 0.3) continue;
+      throwPowder(
+        ledge.x - scrollX + x,
+        ledge.y - scrollY + p.base - p.height * amount,
+        force * 1.4,
+        -20,
+      );
+    }
+  }
+
   function tick(now: number) {
     const seconds = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
     // Nearby flakes follow the page more closely, which gives scrolling depth.
     const scrolled = scrollY - scroll;
     scroll = scrollY;
-    const wind = 9 * Math.sin(now / 7000);
+    const force = gustAt(now);
+    const wind = 9 * Math.sin(now / 7000) + force;
     const visible = ledges.filter(inView);
+    blowPowder(force, seconds, visible);
     ctx.clearRect(0, 0, width, height);
     flakes.forEach((flake, i) => {
       flake.y -= scrolled * (0.25 + flake.near * 0.6);
@@ -464,24 +525,24 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
       const before = flake.y;
       flake.y += (flake.speed + flake.vy) * seconds;
       flake.x +=
-        (wind + Math.sin(now / 1500 + flake.phase) * 14) *
+        (wind + Math.sin(now / (1100 + flake.phase * 160) + flake.phase) * 14) *
         (0.4 + flake.near) *
         seconds;
       flake.x += flake.vx * seconds;
       const drag = Math.exp(-2.2 * seconds);
       flake.vx *= drag;
       flake.vy *= drag;
-      if (flake.x < -20) flake.x = width + 20;
-      if (flake.x > width + 20) flake.x = -20;
+      if (flake.x < -30) flake.x = width + 30;
+      else if (flake.x > width + 30) flake.x = -30;
       if (
-        flake.y > height + 20 ||
+        flake.y > height + 30 ||
         (flake.lands && settle(flake, before, visible))
       ) {
-        flakes[i] = newFlake(false);
+        flakes[i] = newFlake(false, flake.blurred);
         return;
       }
       ctx.save();
-      ctx.globalAlpha = 0.45 + flake.near * 0.45;
+      ctx.globalAlpha = flake.blurred ? 0.28 : 0.4 + flake.near * 0.5;
       ctx.translate(flake.x, flake.y);
       if (flake.crystal) ctx.rotate(flake.phase + (now / 1000) * flake.spin);
       ctx.drawImage(
@@ -508,6 +569,7 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     powder = [];
     scroll = scrollY;
     document.documentElement.classList.toggle('snowing', on);
+    document.documentElement.classList.remove('gusty');
     button.setAttribute('aria-pressed', String(on));
     if (!on || reduced.matches) ctx.clearRect(0, 0, width, height);
     else if (!document.hidden) frame = requestAnimationFrame(tick);

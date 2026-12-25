@@ -10,14 +10,19 @@ const { locale } = Astro.props as { locale: Locale };
   class="snow-toggle"
   data-snow-toggle
   hidden
-  aria-label={locale === 'es' ? 'Nieve navideña' : 'Holiday snow'}
+  aria-label={locale === 'es' ? 'Animación navideña' : 'Holiday animation'}
 >
   <Snowflake size={18} aria-hidden="true" />
 </button>
 <script>
+  import { hangLights } from '../lib/lights';
   import { isSnowSeason, startSnow } from '../lib/snow';
-  // Also puts the hat on the logo, whether or not the snow is switched on.
-  if (isSnowSeason()) document.documentElement.classList.add('christmas');
+  // The hat and lights stay up all week; the button only stops the movement.
+  if (isSnowSeason()) {
+    document.documentElement.classList.add('christmas');
+    const header = document.querySelector<HTMLElement>('.site-header');
+    if (header) hangLights(header);
+  }
   const sky = document.querySelector<HTMLCanvasElement>('[data-snow]');
   const button =
     document.querySelector<HTMLButtonElement>('[data-snow-toggle]');
@@ -43,6 +48,64 @@ const { locale } = Astro.props as { locale: Locale };
   :global(.snowing .snow-bank) {
     opacity: 1;
   }
+  :global(.christmas .site-header) {
+    position: relative;
+  }
+  :global(.lights) {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 10;
+    width: 100%;
+    height: 40px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  :global(.lights .touch) {
+    pointer-events: all;
+  }
+  :global(.lights .glow) {
+    opacity: 0.75;
+    transition: opacity 200ms ease;
+  }
+  :global(.snowing .lights .glow) {
+    animation: twinkle 4s ease-in-out var(--delay) infinite;
+  }
+  :global(.lights .bulb:hover .glow),
+  :global(.lights .swinging .glow) {
+    animation: none;
+    opacity: 1;
+  }
+  :global(.gusty .bulb) {
+    animation: bulb-sway 1.7s ease-in-out var(--delay) infinite;
+  }
+  :global(.lights .bulb.swinging) {
+    animation: bulb-swing 1.5s ease-out;
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.2;
+    }
+  }
+  @keyframes bulb-sway {
+    50% {
+      transform: rotate(calc(var(--gust) * 13deg));
+    }
+  }
+  @keyframes bulb-swing {
+    15% {
+      transform: rotate(calc(var(--push) * 30deg));
+    }
+    38% {
+      transform: rotate(calc(var(--push) * -20deg));
+    }
+    60% {
+      transform: rotate(calc(var(--push) * 11deg));
+    }
+    80% {
+      transform: rotate(calc(var(--push) * -5deg));
+    }
+  }
   .snow-toggle:not([hidden]) {
     display: grid;
     place-items: center;
@@ -67,6 +130,7 @@ const { locale } = Astro.props as { locale: Locale };
   @media print {
     .snow-sky,
     .snow-toggle:not([hidden]),
+    :global(.lights),
     :global(.snow-bank) {
       display: none;
     }
