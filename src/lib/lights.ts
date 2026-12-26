@@ -65,7 +65,7 @@ export function hangLights(header: HTMLElement) {
   const svg = node('svg', { class: 'lights', 'aria-hidden': 'true' });
   header.append(svg);
   let drawn = 0;
-  new ResizeObserver(() => {
+  const observer = new ResizeObserver(() => {
     const width = header.clientWidth;
     if (!width || width === drawn) return;
     drawn = width;
@@ -102,5 +102,10 @@ export function hangLights(header: HTMLElement) {
       }),
       ...bulbs,
     );
-  }).observe(header);
+  });
+  observer.observe(header);
+  return () => {
+    observer.disconnect();
+    svg.remove();
+  };
 }

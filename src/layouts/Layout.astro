@@ -110,7 +110,9 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
     <a class="skip-link" href="#main">
       {c.common.skip}
     </a>
-    <Header locale={locale} alternatePath={alternatePath} />
+    <div class="masthead">
+      <Header locale={locale} alternatePath={alternatePath} />
+    </div>
     <main id="main">
       <slot />
     </main>

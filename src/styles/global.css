@@ -19,9 +19,9 @@
   --action-hover: #ff9148;
   --brand: #b0460c;
   --on-brand: #ffffff;
-  /* Green confirms, and closes each page. */
+  /* Green confirms. Mist frames the closing call. */
   --ok: #1f7a4d;
-  --pine: #17493c;
+  --mist: #e9eef3;
   /* Dark openings, process and footer. */
   --dark: #17171a;
   --dark-line: #37373d;
@@ -912,31 +912,48 @@ textarea {
 .night :focus-visible {
   outline-color: var(--glow);
 }
-body:has(.night) {
-  background: linear-gradient(var(--dark), var(--dark)) no-repeat 0 0 / 100%
-    240px var(--paper);
+.masthead {
+  background: var(--dark);
 }
-body:has(.night) .site-header {
+.masthead :focus-visible {
+  outline-color: var(--glow);
+}
+.masthead .site-header {
   border-color: var(--dark-line);
 }
-body:has(.night)
+.masthead
   .site-header
   :is(.brand > span, .language .selected, .mobile-menu > summary) {
   color: var(--on-brand);
 }
-body:has(.night) .site-header .mobile-menu[open] > summary {
+.masthead .site-header .mobile-menu[open] > summary {
   background: var(--dark-line);
 }
-body:has(.night) .site-header .language {
+.masthead .site-header .language {
   color: var(--on-dark);
 }
-body:has(.night) .desktop-nav > a,
-body:has(.night) .desktop-nav .service-menu > summary {
+.masthead .desktop-nav > a,
+.masthead .desktop-nav .service-menu > summary {
   color: var(--on-brand);
 }
-body:has(.night) .desktop-nav > a:is(:hover, [aria-current='page']),
-body:has(.night) .desktop-nav .service-menu > summary:hover {
+.masthead .desktop-nav > a:is(:hover, [aria-current='page']),
+.masthead .desktop-nav .service-menu > summary:is(:hover, .within) {
   color: var(--glow);
+}
+/* Keep the lead illustrations in the same frame on service pages. */
+.lead-art {
+  height: clamp(216px, 21vw, 260px);
+  width: min(100%, 440px);
+}
+.lead-art.object .illustration {
+  width: min(80%, 300px);
+  height: 90%;
+}
+@media (max-width: 800px) {
+  .lead-art {
+    height: 180px;
+    width: 100%;
+  }
 }
 /* Neutral panel that lets one object show its own colors. */
 .object {

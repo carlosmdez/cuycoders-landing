@@ -39,7 +39,7 @@ const contact = links.contact + '?service=launch';
         </a>
       </div>
     </div>
-    <div class="flight object">
+    <div class="flight object lead-art">
       <Art id="launch" />
     </div>
   </header>
@@ -148,7 +148,7 @@ const contact = links.contact + '?service=launch';
     max-width: 44ch;
   }
   .flight {
-    height: clamp(300px, 34vw, 440px);
+    justify-self: end;
   }
   .checks p + :global(.demo) {
     margin-top: 32px;
@@ -195,6 +195,9 @@ const contact = links.contact + '?service=launch';
       grid-template-columns: 1fr;
       gap: 32px;
       padding-top: 26px;
+    }
+    .flight {
+      justify-self: center;
     }
     header p {
       font-size: 17px;

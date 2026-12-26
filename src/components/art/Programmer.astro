@@ -1,0 +1,50 @@
+---
+import art from '../../assets/programmer.svg?no-inline';
+---
+
+<g class="source">
+  <use href={`${art}#rain`} />
+  <use href={`${art}#rain-alt`} />
+</g>
+<use href={`${art}#programmer`} />
+
+<use class="hat" href={`${art}#hat`} />
+
+<style>
+  .hat {
+    display: none;
+  }
+  :global(.christmas) .hat {
+    display: inline;
+  }
+  .source {
+    fill: #77f5c4;
+    opacity: 0.38;
+    mask-image: linear-gradient(
+      transparent,
+      black 26%,
+      black 55%,
+      transparent 88%
+    );
+  }
+  .source use:first-child {
+    opacity: 0.64;
+  }
+  :global(.talk) .source {
+    fill: #176652;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.animating-scene) .source use {
+      animation: code-drift 32s linear infinite;
+    }
+    :global(.animating-scene) .source use:last-child {
+      animation-duration: 23s;
+      animation-delay: -6s;
+    }
+  }
+  @keyframes code-drift {
+    to {
+      transform: translateY(160px);
+    }
+  }
+</style>

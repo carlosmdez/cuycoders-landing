@@ -29,14 +29,15 @@ const { locale } = Astro.props as { locale: Locale };
   }
   .scene {
     position: relative;
-    height: 500px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 20px;
+    align-items: center;
     transform-origin: 50% 100%;
     transform-style: preserve-3d;
   }
   .scene :global(.delivery) {
-    position: absolute;
-    top: 40px;
-    right: 0;
+    margin-top: 36px;
   }
   figcaption {
     margin-top: 24px;
@@ -70,7 +71,7 @@ const { locale } = Astro.props as { locale: Locale };
   }
   @media (max-width: 700px) {
     .scene {
-      height: auto;
+      grid-template-columns: 1fr;
       display: grid;
       justify-items: center;
     }
@@ -78,7 +79,7 @@ const { locale } = Astro.props as { locale: Locale };
       display: none;
     }
     .scene :global(.delivery) {
-      position: static;
+      margin-top: 0;
     }
     figcaption {
       text-align: center;

@@ -14,7 +14,7 @@ colors:
   brand: '#b0460c'
   on-brand: '#ffffff'
   ok: '#1f7a4d'
-  pine: '#17493c'
+  mist: '#e9eef3'
   dark: '#17171a'
   dark-line: '#37373d'
   on-dark: '#b8b8be'
@@ -40,13 +40,13 @@ rounded:
 
 ## Overview
 
-A well-prepared proposal with a living object in it. The interface is neutral, with charcoal openings, ruled lists and plain prices. Color comes from the objects, which look the way they do in real life.
+A well-prepared proposal with a living object in it. Every page has a charcoal navigation bar. Illustrations use white, light gray and natural colors on both light and dark backgrounds.
 
 ## Colors
 
 - **Neutrals** cover most of every page: `--paper`, `--paper-raised` (`.band`), `--tint`, and `--dark` for openings, the process and the footer.
 - **Orange means action.** `--action` fills the main button with ink text. `--brand` is the deeper tone for links on light ground. `--glow` is for dark ground: the key line of a headline and the active step.
-- **Green confirms.** `--ok` marks included items and correct states. `--pine` fills one band per page, the closing call.
+- **Green confirms.** `--ok` marks included items and correct states. Closing calls use a mist background (`--mist`), dark text and an orange action.
 - **Objects keep their real color**: blue ocean and green land, brass padlock, steel links, red map pin, navy card. Shared tones live in `src/lib/motionPalette.ts`.
 - No interface element borrows an object's color.
 
@@ -66,13 +66,13 @@ Flat. Only sample screens carry a shadow (`--screen-shadow`).
 
 - **Buttons**: 4px radius, solid orange with ink text, or white with a border.
 - **Plans**: one bordered table split by hairlines; `featured` marks one column with an orange rule and the main button.
-- **Demo** (`src/components/Demo.astro`): HTML interfaces with sample data (`system`, `delivery`, `booking`, `website`, `review`, `sync`). They show the finished product with its own blue interface and natural status colors, and are described as examples.
+- **Demo** (`src/components/Demo.astro`): HTML interfaces with sample data (`system`, `delivery`, `booking`, `website`, `review`, `sync`). They show the finished product with translucent amber controls, phone bezels and three-button browser bars, and are described as examples.
 - **CuyMark**: vector monogram in `currentColor`.
-- **Objects** (`src/components/Art.astro`, `src/lib/devices.ts`, `globe.ts`, `benefitScenes.ts`): front, edge and shadow side, lit from the top left, in real-life colors. They sit in a neutral `.object` panel or directly on a band. Use them for every service, example and article cover.
-- **Particle hero** (`src/lib/pixels.ts`): globe, phone and browser assemble from particles; the pointer breaks them apart. Keep the headline clear of the artwork.
-- **Stage** (`src/components/Stage.astro`): a low dark band for the benefits and the areas of work. One solid object turns under a studio light (`src/lib/turntable.ts`) and becomes the next when it is edge-on, with its text on the left. On phones the object sits above the text.
+- **Objects** (`src/components/Art.astro`, `src/lib/devices.ts`, `globe.ts`, `benefitScenes.ts`): front, edge and shadow side, lit from the top left, with pale surfaces and green or orange accents. They sit in a neutral `.object` panel or directly on a band. Use them for every service, example and article cover.
+- **Code hero** (`src/lib/codeShowcase.ts`): the globe, phone and browser turn into a single changing silhouette of code. The cursor reveals a small patch of code inside each shape.
+- **Stage** (`src/components/Stage.astro`): a low dark band for the benefits and the areas of work. Benefits and devices share floating transitions in `src/lib/floatingStage.ts`. On phones the object sits above the text.
 - **Service list** (`src/components/Services.astro`): with a pointer, one object, no taller than the list, turns into the one for the selected row. On touch screens each row keeps its own small object.
-- **Motion**: every looping scene has a pause control and stops off screen. Sample screens stand up on scroll. Reduced motion stops all of it.
+- **Motion**: looping scenes stop off screen. Carousels retain manual navigation and respect reduced motion. Sample screens stand up on scroll. The Christmas switch controls snow, lights and hats from December 1 through January 6. Set `CHRISTMAS_ENABLED` in `src/lib/snow.ts` to false to disable it.
 
 ## Do
 

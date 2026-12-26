@@ -1,7 +1,7 @@
 ---
 import Article, { isTopic, type Topic } from './art/Article.astro';
 import Services, { type Service } from './art/Services.astro';
-import Conversation from './art/Conversation.astro';
+import Programmer from './art/Programmer.astro';
 import Launch from './art/Launch.astro';
 
 export type ArtId = Service | Topic | 'team' | 'launch';
@@ -18,7 +18,7 @@ const { id } = Astro.props as { id: ArtId };
   stroke-linejoin="round"
 >
   {id === 'team' ? (
-    <Conversation />
+    <Programmer />
   ) : id === 'launch' ? (
     <Launch />
   ) : isTopic(id) ? (

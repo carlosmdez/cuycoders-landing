@@ -1,13 +1,16 @@
 import {
+  blue,
+  windowControls,
   orange,
   green,
-  blue,
   graphite,
   mute,
   edge,
   porcelain,
 } from './motionPalette';
 const tau = 2 * Math.PI;
+export const phoneAngle = (t: number) => 0.085 + 0.018 * Math.sin(t * 1.5);
+export const browserAngle = (t: number) => -0.065 + 0.018 * Math.sin(t * 1.5);
 
 export function devices(ctx: CanvasRenderingContext2D) {
   function box(
@@ -54,54 +57,65 @@ export function devices(ctx: CanvasRenderingContext2D) {
     return side;
   }
 
+  function sampleAction(x: number, y: number, w: number, h: number) {
+    const tint = ctx.createLinearGradient(x, y, x, y + h);
+    tint.addColorStop(0, '#fff9f2');
+    tint.addColorStop(1, '#ffd7ae');
+    box(x, y, w, h, h / 2, tint);
+    line('#efa66a', 0.35);
+    box(x + w * 0.28, y + h / 2 - 0.55, w * 0.44, 1.1, 0.55, '#ac541f');
+  }
   function handset(t: number) {
     ctx.translate(56, 46);
-    ctx.rotate(0.085 + 0.018 * Math.sin(t * 1.5));
-    box(-21.8, -38.8, 42, 80, 8, rim());
-    box(-21, -40, 42, 80, 8, graphite);
-    line('#8d9098', 0.5);
-    box(-19.6, -38.6, 39.2, 77.2, 6.7, glass(-17, -25, 62));
-    box(-5, -36.8, 10, 2, 1, graphite);
-    box(-6, 36, 12, 0.7, 0.35, '#9a9ea6');
+    ctx.rotate(phoneAngle(t));
+    for (const y of [-18, -10]) box(-21.5, y, 1, 6, 0.5, rim());
+    box(20.5, -13, 1, 10, 0.5, rim());
+    box(-21, -40, 42, 80, 9, rim());
+    box(-20.55, -39.55, 41.1, 79.1, 8.6, '#121317');
+    box(-19.4, -38.4, 38.8, 76.8, 7.6, glass(-17, -25, 62));
+    box(-5.8, -36.9, 11.6, 3.3, 1.65, '#0c0e10');
+    disc(3.9, -35.25, 0.68, '#273443');
+    box(-6.5, 36, 13, 0.65, 0.32, graphite);
   }
   function phone(t = 0) {
     handset(t);
-    // The sun moves behind two quiet bands of hills.
+    disc(-12, -26, 3.2, '#b2dbcd');
+    box(-7, -28, 12, 1.8, 0.9, graphite);
+    box(-7, -24.8, 8, 1.1, 0.55, mute);
+    for (let i = 0; i < 3; i++) disc(11 + i * 1.7, -26, 0.5, graphite);
+    const card = ctx.createLinearGradient(-16, -19, 16, 2);
+    card.addColorStop(0, '#285d50');
+    card.addColorStop(1, '#112e2b');
+    box(-16, -19, 32, 21, 3, card);
+    box(-13, -16, 8, 1, 0.5, '#a9d8c9');
+    box(-13, -13.5, 13, 2.2, 1.1, porcelain);
+    const y = -12 + Math.sin(t * 1.4);
     ctx.beginPath();
-    ctx.roundRect(-19.6, -38.6, 39.2, 77.2, 6.7);
-    ctx.clip();
-    const sky = ctx.createLinearGradient(0, -38, 0, 24);
-    sky.addColorStop(0, '#7dc0f2');
-    sky.addColorStop(1, '#e6f4fd');
-    box(-22, -40, 44, 82, 0, sky);
-    disc(5, -6 + 5 * Math.sin(t), 8, '#ffb52e');
-    ctx.beginPath();
-    ctx.moveTo(-22, 10);
-    ctx.quadraticCurveTo(-8, 4, 22, 23);
-    ctx.lineTo(22, 34);
-    ctx.lineTo(-22, 34);
-    ctx.fillStyle = '#8ccf7a';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(-22, 27);
-    ctx.quadraticCurveTo(4, 10, 22, 14);
-    ctx.lineTo(22, 41);
-    ctx.lineTo(-22, 41);
-    ctx.fillStyle = '#4fa95a';
-    ctx.fill();
-    box(-5, -36.8, 10, 2, 1, graphite);
-    box(-6, 36, 12, 0.7, 0.35, porcelain);
+    ctx.moveTo(-13, -3);
+    ctx.bezierCurveTo(-8, -3, -8, -9, -3, -6);
+    ctx.bezierCurveTo(2, -3, 3, -10, 7, -8);
+    ctx.quadraticCurveTo(10, -7, 13, y);
+    line('#77f5c4', 0.85);
+    disc(13, y, 1.25, '#ffb474');
+    box(-15, 6, 12, 1.6, 0.8, graphite);
+    for (let i = 0; i < 3; i++) {
+      const row = 12 + i * 6.8;
+      box(-15, row - 2.2, 4.4, 4.4, 1.4, ['#b2dbcd', '#ffd4b3', '#cbd6e7'][i]);
+      box(-8.6, row - 1.5, 10 - i, 1.3, 0.65, '#687079');
+      box(-8.6, row + 0.8, 6 + i, 0.9, 0.45, mute);
+      box(9, row - 0.7, 6, 1.4, 0.7, '#9aa3ab');
+    }
+    for (let i = -1; i <= 1; i++)
+      box(i * 10 - 1.5, 30, 3, 1.5, 0.75, i === 0 ? orange : mute);
   }
   function browser(t: number) {
     ctx.translate(56, 46);
-    ctx.rotate(-0.065 + 0.018 * Math.sin(t * 1.5));
+    ctx.rotate(browserAngle(t));
     box(-47, -30, 92, 64, 5, rim());
     box(-46, -32, 92, 64, 5, glass(-25, -18, 68));
     line(edge, 0.5);
     box(-46, -23, 92, 0.28, 0.14, '#d9dce1');
-    ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) =>
-      disc(-40 + i * 4, -27.5, 1.1, c),
-    );
+    windowControls.forEach((c, i) => disc(-40 + i * 4, -27.5, 1.1, c));
     box(-20, -29.5, 40, 4, 2, '#eceef1');
     box(-9, -28, 18, 1, 0.5, '#a9aeb6');
     for (let i = 0; i < 3; i++)
@@ -109,10 +123,9 @@ export function devices(ctx: CanvasRenderingContext2D) {
   }
   function website(t = 0) {
     browser(t);
-    box(-38, -12, 29, 3.8, 1.9, '#3a3c42');
-    box(-38, -4, 23, 2.2, 1.1, mute);
-    box(-38, 1, 27, 2.2, 1.1, mute);
-    box(-38, 11, 21, 7, 3.5, orange);
+    box(-38, -7, 23, 2.2, 1.1, mute);
+    box(-38, -2, 27, 2.2, 1.1, mute);
+    sampleAction(-38, 8, 21, 7);
     ctx.translate(4, 17);
     dashboard(t);
   }
@@ -120,7 +133,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
     const bars = [6, 12, 9, 16, 12, 18, 23];
     bars.forEach((h, i) => {
       const value = h * (0.87 + 0.13 * Math.sin(t * 2 - i));
-      box(i * 5, -value, 3.2, value, 1, i === 6 ? orange : '#7fb0e6');
+      box(i * 5, -value, 3.2, value, 1, i === 6 ? orange : '#79b6a2');
     });
   }
   function booking(t = 0) {
@@ -138,7 +151,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
       line(active ? orange : '#b9bdc4', 0.35);
       if (active) disc(10, y + 4.5, 1.2, orange);
     }
-    box(-15, 21, 30, 9, 4.5, green);
+    sampleAction(-15, 21, 30, 9);
   }
 
   // A single pulse follows the two branches as the systems exchange data.
@@ -152,7 +165,7 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.beginPath();
       ctx.moveTo(-29, -5);
       ctx.bezierCurveTo(-29, -39, 29, -39, 29, -5);
-      line('#c3c7ce', 1.5);
+      line('#a7cfc8', 0.65);
       const u = phase,
         v = 1 - u;
       disc(
@@ -164,9 +177,8 @@ export function devices(ctx: CanvasRenderingContext2D) {
       ctx.restore();
     }
     for (const x of [-29, 29]) {
-      disc(x, 1.3, 17, '#9aa0aa');
       disc(x, 0, 17, glass(x - 6, -7, 29));
-      line(edge, 0.5);
+      line(edge, 0.48);
     }
     ctx.beginPath();
     ctx.moveTo(-38, -7);

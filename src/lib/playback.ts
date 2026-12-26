@@ -6,14 +6,12 @@ export function playback(
   draw?: (index: number, seconds: number) => void,
 ) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = root.querySelector<HTMLButtonElement>('[data-playback]')!;
   const choices = root.querySelectorAll<HTMLButtonElement>('[data-choice]');
   const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
   let index = 0,
     elapsed = 0,
     last = 0,
     frame = 0,
-    paused = motion.matches,
     visible = false;
   function paint() {
     draw?.(index, elapsed / 1000);
@@ -49,28 +47,15 @@ export function playback(
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    const playing = visible && !paused && !document.hidden;
+    const playing = visible && !motion.matches && !document.hidden;
     root.style.setProperty('--play-state', playing ? 'running' : 'paused');
-    toggle.classList.toggle('paused', paused);
-    toggle.setAttribute(
-      'aria-label',
-      (paused ? toggle.dataset.play : toggle.dataset.pause)!,
-    );
     if (playing) frame = requestAnimationFrame(tick);
     else paint();
   }
   choices.forEach((choice, i) =>
     choice.addEventListener('click', () => select(i)),
   );
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    sync();
-  });
-  motion.addEventListener('change', () => {
-    paused = motion.matches;
-    sync();
-  });
+  motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   new IntersectionObserver(
     ([entry]) => {

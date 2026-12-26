@@ -1,3 +1,7 @@
+---
+import parts from '../../assets/art.svg?no-inline';
+---
+
 <path
   class="trail"
   d="M11 115C39 149 79 124 63 110C48 97 29 155 101 99"
@@ -5,23 +9,7 @@
   stroke-width="1.7"
   stroke-dasharray="4 5"
 />
-<g class="flight">
-  <path d="M82 79L91 120L180 27Z" fill="#c3c8d0" />
-  <path d="M91 120L122 96L178 27Z" fill="#858b96" />
-  <path
-    d="M43 64L180 26L82 81Z"
-    fill="var(--paper)"
-    stroke="#b9bdc4"
-    stroke-width="1.1"
-  />
-  <path d="M91 120L100 88L180 26Z" fill="#aeb4be" />
-  <path
-    d="M100 88L180 26L149 116Z"
-    fill="#dfe3e8"
-    stroke="#b9bdc4"
-    stroke-width="1"
-  />
-</g>
+<use class="flight" href={`${parts}#plane`} />
 <style>
   @media (prefers-reduced-motion: no-preference) {
     :global(.animating-scene) .trail {

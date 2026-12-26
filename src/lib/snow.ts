@@ -1,5 +1,10 @@
 /** Seasonal snowfall: drifting flakes plus snow that settles on real page edges. */
 
+import { hangLights } from './lights';
+
+// Set to false to disable the entire holiday theme, including the switch.
+const CHRISTMAS_ENABLED = true;
+
 const STEP = 2; // px between samples of a snow bank
 const PAD = 10; // room above the deepest snow for its soft shadow
 const MAX_POWDER = 180;
@@ -9,6 +14,7 @@ const STORAGE_KEY = 'cuy-snow';
 /** Edges that collect snow, with the deepest the snow can get (px). */
 const LEDGES: { selector: string; depth: number; flat?: boolean }[] = [
   { selector: '.header-cta', depth: 5 },
+  { selector: '[data-snow-cta]', depth: 7 },
   { selector: '.closing', depth: 11 },
   { selector: 'body > footer', depth: 9, flat: true },
 ];
@@ -57,10 +63,12 @@ interface Powder {
   life: number;
 }
 
-/** Christmas week, December 20 to 26, every year in the visitor's time zone. */
+/** Use the visitor's local calendar, including the first week of January. */
 export function isSnowSeason(date = new Date()) {
-  const day = date.getDate();
-  return date.getMonth() === 11 && day >= 20 && day <= 26;
+  const month = date.getMonth();
+  return (
+    CHRISTMAS_ENABLED && (month === 11 || (month === 0 && date.getDate() <= 6))
+  );
 }
 
 const smooth = (t: number) => {
@@ -175,6 +183,8 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const dot = sprite(false);
   const crystal = sprite(true);
+  const header = document.querySelector<HTMLElement>('.site-header');
+  let removeLights: (() => void) | undefined;
   let on = true;
   try {
     on = localStorage.getItem(STORAGE_KEY) !== 'off';
@@ -543,7 +553,13 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     last = 0;
     powder = [];
     scroll = scrollY;
-    document.documentElement.classList.toggle('snowing', on);
+    document.documentElement.classList.toggle('christmas', on);
+    if (on && header && !removeLights) removeLights = hangLights(header);
+    if (!on) {
+      removeLights?.();
+      removeLights = undefined;
+    }
+    button.title = (on ? button.dataset.on : button.dataset.off)!;
     document.documentElement.classList.remove('gusty');
     button.setAttribute('aria-pressed', String(on));
     if (!on || reduced.matches) ctx.clearRect(0, 0, width, height);
@@ -568,7 +584,6 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
   // Accordions and late-loading content move the edges below them.
   new ResizeObserver(measure).observe(document.body);
   addEventListener('resize', measure);
-  // The hero slides in on load, so its edges are only final afterwards.
   resizeSky();
   measure();
   sync();

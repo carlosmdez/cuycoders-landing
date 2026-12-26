@@ -1,5 +1,4 @@
 ---
-import { Pause, Play } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
@@ -31,18 +30,7 @@ const clients = [...new Set([...featured, ...logos.keys()])];
 ---
 
 <section class="clients wrap" id="clientes">
-  <h2>
-    {locale === 'es' ? 'Nuestros clientes' : 'Our clients'}
-    <label>
-      <input
-        class="sr-only"
-        type="checkbox"
-        aria-label={locale === 'es' ? 'Pausar logotipos' : 'Pause logos'}
-      />
-      <Pause class="pause" size={15} />
-      <Play class="play" size={15} />
-    </label>
-  </h2>
+  <h2>{locale === 'es' ? 'Nuestros clientes' : 'Our clients'}</h2>
   <div class="track">
     {[false, true].map((copy) => (
       <ul aria-hidden={copy}>
@@ -88,32 +76,11 @@ const clients = [...new Set([...featured, ...logos.keys()])];
     ul {
       animation: scroll-logos 42s linear infinite;
     }
-    .track:hover ul,
-    .clients:has(input:checked) ul {
+    .track:hover ul {
       animation-play-state: paused;
     }
   }
-  label {
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--line);
-  }
-  label:has(:focus-visible) {
-    outline: 2px solid var(--brand);
-  }
-  label:has(:checked) :global(.pause),
-  label:not(:has(:checked)) :global(.play) {
-    display: none;
-  }
   h2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
     font-size: var(--text-prose-h2);
   }
   ul {
@@ -170,7 +137,6 @@ const clients = [...new Set([...featured, ...logos.keys()])];
     transform: scale(1.6) translateY(-4%);
   }
   @media (prefers-reduced-motion: reduce) {
-    label,
     ul[aria-hidden='true'] {
       display: none;
     }
@@ -197,7 +163,6 @@ const clients = [...new Set([...featured, ...logos.keys()])];
       row-gap: 14px;
     }
     h2 {
-      gap: 12px;
       font-size: 20px;
     }
   }

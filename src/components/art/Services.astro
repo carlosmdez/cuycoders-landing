@@ -10,6 +10,7 @@ export type Service =
   | 'subscription'
   | 'reservation';
 const { id } = Astro.props as { id: Service };
+const pulse = 'M57 88h21l8-12 11 26 11-40 10 26h24';
 const routes = [
   'M100 48V61Q100 74 86 74H45Q34 74 34 86V105',
   'M100 48V105',
@@ -79,7 +80,7 @@ const routes = [
         <g
           class="scale-in"
           style={`animation-delay:${0.45 + i * 0.2}s`}
-          stroke={['#2f6fc4', '#2fa866', '#d9641a'][i]}
+          stroke={['#276354', '#2fa866', '#d9641a'][i]}
           stroke-width="2.6"
         >
           {i === 0 ? (
@@ -95,14 +96,17 @@ const routes = [
   </g>
 )}
 {id === 'hosting' && (
-  <g class="bob">
+  <g>
     <use href={`${parts}#cloud`} />
+    <path d={pulse} stroke="var(--accent)" stroke-width="3" />
     <path
-      class="draw"
-      pathLength="1"
-      d="M57 88h21l8-12 11 26 11-40 10 26h24"
-      stroke="var(--leaf)"
-      stroke-width="4"
+      class="heartbeat"
+      d={pulse}
+      pathLength="100"
+      stroke="#fff0d8"
+      stroke-width="3.3"
+      stroke-dasharray="9 110"
+      stroke-dashoffset="9"
     />
   </g>
 )}
@@ -173,7 +177,7 @@ const routes = [
       class="draw"
       pathLength="1"
       d="M32 113H85Q112 113 98 95L85 79Q73 61 100 61H135"
-      stroke="#2f6fc4"
+      stroke="#276354"
       stroke-width="3"
     />
     <circle
@@ -181,13 +185,13 @@ const routes = [
       cy="113"
       r="9"
       fill="white"
-      stroke="#2f6fc4"
+      stroke="#276354"
       stroke-width="3"
     />
     <g class="bob">
       <path
         d="M142 79Q115 51 115 39a27 27 0 1 1 54 0Q169 51 142 79"
-        fill="#e0392f"
+        fill="#e77a36"
       />
       <circle cx="142" cy="39" r="10" fill="var(--paper)" />
     </g>
@@ -219,7 +223,7 @@ const routes = [
       fill="var(--paper)"
       stroke="var(--outline)"
     />
-    <path d="M40 55V40q0-14 14-14h94q14 0 14 14v15Z" fill="#e0392f" />
+    <path d="M40 55V40q0-14 14-14h94q14 0 14 14v15Z" fill="#e77a36" />
     <path d="M69 17v19m64-19v19" stroke="#4a4c54" stroke-width="6" />
     {Array.from({ length: 15 }, (_, i) => (
       <circle
@@ -227,7 +231,7 @@ const routes = [
         cy={75 + Math.floor(i / 5) * 20}
         r={i === 8 ? 8 : 4}
         class={i === 8 ? 'pulse' : ''}
-        fill={i === 8 ? '#2f6fc4' : '#d3d6db'}
+        fill={i === 8 ? '#276354' : '#d3d6db'}
       />
     ))}
   </g>
@@ -239,6 +243,10 @@ const routes = [
     }
     :global(.animating-scene) .progress {
       animation: progress 2s var(--ease-out) both;
+    }
+    :global(.animating-scene) .heartbeat {
+      filter: drop-shadow(0 0 3px #ff812f);
+      animation: flow 2.4s cubic-bezier(0.42, 0, 0.35, 1) 2;
     }
     :global(.animating-scene) .signal {
       animation: flow 2s ease-in-out 2;

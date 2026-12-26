@@ -18,21 +18,21 @@ const { id } = Astro.props as { id: Topic };
 {id === 'checklist' && (
   <g transform="rotate(-6 100 80)">
     <use href={`${parts}#sheet`} />
-    <rect x="78" y="10" width="44" height="14" rx="6" fill="#8b9099" />
+    <rect x="78" y="10" width="44" height="14" rx="6" fill="#f37a2b" />
     {[0, 1, 2].map((i) => (
       <g transform={`translate(73 ${52 + i * 28})`}>
         <path
           class="draw"
           pathLength="1"
           d="M-6 0l4 4 9-10"
-          stroke="var(--leaf)"
+          stroke="#2fa866"
           stroke-width="3.3"
           style={`animation-delay:${i * 0.42}s`}
         />
         <path
           d={`M20 0h${i === 1 ? 28 : 39}`}
-          stroke="#d3d6db"
-          stroke-width="6"
+          stroke="#b8c0c9"
+          stroke-width="4"
         />
       </g>
     ))}
@@ -42,20 +42,20 @@ const { id } = Astro.props as { id: Topic };
   <g transform="rotate(6 100 80)">
     <path
       d="M99 21Q75 38 47 39v34q0 49 52 72 52-23 52-72V39Q123 38 99 21"
-      fill="#1f4c8c"
+      fill="#94aabd"
     />
     <path
       d="M100 18Q76 35 48 36v34q0 49 52 72 52-23 52-72V36Q124 35 100 18"
-      fill="#2f6fc4"
-      stroke="#6fa0e0"
+      fill="#e4f0fa"
+      stroke="#aeb5bd"
       stroke-width="1.2"
     />
     <path
       class="draw"
       pathLength="1"
       d="M76 76l17 17 31-34"
-      stroke="white"
-      stroke-width="9"
+      stroke="#2fa866"
+      stroke-width="6"
     />
   </g>
 )}
@@ -107,22 +107,13 @@ const { id } = Astro.props as { id: Topic };
 )}
 {id === 'price' && (
   <g transform="rotate(-33 100 80)">
-    <path
-      d="M41 42h84l40 40-40 40H41q-10 0-10-10V52q0-10 10-10"
-      fill="var(--accent-side)"
-    />
-    <path
-      d="M43 40h84l40 40-40 40H43q-10 0-10-10V50q0-10 10-10"
-      fill="var(--accent)"
-      stroke="#d9641a"
-    />
-    <circle cx="133" cy="80" r="7" fill="white" stroke="#b95010" />
+    <use href={`${parts}#tag`} />
     <path
       class="draw"
       pathLength="1"
       d="M94 66C85 57 65 61 65 71S94 77 94 89Q94 104 64 95M79 55V105"
-      stroke="white"
-      stroke-width="5"
+      stroke="#f37a2b"
+      stroke-width="4"
     />
   </g>
 )}

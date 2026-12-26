@@ -227,24 +227,13 @@ const schema = [
     font-size: 19px;
   }
   .window {
+    min-width: 0;
     display: grid;
-    justify-items: center;
-    height: 400px;
-    padding: 48px 48px 0;
+    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(24px, 3vw, 42px) clamp(12px, 2vw, 32px);
     border-radius: var(--radius-card);
-    overflow: hidden;
-  }
-  .window.mobile {
-    padding-top: 36px;
-  }
-  .window.systems {
-    justify-items: start;
-    padding-right: 0;
-  }
-  .window.support {
-    align-items: center;
-    height: auto;
-    padding: 48px;
+    background: radial-gradient(ellipse at 50% 34%, #fff, #e8eae8);
   }
   .options {
     grid-template-columns: 1fr 1.65fr;
@@ -373,13 +362,6 @@ const schema = [
     .offer,
     .included {
       grid-template-columns: 1fr;
-    }
-    .window {
-      height: 330px;
-      padding: 32px 24px 0;
-    }
-    .window.support {
-      padding: 24px;
     }
   }
   @media (max-width: 540px) {

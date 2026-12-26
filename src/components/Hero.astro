@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, ArrowRight } from '@lucide/astro';
-import PixelShowcase from './PixelShowcase.astro';
+import CodeShowcase from './CodeShowcase.astro';
 import { routes } from '../i18n/catalog';
 import { getCopy, type Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
@@ -16,7 +16,7 @@ const links = routes(locale);
       </h1>
       <p>{c.hero.description}</p>
       <div class="actions">
-        <a href={links.contact} class="button button-primary">
+        <a href={links.contact} class="button button-primary" data-snow-cta>
           {c.hero.primary}
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
@@ -26,7 +26,7 @@ const links = routes(locale);
         </a>
       </div>
     </div>
-    <PixelShowcase locale={locale} />
+    <CodeShowcase />
   </div>
 </section>
 <style>
@@ -72,8 +72,8 @@ const links = routes(locale);
     margin-top: 32px;
   }
   .night :global(.hero-art) {
-    width: 118%;
-    margin-left: 10%;
+    width: 108%;
+    margin-left: 1%;
   }
   @media (max-width: 900px) {
     .wrap {
@@ -87,7 +87,7 @@ const links = routes(locale);
       font-size: 17px;
     }
     .night :global(.hero-art) {
-      width: min(118%, 620px);
+      width: min(110%, 620px);
       margin: 8px 0 0;
       justify-self: center;
     }

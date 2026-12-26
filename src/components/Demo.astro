@@ -1,5 +1,5 @@
 ---
-import { Check } from '@lucide/astro';
+import { Check, Signal, Wifi, BatteryFull, LockKeyhole } from '@lucide/astro';
 import type { Locale } from '../i18n/content';
 /** Interfaces with sample data that show what each service produces. */
 interface Props {
@@ -91,6 +91,19 @@ const report =
 ---
 
 <div class:list={['demo', kind]} role="img" aria-label={label}>
+  {kind !== 'booking' && kind !== 'delivery' && (
+    <div class="chrome" aria-hidden="true">
+      <i></i>
+      <small>
+        <LockKeyhole size={10} />
+        {kind === 'website'
+          ? 'despacholara.com'
+          : kind === 'system'
+            ? tr('Operación', 'Operations')
+            : 'Cuy Coders'}
+      </small>
+    </div>
+  )}
   {kind === 'system' && (
     <>
       <div class="side">
@@ -148,7 +161,14 @@ const report =
   )}
   {kind === 'delivery' && (
     <div class="screen">
-      <small>9:41</small>
+      <small class="status">
+        9:41<span></span>
+        <i>
+          <Signal size={12} />
+          <Wifi size={12} />
+          <BatteryFull size={14} />
+        </i>
+      </small>
       <span>{tr('Entrega E-1042', 'Delivery E-1042')}</span>
       <b>Ferretería del Norte</b>
       <span>
@@ -176,7 +196,14 @@ const report =
   )}
   {kind === 'booking' && (
     <div class="screen">
-      <small>9:41</small>
+      <small class="status">
+        9:41<span></span>
+        <i>
+          <Signal size={12} />
+          <Wifi size={12} />
+          <BatteryFull size={14} />
+        </i>
+      </small>
       <b>{tr('Elige un horario', 'Choose a time')}</b>
       <span>{tr('Consulta general, jueves 14', 'Checkup, Thursday 14')}</span>
       <div class="days">
@@ -202,7 +229,6 @@ const report =
   )}
   {kind === 'website' && (
     <>
-      <small class="address">despacholara.com</small>
       <div class="site">
         <div class="bar">
           <b>Despacho Lara</b>
@@ -251,11 +277,14 @@ const report =
 <style>
   /* The sample product has its own interface colors. */
   .demo {
-    --brand: #2459a8;
-    --tint: #eef1f5;
+    --radius-control: 8px;
+    --line: #e7e8eb;
+    --screen-shadow: 0 18px 38px -16px #1a1a1d40, 0 2px 6px #1a1a1d0d;
+    overflow: hidden;
+    --tint: #f1f2f4;
     background: var(--paper-raised);
     color: var(--ink);
-    border-radius: var(--radius-card);
+    border-radius: 16px;
     box-shadow: var(--screen-shadow);
     font-size: 14px;
     line-height: 1.4;
@@ -275,11 +304,22 @@ const report =
     font-style: normal;
     font-weight: 600;
   }
+  /* Reserve the solid brand button for interactive links outside the demo. */
+  .action,
+  .days .on {
+    border-radius: 999px;
+    color: #803409;
+    background:
+      linear-gradient(165deg, #ffffffbc, #ffffff1a 48%, #ffad6229), #ffbf845e;
+    border: 1px solid #ed9f5d85;
+    box-shadow:
+      inset 0 1px 1px #fff,
+      inset 0 -2px 3px #ee8d3a1c,
+      0 2px 5px #91481914;
+    backdrop-filter: blur(8px) saturate(125%);
+  }
   .action {
-    padding: 10px 14px;
-    border-radius: var(--radius-control);
-    background: var(--brand);
-    color: var(--on-brand);
+    padding: 9px 15px;
     font-size: 13px;
     font-weight: 600;
   }
@@ -292,15 +332,50 @@ const report =
 
   .system {
     display: grid;
-    grid-template-columns: 170px 1fr;
-    width: 940px;
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+    grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
   }
-  .side {
+  .chrome {
+    grid-column: 1/-1;
     display: grid;
+    place-items: center;
+    position: relative;
+    height: 38px;
+    background: linear-gradient(#fafbfb, #eff1f2);
+    border-bottom: 1px solid #e1e4e5;
+  }
+  .chrome i {
+    position: absolute;
+    left: 15px;
+    width: 8px;
+    height: 8px;
+    background: #ff6058;
+    border-radius: 50%;
+    box-shadow:
+      13px 0 #ffbd44,
+      26px 0 #28c840;
+  }
+  .chrome small {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: white;
+    border: 1px solid #e2e5e7;
+    border-radius: 7px;
+    width: 46%;
+    font-size: 10px;
+    padding: 3px;
+    white-space: nowrap;
+  }
+  .side {
     align-content: start;
     gap: 16px;
-    padding: 24px 20px;
+    padding: 24px 18px;
+    display: none;
     background: var(--tint);
   }
   .side b + span {
@@ -309,8 +384,8 @@ const report =
   }
   .main {
     display: grid;
-    gap: 20px;
-    padding: 28px;
+    gap: 18px;
+    padding: clamp(14px, 4cqw, 28px);
   }
   .main .bar b {
     font-size: 22px;
@@ -343,32 +418,117 @@ const report =
     color: var(--ink);
     font-size: 13px;
   }
-  .rows i {
-    background: #e2f1e8;
-    color: #17633d;
-  }
   .rows .on {
     background: #ffe9d6;
     color: #93400b;
   }
-  .days .on {
-    background: var(--brand);
-    color: var(--on-brand);
-  }
 
+  @container (min-width: 850px) {
+    .side {
+      display: grid;
+      grid-area: 2/1;
+      width: 146px;
+    }
+    .main {
+      grid-area: 2/1;
+      margin-left: 146px;
+    }
+  }
+  @container (max-width: 689px) {
+    .rows > div {
+      grid-template-columns: 58px 1fr 92px;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .rows > div > :is(:nth-child(3), :nth-child(4)) {
+      display: none;
+    }
+    .totals span {
+      font-size: 11px;
+    }
+    .totals b {
+      font-size: 22px;
+    }
+    .rows i,
+    .action {
+      font-size: 11px;
+    }
+    .main .bar b {
+      font-size: 18px;
+    }
+  }
+  @container (max-width: 389px) {
+    .rows > div {
+      grid-template-columns: 1fr auto;
+    }
+    .rows > div > :first-child,
+    .main .action {
+      display: none;
+    }
+    .totals {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .site .bar span {
+      display: none;
+    }
+  }
   .delivery,
   .booking {
-    width: 268px;
-    padding: 8px;
-    border-radius: 36px;
-    background: var(--ink);
+    width: min(268px, 100%);
+    padding: 2px;
+    border-radius: 42px;
+    background: linear-gradient(
+      115deg,
+      #868b91,
+      #e6e8e9 14%,
+      #595b60 34%,
+      #b1b4b6 67%,
+      #414246
+    );
+    box-shadow:
+      0 0 0 1px #52545a,
+      var(--screen-shadow);
   }
   .screen {
     display: grid;
+    align-content: space-between;
+    min-height: 490px;
     gap: 12px;
-    padding: 18px 18px 22px;
-    border-radius: 29px;
+    padding: 9px 17px 28px;
+    border: 6px solid #101113;
+    border-radius: 40px;
     background: var(--paper-raised);
+    position: relative;
+  }
+  .screen::after {
+    content: '';
+    position: absolute;
+    bottom: 7px;
+    left: 32%;
+    width: 36%;
+    height: 4px;
+    border-radius: 5px;
+    background: #161719;
+  }
+  .status {
+    display: grid;
+    grid-template-columns: 1fr 75px 1fr;
+    align-items: center;
+    text-indent: 6px;
+    font-size: 11px;
+  }
+  .status span {
+    height: 21px;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 85% 50%, #26324a 2px, transparent 3px), #0c0d10;
+  }
+  .status i {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    justify-content: end;
   }
   .screen b {
     font-size: 22px;
@@ -392,7 +552,7 @@ const report =
     gap: 10px;
   }
   .screen p :global(svg) {
-    color: var(--ok);
+    color: var(--brand);
   }
   .screen > svg {
     width: 100%;
@@ -407,7 +567,7 @@ const report =
     stroke-dasharray: 1;
   }
   .screen .action {
-    padding-block: 12px;
+    padding-block: 11px;
     font-size: 14px;
     text-align: center;
   }
@@ -433,7 +593,8 @@ const report =
     font-weight: 400;
   }
   .screen .chosen {
-    box-shadow: inset 0 0 0 2px var(--brand);
+    background: #fff8f1;
+    box-shadow: inset 0 0 0 1px #ecaa74;
   }
   .chosen span {
     color: var(--brand);
@@ -442,19 +603,14 @@ const report =
   .website {
     width: 100%;
     max-width: 460px;
+    container-type: inline-size;
     overflow: hidden;
-  }
-  .address {
-    display: block;
-    padding: 10px;
-    background: var(--tint);
-    text-align: center;
   }
   .site {
     display: grid;
     justify-items: start;
     gap: 18px;
-    padding: 26px 28px 44px;
+    padding: clamp(16px, 6cqw, 28px) clamp(16px, 6cqw, 28px) 36px;
   }
   .site .bar {
     width: 100%;
@@ -475,7 +631,10 @@ const report =
     width: 100%;
     padding: clamp(20px, 2.4vw, 32px);
     border: 1px solid var(--line);
-    box-shadow: none;
+    --inset: clamp(20px, 2.4vw, 32px);
+  }
+  :is(.review, .sync) .chrome {
+    margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 20px;
   }
   :is(.review, .sync) > b {
     display: block;
@@ -497,7 +656,7 @@ const report =
     color: #a8430a;
   }
   :is(.review, .sync) .calm {
-    color: var(--ok);
+    color: var(--brand);
   }
   :is(.review, .sync) .urgent {
     color: #b3261e;

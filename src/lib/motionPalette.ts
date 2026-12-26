@@ -9,3 +9,4 @@ export const steel = '#a9afb8';
 export const mute = '#d3d6db';
 export const edge = '#b9bdc4';
 export const porcelain = '#ffffff';
+export const windowControls = ['#ff5f57', '#febc2e', '#28c840'];

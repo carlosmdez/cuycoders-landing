@@ -1,14 +1,12 @@
 ---
-import Playback from './Playback.astro';
 /** Objects that turn into each other while the text beside them changes. */
 interface Props {
   id: string;
   title: string;
   objects: 'benefits' | 'devices';
   items: { title: string; text: string }[];
-  es: boolean;
 }
-const { id, title, objects, items, es } = Astro.props;
+const { id, title, objects, items } = Astro.props;
 ---
 
 <section class="scene dark" aria-labelledby={id} data-stage={objects}>
@@ -27,7 +25,6 @@ const { id, title, objects, items, es } = Astro.props;
       {items.map((item) => (
         <button type="button" data-choice aria-label={item.title} />
       ))}
-      <Playback es={es} />
     </div>
   </div>
 </section>
@@ -36,12 +33,12 @@ const { id, title, objects, items, es } = Astro.props;
   import { playback } from '../lib/playback';
   import { benefitScenes } from '../lib/benefitScenes';
   import { deviceScenes } from '../lib/devices';
-  import { turntable } from '../lib/turntable';
+  import { floatingStage } from '../lib/floatingStage';
   document.querySelectorAll<HTMLElement>('[data-stage]').forEach((root) => {
-    const show = turntable(
-      root.querySelector('canvas')!,
+    const canvas = root.querySelector('canvas')!;
+    const show = floatingStage(
+      canvas,
       root.dataset.stage === 'devices' ? deviceScenes : benefitScenes,
-      6,
     );
     if (!show) return;
     const count = root.querySelectorAll('[data-panel]').length;
@@ -165,16 +162,6 @@ const { id, title, objects, items, es } = Astro.props;
     background: var(--glow);
     transform: scaleX(var(--progress, 0));
     transform-origin: left;
-  }
-  .controls > :global([data-playback]) {
-    margin-left: 10px;
-    border-color: var(--dark-line);
-    background: transparent;
-    color: var(--on-dark);
-  }
-  .controls > :global([data-playback]:hover) {
-    border-color: var(--glow);
-    color: var(--glow);
   }
   @media (min-width: 721px) {
     .scene {

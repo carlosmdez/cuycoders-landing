@@ -1,13 +1,7 @@
 ---
-import Playback from './Playback.astro';
 /** `timed` walks through the steps, filling the rule above each one. */
-const {
-  steps,
-  timed = false,
-  es = true,
-} = Astro.props as {
+const { steps, timed = false } = Astro.props as {
   timed?: boolean;
-  es?: boolean;
   steps: { title: string; text: string }[];
 };
 ---
@@ -29,7 +23,6 @@ const {
       </li>
     ))}
   </ol>
-  {timed && <Playback es={es} />}
 </div>
 <script>
   import { playback } from '../lib/playback';
@@ -82,9 +75,6 @@ const {
   p {
     margin-top: 10px;
     text-wrap: pretty;
-  }
-  div > :global([data-playback]) {
-    margin: 24px 0 0 auto;
   }
   @media (max-width: 900px) {
     ol {
