@@ -3,7 +3,7 @@ import { drawGlobe } from './globe';
 
 const glyphs = '0101<>/{}[];=+()*$#%&ABCDEF';
 const hold = 6000;
-const transition = 1350;
+const transition = 1200;
 const duration = hold + transition;
 const ease = (value: number) => {
   const t = Math.max(0, Math.min(1, value));
@@ -22,10 +22,9 @@ export function animateCode(canvas: HTMLCanvasElement) {
   texture.height = height;
   const ink = texture.getContext('2d');
   if (!ink) return;
-  ink.fillStyle = '#122024';
-  ink.fillRect(0, 0, width, height);
+  const column = 14;
   ink.font = '500 18px monospace';
-  for (let x = 3; x < width; x += 14) {
+  for (let x = 2; x < width; x += column) {
     const offset = Math.random() * 12;
     for (let y = 16; y < height; y += 21) {
       const trail = (offset + y / 21) % 12;
@@ -36,66 +35,82 @@ export function animateCode(canvas: HTMLCanvasElement) {
   }
   const pattern = ink.createPattern(texture, 'repeat');
   if (!pattern) return;
+
   const { phone, website } = devices(ctx);
-  // A circle is a rounded square whose corner radius is half its width.
-  // Interpolating these dimensions keeps a single continuous silhouette.
+  // A globe is the limiting case of a rounded rectangle.
   const scenes = [
     {
       draw: (t: number) => drawGlobe(ctx, t),
       w: 74,
       h: 74,
-      r: 37,
+      radius: 37,
       angle: () => 0,
+      rim: 0,
     },
-    { draw: phone, w: 42, h: 80, r: 9, angle: phoneAngle },
-    { draw: website, w: 92, h: 64, r: 5, angle: browserAngle },
+    { draw: phone, w: 42, h: 80, radius: 9, angle: phoneAngle, rim: 0 },
+    { draw: website, w: 92, h: 64, radius: 5, angle: browserAngle, rim: 1 },
   ];
   const render = (time: number) => {
-    const cycle = time % (duration * scenes.length);
-    const index = Math.floor(cycle / duration);
-    const phase = cycle % duration;
+    const index = Math.floor(time / duration) % scenes.length;
+    const from = scenes[index];
+    const to = scenes[(index + 1) % scenes.length];
+    const phase = time % duration;
     const p = Math.max(0, (phase - hold) / transition);
-    const from = scenes[index],
-      to = scenes[(index + 1) % scenes.length];
-    const outgoing = (phase + transition) / 1000,
-      incoming = (p * transition) / 1000;
-    const morph = ease((p - 0.24) / 0.52);
+    const outgoing = (phase + transition) / 1000;
+    const incoming = (p * transition) / 1000;
+    // Fade to code, reshape a single solid mask, then reveal the next scene.
+    const fade = 0.2;
+    const code = ease(Math.min(p, 1 - p) / fade);
+    const morph = ease((p - fade) / (1 - 2 * fade));
     const mix = (a: number, b: number) => a + (b - a) * morph;
+    const w = mix(from.w, to.w);
     const angle = mix(from.angle(outgoing), to.angle(incoming));
-    const w = mix(from.w, to.w),
-      h = mix(from.h, to.h);
     ctx.clearRect(0, 0, width, height);
     ctx.save();
     ctx.scale(width / 112, height / 92);
     ctx.lineJoin = ctx.lineCap = 'round';
-    if (p <= 0.24) from.draw(outgoing);
-    else if (p >= 0.76) to.draw(incoming);
+    if (p <= fade) from.draw(outgoing);
+    else if (p >= 1 - fade) to.draw(incoming);
     else {
+      const h = mix(from.h, to.h);
+      const radius = mix(from.radius, to.radius);
+      const rim = mix(from.rim, to.rim);
       ctx.translate(56, 46);
       ctx.rotate(angle);
       ctx.beginPath();
-      ctx.roundRect(-w / 2, -h / 2, w, h, mix(from.r, to.r));
+      ctx.roundRect(-w / 2, -h / 2, w, h, radius);
+      if (rim) ctx.roundRect(-w / 2 - rim, -h / 2 + 2 * rim, w, h, radius);
       ctx.fillStyle = '#122024';
       ctx.fill();
     }
     ctx.restore();
     if (!p && !lens.power) return;
     ctx.save();
-    // Source-atop uses the actual drawing's alpha, including curved edges.
     ctx.globalCompositeOperation = 'source-atop';
-    const code = ease(Math.min(p, 1 - p) / 0.24);
     if (code > 0) {
+      ctx.save();
       ctx.globalAlpha = code;
-      // Move the same columns with the changing contour.
-      pattern.setTransform(
-        new DOMMatrix()
-          .translate(width / 2, height / 2)
-          .rotate((angle * 180) / Math.PI)
-          .scale(w / 72, h / 72)
-          .translate(-width / 2, -height / 2),
-      );
-      ctx.fillStyle = pattern;
+      ctx.fillStyle = '#122024';
       ctx.fillRect(0, 0, width, height);
+      ctx.translate(width / 2, height / 2);
+      ctx.rotate(angle);
+      // Slide whole columns toward or away from the center without stretching glyphs.
+      const spacing = column + (w - 74) / 20;
+      for (let x = 0; x < width; x += column) {
+        const offset = (x + column / 2 - width / 2) / column;
+        ctx.drawImage(
+          texture,
+          x,
+          0,
+          column,
+          height,
+          offset * spacing - column / 2,
+          -height / 2,
+          column,
+          height,
+        );
+      }
+      ctx.restore();
     }
     if (lens.power && code < 1) {
       const r = 70;
