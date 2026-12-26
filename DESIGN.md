@@ -1,397 +1,86 @@
 ---
 name: Cuy Coders
-description: A warm, clear design system for a bilingual software studio.
+description: A formal, trustworthy design system for a bilingual software studio.
 colors:
-  cuy: '#fb9148'
-  cuy-hover: '#f37f2f'
-  accent: '#b4501a'
-  accent-hover: '#96410f'
-  accent-display: '#d05a1c'
-  accent-soft: '#fbd3b1'
-  paper: '#fdfbf9'
+  paper: '#f6f6f4'
   paper-raised: '#ffffff'
-  ink: '#211d1f'
-  muted: '#5e575b'
-  line: '#eae4e3'
-  tint-peach: '#fce4d2'
-  tint-sand: '#faf1e8'
+  tint: '#ebebe8'
+  line: '#d9d9d5'
+  field-line: '#75757b'
+  ink: '#1a1a1d'
+  muted: '#595960'
+  action: '#f37a2b'
+  action-hover: '#ff9148'
+  brand: '#b0460c'
+  on-brand: '#ffffff'
+  ok: '#1f7a4d'
+  pine: '#17493c'
+  dark: '#17171a'
+  dark-line: '#37373d'
+  on-dark: '#b8b8be'
+  glow: '#ff9a52'
 typography:
   display:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(44px, 4.6vw, 65px)'
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: '-0.04em'
-  display-xl:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '68px'
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: '-0.04em'
-  display-lg:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '49px'
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: '-0.04em'
-  display-fluid:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(43px, 7.5vw, 60px)'
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: '-0.04em'
-  display-sm:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '43px'
-    fontWeight: 650
-    lineHeight: 1.08
-    letterSpacing: '-0.04em'
-  page-title:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(35px, 4.6vw, 60px)'
-    fontWeight: 650
-    lineHeight: 1.1
-    letterSpacing: '-0.04em'
-  article-title:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(36px, 4.3vw, 56px)'
-    fontWeight: 650
-    lineHeight: 1.1
-    letterSpacing: '-0.04em'
-  contact-title:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(36px, 3.8vw, 50px)'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.035em'
-  headline:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(32px, 3.2vw, 44px)'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.035em'
-  headline-md:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '36px'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.035em'
-  headline-sm:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '32px'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.035em'
-  success-title:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: 'clamp(28px, 3vw, 38px)'
-    fontWeight: 650
-    lineHeight: 1.15
+    fontFamily: 'Schibsted Grotesk Variable, sans-serif'
+    fontSize: 'clamp(42px, 5.4vw, 76px)'
+    fontWeight: 600
+    lineHeight: 1.04
     letterSpacing: '-0.03em'
-  prose-h2:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '28px'
-    fontWeight: 650
-    lineHeight: 1.2
-    letterSpacing: '-0.03em'
-  title:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '22px'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.025em'
-  title-sm:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '20px'
-    fontWeight: 650
-    lineHeight: 1.15
-    letterSpacing: '-0.02em'
-  wordmark:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '26px'
-    fontWeight: 650
-    lineHeight: 1.1
-    letterSpacing: '-0.02em'
-  numeral:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '88px'
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: '-0.04em'
-  numeral-md:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '70px'
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: '-0.04em'
-  numeral-sup:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '55px'
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: '-0.04em'
-  numeral-sup-sm:
-    fontFamily: 'Bricolage Grotesque Variable, sans-serif'
-    fontSize: '40px'
-    fontWeight: 650
-    lineHeight: 1
-    letterSpacing: '-0.04em'
-  lead:
-    fontFamily: 'Inter Tight Variable, sans-serif'
-    fontSize: '17px'
-    fontWeight: 400
-    lineHeight: 1.65
   body:
-    fontFamily: 'Inter Tight Variable, sans-serif'
+    fontFamily: 'Schibsted Grotesk Variable, sans-serif'
     fontSize: '16px'
     fontWeight: 400
     lineHeight: 1.65
-  button:
-    fontFamily: 'Inter Tight Variable, sans-serif'
-    fontSize: '15px'
-    fontWeight: 600
-    lineHeight: 1.2
-  ui:
-    fontFamily: 'Inter Tight Variable, sans-serif'
-    fontSize: '14px'
-    fontWeight: 500
-    lineHeight: 1.5
-  sm:
-    fontFamily: 'Inter Tight Variable, sans-serif'
-    fontSize: '13px'
-    fontWeight: 500
-    lineHeight: 1.5
-  label:
-    fontFamily: 'Inter Tight Variable, sans-serif'
-    fontSize: '12px'
-    fontWeight: 600
-    lineHeight: 1.4
-  code:
-    fontFamily: 'ui-monospace, SF Mono, Menlo, Consolas, monospace'
-    fontSize: '13px'
-    fontWeight: 400
-    lineHeight: 1.7
 rounded:
-  tight: '4px'
-  field: '6px'
-  control: '8px'
-  card: '12px'
-  pill: '999px'
-spacing:
-  xs: '8px'
-  sm: '12px'
-  md: '20px'
-  lg: '28px'
-  section-mobile: '66px'
-  section-tablet: '85px'
-  section-desktop: '108px'
-components:
-  button-primary:
-    backgroundColor: '{colors.cuy}'
-    textColor: '{colors.ink}'
-    typography: '{typography.button}'
-    rounded: '{rounded.control}'
-    padding: '15px 25px'
-    height: '54px'
-  button-primary-hover:
-    backgroundColor: '{colors.cuy-hover}'
-  button-pill:
-    backgroundColor: '{colors.tint-peach}'
-    textColor: '{colors.ink}'
-    typography: '{typography.ui}'
-    rounded: '{rounded.pill}'
-    padding: '7px 7px 7px 18px'
-  input:
-    backgroundColor: '{colors.paper-raised}'
-    textColor: '{colors.ink}'
-    typography: '{typography.body}'
-    rounded: '{rounded.field}'
-    padding: '12px 14px'
-  field-label:
-    textColor: '{colors.ink}'
-    typography: '{typography.label}'
+  control: '4px'
+  card: '8px'
 ---
 
 # Design System: Cuy Coders
 
 ## Overview
 
-**Creative North Star: "The Warm Systems Workshop"**
-
-This is a code-led name for the implemented visual language, not an approved visual comp or a separately confirmed brand phrase. The site presents software work with the calm clarity of a well-kept studio: paper-toned space, dark readable type, warm orange calls to action, and minimal illustrations of the software in use. The overall density is open, with generous section spacing and short, structured content groups.
-
-Bricolage Grotesque gives headings warmth and character; Inter Tight keeps paragraphs, labels, and controls compact and legible. Each illustration communicates one idea through a distinct silhouette. Leave explanations in the adjacent copy. The product context is bilingual, so the same system supports Spanish and English content without depending on language-specific styling.
-
-**Key Characteristics:**
-
-- Warm ivory surfaces with charcoal text and a restrained orange action color.
-- One hue: orange, with peach and sand as its only tints.
-- Use warm white shapes with thin peach edges and flat orange accents.
-- Clear display/body type contrast and spacious, modular sections.
-- Friendly interface details within a professional software-services presentation.
+A well-prepared proposal with a living object in it. The interface is neutral, with charcoal openings, ruled lists and plain prices. Color comes from the objects, which look the way they do in real life.
 
 ## Colors
 
-The palette follows the CC monogram: graphite and orange on warm paper. There is no second hue.
-
-### Orange, for action
-
-- **Apricot** (`--cuy`): Fill for primary buttons and the header CTA disc. Text on it is always ink (7.3:1).
-- **Toasted Orange** (`--accent`): Text accents on paper only (5:1). On any pastel tint use `--accent-hover` (5.6:1 or better).
-- **Logo Orange** (`--accent-display`): Display-size emphasis only (3.9:1 on paper).
-
-### Tints
-
-- **Peach** (`--tint-peach`): Behind every illustration, through the shared `.art-surface` class, and on callout panels.
-- **Sand** (`--tint-sand`): Full-width bands that separate sections.
-
-Color never identifies a service; the illustration does. Plan columns use one ramp that deepens with each tier (`Plans.astro`).
-
-### Launch panel
-
-`LaunchPanel.astro` uses the same light peach surface as the service illustrations. A paper plane follows a curved route to represent publishing.
-
-### Neutral
-
-Paper (`--paper`), raised paper, black ink and muted gray (6.8:1 on paper, 5.7:1 or better on every tint), and a quiet divider.
-
-The canvas scenes share their base colors through `src/lib/motionPalette.ts`. Keep these colors aligned with the CSS palette.
-
-**The Single Hue Rule.** Orange carries the brand and the actions. Do not add violet, blue or green.
+- **Neutrals** cover most of every page: `--paper`, `--paper-raised` (`.band`), `--tint`, and `--dark` for openings, the process and the footer.
+- **Orange means action.** `--action` fills the main button with ink text. `--brand` is the deeper tone for links on light ground. `--glow` is for dark ground: the key line of a headline and the active step.
+- **Green confirms.** `--ok` marks included items and correct states. `--pine` fills one band per page, the closing call.
+- **Objects keep their real color**: blue ocean and green land, brass padlock, steel links, red map pin, navy card. Shared tones live in `src/lib/motionPalette.ts`.
+- No interface element borrows an object's color.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque Variable (with sans-serif fallback)  
-**Body Font:** Inter Tight Variable (with sans-serif fallback)  
-**Label Font:** Inter Tight Variable.  
-**Code Font:** the platform monospace stack (`ui-monospace, SF Mono, Menlo, Consolas`), used only for code in articles.
-
-**Character:** Bricolage Grotesque is a warm, slightly quirky grotesque with character, giving headings a confident, human voice. Inter Tight is a compact, highly legible UI sans that keeps supporting copy and controls easy to scan without making the layout feel formal or technical.
-
-### Hierarchy
-
-Every UI font size is a `--text-*` token in `:root` (src/styles/global.css) and a `typography` entry above.
-
-**Display and headings (Bricolage Grotesque, weight 650)**
-
-- **Display** (`--text-display`, `clamp(44px, 4.6vw, 65px)`): Hero heading. Steps: `--text-display-xl` 68px at 1440px+, `--text-display-lg` 49px at 1050px and below, `--text-display-fluid` `clamp(43px, 7.5vw, 60px)` at 800px and below, `--text-display-sm` 43px at 540px and below.
-- **Page and article titles**: `--text-page-title` `clamp(35px, 4.6vw, 60px)` (journal index), `--text-article-title` `clamp(36px, 4.3vw, 56px)` (article h1), `--text-contact-title` `clamp(36px, 3.8vw, 50px)`.
-- **Headline** (`--text-headline`, `clamp(32px, 3.2vw, 44px)`): Section headings. Phone steps: `--text-headline-md` 36px and `--text-headline-sm` 32px.
-- **Success title** (`--text-success-title`, `clamp(28px, 3vw, 38px)`): Contact confirmation heading.
-- **Prose h2** (`--text-prose-h2`, 28px): Article subheadings; the one deliberate step between headline and title.
-- **Title** (`--text-title`, 22px): Card and subsection headings. **Title small** (`--text-title-sm`, 20px): Service, technology and process headings, article deck.
-- **Wordmark** (`--text-wordmark`, 26px): The Cuy Coders brand text in the header.
-- **Numerals**: `--text-numeral` 88px (About years, 70px as `--text-numeral-md` on phones) with `--text-numeral-sup` 55px (40px as `--text-numeral-sup-sm`) for the suffix.
-
-**Text (Inter Tight)**
-
-- **Lead** (`--text-lead`, 17px): Section intros, hero copy, long-form article text (72ch).
-- **Body** (`--text-body`, 16px, line-height 1.65): Default text.
-- **Button** (`--text-button`, 15px, semibold): Buttons and inline text links.
-- **UI** (`--text-ui`, 14px): Navigation, card body and small interface text.
-- **Small** (`--text-sm`, 13px): Secondary links and compact descriptions.
-- **Label** (`--text-xs`, 12px, weight 600): Labels, captions, meta lines and the language switch. Former 9-11px sizes snap here.
-
-Stray sizes were snapped to the nearest step (19/21/23 to 20 or 22, 29 and 27 to 28, 31 to 32, 37 to 36).
-
-**The Balanced Heading Rule.** Headings use tight tracking and balanced wrapping; reserve the display face for headings and prominent numeric proof.
+One family, Schibsted Grotesk, self-hosted as a single Latin variable file. Headings use weight 600 with tight tracking. Avoid `tabular-nums` on prices: it opens a visible gap around the comma.
 
 ## Layout
 
-The main container is capped at 1180px with 40px side gutters on desktop, 28px below 1050px, and 20px below 540px. The hero begins as a two-column split (1.06:1) with a 64px gap; at 800px it stacks into one column and centers the illustrative dashboard. Most content sections use 108px vertical padding on wide screens, 85px below 1050px, and 66px below 540px.
+Content is up to 1200px wide. Sections alternate `--paper` and `--paper-raised`. Dark is always a band from edge to edge, never a box on light ground, and a light section separates two dark bands. Lists of services, steps and articles are separated by 1px rules instead of cards.
 
-Section heads, service rows, card grids, and process steps share a modular rhythm rather than a dense dashboard grid. Three-column case and journal lists become two-column text/image rows below 800px, then single-column cards below 540px. The navigation gives way to a native disclosure menu at 800px; the contact form similarly moves from a two-column layout to one field per row on narrow phones. The capability strip wraps and centers as width decreases.
+## Elevation
 
-## Elevation & Depth
-
-Depth is hybrid but restrained: section-to-section separation mostly comes from paper and sand fields, while panels, plan columns and menus use soft warm shadows (`--lift`). Borders remain thin and low-contrast. Keep large informational sections flat; reserve shadows for illustrative surfaces and overlays.
-
-### Shadow Vocabulary
-
-- **Lift** (`--lift`): Plan columns and the closing panel.
-- **Edge** (`--edge`): Inner highlight on tinted surfaces.
-- **Mobile Menu** (`0 12px 25px #24292315`): Distinguishes the open menu from the page behind it.
-
-## Shapes
-
-Corners come from a five-step scale exposed as `--radius-*` tokens, plus 50% for true circles (icon discs, avatars, dots):
-
-- **Tight** (`--radius-tight`, 4px): Small inline status details.
-- **Field** (`--radius-field`, 6px): Inputs, textareas and select controls.
-- **Control** (`--radius-control`, 8px): Buttons, the mobile menu panel and small controls.
-- **Card** (`--radius-card`, 12px): Case tiles, journal covers, the About note and other containers.
-- **Pill** (`--radius-pill`, 999px): The header CTA and rotating step chips.
-
-Field and card borders are quiet rather than decorative.
+Flat. Only sample screens carry a shadow (`--screen-shadow`).
 
 ## Components
 
-### Buttons
+- **Buttons**: 4px radius, solid orange with ink text, or white with a border.
+- **Plans**: one bordered table split by hairlines; `featured` marks one column with an orange rule and the main button.
+- **Demo** (`src/components/Demo.astro`): HTML interfaces with sample data (`system`, `delivery`, `booking`, `website`, `review`, `sync`). They show the finished product with its own blue interface and natural status colors, and are described as examples.
+- **CuyMark**: vector monogram in `currentColor`.
+- **Objects** (`src/components/Art.astro`, `src/lib/devices.ts`, `globe.ts`, `benefitScenes.ts`): front, edge and shadow side, lit from the top left, in real-life colors. They sit in a neutral `.object` panel or directly on a band. Use them for every service, example and article cover.
+- **Particle hero** (`src/lib/pixels.ts`): globe, phone and browser assemble from particles; the pointer breaks them apart. Keep the headline clear of the artwork.
+- **Stage** (`src/components/Stage.astro`): a low dark band for the benefits and the areas of work. One solid object turns under a studio light (`src/lib/turntable.ts`) and becomes the next when it is edge-on, with its text on the left. On phones the object sits above the text.
+- **Service list** (`src/components/Services.astro`): with a pointer, one object, no taller than the list, turns into the one for the selected row. On touch screens each row keeps its own small object.
+- **Motion**: every looping scene has a pause control and stops off screen. Sample screens stand up on scroll. Reduced motion stops all of it.
 
-Confident, compact actions use a warm fill and a small lift on hover.
+## Do
 
-- **Shape:** Rounded rectangle (8px); 54px minimum height.
-- **Primary:** Cuy orange fill and cocoa ink text, with 15px 25px padding, 15px semibold type, and a 24px icon gap.
-- **Hover / Focus:** Hover deepens the golden orange and lifts by 2px over 200ms. Keyboard focus uses the shared 3px orange outline with 5px offset.
-- **Pill (header CTA):** A peach pill (`--tint-peach` background, ink 14px semibold text, pill radius, 1px inset orange hairline at 18%) with 7px 7px 7px 18px padding and a 14px gap. It ends in a 30px orange disc holding a white arrow; on hover the pill mixes toward orange (18%) and the disc rotates 45deg and scales to 1.08. Pressing scales the pill to 0.97.
-- **Text action:** Inline links use semibold 15px text with a 12px icon gap; hover underlines with a 5px offset.
+- Show what the client receives: a screen, a price, a scope.
+- Label invented data as an example.
 
-### Plans, steps and questions
+## Don't
 
-- **Plans** (`Plans.astro`): Columns in a single orange ramp (`--radius-panel`, 20px) on a subgrid so prices, lists and buttons align. The suggested plan gets the only filled button; no badge.
-- **Steps** (`Steps.astro`): Numbered peach discs for real sequences.
-- **Panels** (`LaunchPanel.astro`, `Closing.astro`): 28px corners, one filled button each.
-- **Questions** (`Faq.astro`): Native disclosure rows.
-
-### Cards / Containers
-
-Cards keep content readable and illustrations soft-edged.
-
-- **Service cards** (`CatalogCard.astro`): Illustration on peach, name, one sentence, and the starting price as the link. Services are grouped by the client's situation: starting from scratch, or improving something that exists.
-- **Case tiles and journal covers:** The same illustration surface, 12px corners, text unboxed beneath.
-- **Offer rows** (`[category].astro`): Peach summary with the price, then who it suits and what it includes.
-- **About experience panel:** Peach tile (12px corners) with the 10+ numeral and label in ink, the "+" in toasted orange, and a dotted globe on the right; the checklist sits unboxed below with toasted-orange checks.
-
-### Inputs / Fields
-
-The contact fields are understated and warm.
-
-- **Style:** White input surface, warm gray 1px border, 6px radius, and 12px 14px padding. Labels sit above with an 8px gap.
-- **Focus:** Shared 3px orange focus-visible outline with 5px offset; caret also uses orange.
-- **Layout:** Name and email share a row on desktop; service and message span the full form width. All fields stack on narrow screens. Textareas remain vertically resizable with a 125px minimum height.
-
-### Navigation
-
-Navigation stays light and directly attached to the page canvas.
-
-- **Desktop:** 108px header with a thin divider, 14px medium links, bilingual ES/EN switch, and the peach pill contact action.
-- **Hover / Focus:** Links shift to orange; all keyboard-operable elements receive the shared visible orange focus ring.
-- **Mobile:** At 800px, links and CTA collapse; a 44px square native disclosure control opens a 220px minimum-width paper menu with a light border, 8px corners, and a modest shadow.
-- **Footer:** Brand and links sit in a two-column row, followed by a full-width divider and copyright; at phone width the content stacks.
-
-### Illustration
-
-Choose a silhouette that suggests the service. Reserve the browser for web design, use a phone for mobile and use simple shapes for other tasks, such as paired bubbles for a conversation. Keep illustrations free of text. Use rounded placeholder lines for interface copy and flat controls. Give the outer shape a thin warm edge and a soft shadow.
-
-- **SVG scenes** live in `src/components/art/`. Place them with `<Art id="…" />` and reuse the browser and phone frames from `src/assets/art.svg`. Use a 200 by 160 viewBox. Animate one action briefly on entry, allow replay on hover and keep the complete composition readable without motion.
-- **Canvas scenes** in `src/lib` power the hero, project benefits (`Values.astro`), Experience and About. The home page pairs four selectable benefits with one animated scene. Keep the software examples on the About page. Keep playback controls and use `src/lib/motionPalette.ts`.
-
-Lucide line icons in orange cover small interface cues.
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** keep page backgrounds warm and text charcoal for the primary reading surface.
-- **Do** use orange for brand emphasis and important actions, with a deeper orange on button hover.
-- **Do** place every illustration on the shared peach surface.
-- **Do** keep large layouts open, then stack the hero and card content at the implemented breakpoints.
-- **Do** preserve the orange focus outline and remove animation and smooth scrolling when reduced motion is requested.
-- **Do** keep the bilingual navigation and typography consistent across Spanish and English pages.
-
-### Don't:
-
-- **Don't** introduce a second hue or color-code the services.
-- **Don't** add heavy shadows to broad content sections; depth belongs to compact illustrative surfaces and overlays.
-- **Don't** mix illustration styles or stack multiple devices in one scene.
-- **Don't** make the mobile menu or form fields smaller than their existing accessible target and control treatment.
+- Tint backgrounds or whole pages with one hue, orange and green included.
+- Mix in another illustration style: every object shares the same depth, edges and light.
+- Add icon tiles, eyebrow labels or cards inside cards.

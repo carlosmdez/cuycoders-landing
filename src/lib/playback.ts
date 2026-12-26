@@ -57,6 +57,7 @@ export function playback(
       (paused ? toggle.dataset.play : toggle.dataset.pause)!,
     );
     if (playing) frame = requestAnimationFrame(tick);
+    else paint();
   }
   choices.forEach((choice, i) =>
     choice.addEventListener('click', () => select(i)),

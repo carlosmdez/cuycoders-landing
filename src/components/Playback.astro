@@ -21,12 +21,12 @@ const { es } = Astro.props as { es: boolean };
     height: 40px;
     cursor: pointer;
     border-radius: 50%;
-    background: #ffffffcc;
+    background: var(--paper-raised);
     border: 1px solid var(--line);
     color: var(--ink);
   }
   button:hover {
-    border-color: var(--cuy);
+    border-color: var(--brand);
   }
   button:not(.paused) :global(svg:last-child),
   button.paused :global(svg:first-child) {

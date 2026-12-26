@@ -8,13 +8,9 @@ const STORAGE_KEY = 'cuy-snow';
 
 /** Edges that collect snow, with the deepest the snow can get (px). */
 const LEDGES: { selector: string; depth: number; flat?: boolean }[] = [
-  { selector: '.header-cta', depth: 6 },
-  { selector: '.hero .button-primary', depth: 8 },
-  { selector: '.category .art, .plans > article', depth: 14 },
-  { selector: '.case-visual, .blog-cover, .about-visual', depth: 15 },
-  { selector: '.launch, .closing, .values .stage', depth: 18 },
-  { selector: '.benefits, .studio, .contact-section', depth: 17, flat: true },
-  { selector: 'body > footer', depth: 15, flat: true },
+  { selector: '.header-cta', depth: 5 },
+  { selector: '.closing', depth: 11 },
+  { selector: 'body > footer', depth: 9, flat: true },
 ];
 
 interface Ledge {
@@ -45,8 +41,6 @@ interface Flake {
   spin: number;
   crystal: boolean;
   lands: boolean;
-  /** Out-of-focus flake right in front of the visitor. */
-  blurred: boolean;
   /** Push received from the pointer (px/s). */
   vx: number;
   vy: number;
@@ -226,35 +220,19 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     }),
   );
 
-  function newFlake(anywhere: boolean, blurred = false): Flake {
-    if (blurred)
-      return {
-        x: Math.random() * width,
-        y: anywhere ? Math.random() * height : -30,
-        near: 1.5,
-        size: 24 + Math.random() * 22,
-        speed: 85 + Math.random() * 45,
-        phase: Math.random() * Math.PI * 2,
-        spin: 0,
-        crystal: false,
-        lands: false,
-        blurred,
-        vx: 0,
-        vy: 0,
-      };
+  function newFlake(anywhere: boolean): Flake {
     const near = Math.random() ** 1.6;
     const isCrystal = near > 0.55 && Math.random() < 0.45;
     return {
       x: Math.random() * width,
       y: anywhere ? Math.random() * height : -20,
       near,
-      size: isCrystal ? 11 + near * 9 : 4 + near * 7,
-      speed: 22 + near * 42,
+      size: isCrystal ? 9 + near * 6 : 3 + near * 5,
+      speed: 16 + near * 28,
       phase: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.8,
       crystal: isCrystal,
       lands: Math.random() < 0.6,
-      blurred: false,
       vx: 0,
       vy: 0,
     };
@@ -301,14 +279,11 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
     sky.width = Math.round(width * ratio);
     sky.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.round(Math.min(110, (width * height) / 10000));
-    const blurred = Math.max(2, Math.round(width / 240));
-    flakes = Array.from({ length: count + blurred }, (_, i) => {
-      const flake = flakes[i];
-      return flake?.blurred === i < blurred
-        ? flake
-        : newFlake(true, i < blurred);
-    });
+    const count = Math.round(Math.min(34, (width * height) / 34000));
+    flakes = Array.from(
+      { length: count },
+      (_, i) => flakes[i] ?? newFlake(true),
+    );
   }
 
   const inView = (ledge: Ledge) =>
@@ -538,11 +513,11 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
         flake.y > height + 30 ||
         (flake.lands && settle(flake, before, visible))
       ) {
-        flakes[i] = newFlake(false, flake.blurred);
+        flakes[i] = newFlake(false);
         return;
       }
       ctx.save();
-      ctx.globalAlpha = flake.blurred ? 0.28 : 0.4 + flake.near * 0.5;
+      ctx.globalAlpha = 0.3 + flake.near * 0.4;
       ctx.translate(flake.x, flake.y);
       if (flake.crystal) ctx.rotate(flake.phase + (now / 1000) * flake.spin);
       ctx.drawImage(
@@ -594,7 +569,6 @@ export function startSnow(sky: HTMLCanvasElement, button: HTMLButtonElement) {
   new ResizeObserver(measure).observe(document.body);
   addEventListener('resize', measure);
   // The hero slides in on load, so its edges are only final afterwards.
-  document.querySelector('.hero')?.addEventListener('animationend', measure);
   resizeSky();
   measure();
   sync();

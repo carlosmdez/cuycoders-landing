@@ -24,7 +24,7 @@ Static Astro website, Spanish and English, web, Android/iOS, enterprise software
 
 ## Brand Commitments
 
-Graphite and orange on warm paper, approachable and professional. One illustration system of porcelain 3D objects (see DESIGN.md). Cuy Coders is the confirmed name. Use the charcoal and orange CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
+Neutral ground with orange for actions, formal and trustworthy. One illustration system of 3D objects in their real colors, with motion, plus sample product screens (see DESIGN.md). Cuy Coders is the confirmed name. Use the single-color CC monogram in brand applications. Tailwind and Lucide, modular components, DRY/KISS and single responsibility. Delegate only to GPT-6 Luna.
 
 ## Evidence on Hand
 

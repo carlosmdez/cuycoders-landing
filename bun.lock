@@ -7,8 +7,7 @@
       "dependencies": {
         "@astrojs/check": "^0.9.12",
         "@astrojs/sitemap": "^3.7.8",
-        "@fontsource-variable/bricolage-grotesque": "^5.3.2",
-        "@fontsource-variable/inter-tight": "^5.3.1",
+        "@fontsource-variable/schibsted-grotesk": "^6.0.0",
         "@lucide/astro": "^1.95.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.5.3",
@@ -124,9 +123,7 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g=="],
 
-    "@fontsource-variable/bricolage-grotesque": ["@fontsource-variable/bricolage-grotesque@5.3.2", "", {}, "sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ=="],
-
-    "@fontsource-variable/inter-tight": ["@fontsource-variable/inter-tight@5.3.1", "", {}, "sha512-+MF6IfFFDb20tp/oy9Cux6tGv363Li5ctAYrEuSiJHvyTDF18fWzBKRDBfCpo1XYe9qYo3KA3zjJT0q6xP5X9g=="],
+    "@fontsource-variable/schibsted-grotesk": ["@fontsource-variable/schibsted-grotesk@6.0.0", "", {}, "sha512-T95wOvhqQ7mWtPRVwMGatXC+76OEEqo3iYUDdftXa/GTsUo85ybDHL5MtzfmKxnEyFtU076nkB+ZKFWp53zYUw=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

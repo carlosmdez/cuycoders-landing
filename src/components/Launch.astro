@@ -1,6 +1,7 @@
 ---
 import Breadcrumb from './Breadcrumb.astro';
 import Art from './Art.astro';
+import Demo from './Demo.astro';
 import Steps from './Steps.astro';
 import Plans from './Plans.astro';
 import Faq from './Faq.astro';
@@ -38,7 +39,7 @@ const contact = links.contact + '?service=launch';
         </a>
       </div>
     </div>
-    <div class="art art-surface">
+    <div class="flight object">
       <Art id="launch" />
     </div>
   </header>
@@ -57,6 +58,7 @@ const contact = links.contact + '?service=launch';
           ? 'Una aplicación puede funcionar bien en la vista previa y fallar con usuarios reales. Estos son los puntos que vemos con más cuidado.'
           : 'An app can work well in preview and fail with real users. These are the areas we check most closely.'}
       </p>
+      <Demo kind="review" locale={locale} />
     </div>
     <dl>
       {page.checks.map(([name, text]) => (
@@ -69,29 +71,32 @@ const contact = links.contact + '?service=launch';
   </div>
 </section>
 
-<section class="wrap prices" id="precios">
-  <h2>{es ? 'Paquetes de publicación' : 'Launch packages'}</h2>
-  <p>
-    {es
-      ? 'Un pago único por revisar y publicar tu aplicación, en pesos mexicanos y con impuestos incluidos. Confirmamos el total después de la revisión.'
-      : 'A one-time payment to review and launch your app, in Mexican pesos including taxes. We confirm the total after the review.'}
-  </p>
-  <Plans
-    locale={locale}
-    action={es ? 'Solicitar servicio' : 'Request this service'}
-    plans={page.packages.map((item) => ({
-      ...item,
-      href: `${contact}&plan=${item.id}`,
-    }))}
-  />
-  <p class="monthly">
-    {es
-      ? `El alojamiento es un servicio aparte que mantiene tu aplicación en línea, desde ${from} MXN al mes. `
-      : `Hosting is a separate service that keeps your app online, from ${from} MXN per month. `}
-    <a href={links.hosting}>
-      {es ? 'Ver planes de alojamiento' : 'See hosting plans'}
-    </a>
-  </p>
+<section class="band" id="precios">
+  <div class="wrap prices">
+    <h2>{es ? 'Paquetes de publicación' : 'Launch packages'}</h2>
+    <p>
+      {es
+        ? 'Un pago único por revisar y publicar tu aplicación, en pesos mexicanos y con impuestos incluidos. Confirmamos el total después de la revisión.'
+        : 'A one-time payment to review and launch your app, in Mexican pesos including taxes. We confirm the total after the review.'}
+    </p>
+    <Plans
+      locale={locale}
+      featured="publicacion"
+      action={es ? 'Solicitar servicio' : 'Request this service'}
+      plans={page.packages.map((item) => ({
+        ...item,
+        href: `${contact}&plan=${item.id}`,
+      }))}
+    />
+    <p class="monthly">
+      {es
+        ? `El alojamiento es un servicio aparte que mantiene tu aplicación en línea, desde ${from} MXN al mes. `
+        : `Hosting is a separate service that keeps your app online, from ${from} MXN per month. `}
+      <a href={links.hosting}>
+        {es ? 'Ver planes de alojamiento' : 'See hosting plans'}
+      </a>
+    </p>
+  </div>
 </section>
 
 <section class="wrap steps">
@@ -106,6 +111,7 @@ const contact = links.contact + '?service=launch';
 <Closing
   locale={locale}
   service="launch"
+  art="checklist"
   title={es ? 'Solicita la revisión de tu app' : 'Request a review of your app'}
   text={
     es
@@ -137,28 +143,25 @@ const contact = links.contact + '?service=launch';
     gap: 16px 28px;
     margin-top: 30px;
   }
-  .art {
-    padding: 28px;
-    border-radius: 28px;
-  }
-  .art :global(svg) {
-    width: 86%;
-  }
-  .checks {
-    background: var(--tint-sand);
-  }
   .checks p {
     margin-top: 16px;
     max-width: 44ch;
   }
+  .flight {
+    height: clamp(300px, 34vw, 440px);
+  }
+  .checks p + :global(.demo) {
+    margin-top: 32px;
+  }
   dl {
+    align-content: start;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 34px 40px;
     margin: 0;
   }
   dt {
-    font: 650 20px/1.3 var(--display);
+    font: 600 20px/1.3 var(--display);
     letter-spacing: -0.02em;
   }
   dd {
@@ -167,8 +170,7 @@ const contact = links.contact + '?service=launch';
     text-wrap: pretty;
   }
   .prices {
-    padding-block: 80px 40px;
-    scroll-margin-top: 0;
+    padding-block: clamp(56px, 6.5vw, 96px);
   }
   .prices > p {
     margin: 12px 0 34px;
@@ -177,13 +179,13 @@ const contact = links.contact + '?service=launch';
     margin: 24px 0 0;
   }
   .monthly a {
-    color: var(--accent-hover);
+    color: var(--brand);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
   .steps {
-    padding-block: 48px 64px;
+    padding-block: clamp(56px, 6.5vw, 96px) 48px;
   }
   .steps h2 {
     margin-bottom: 36px;
@@ -200,18 +202,11 @@ const contact = links.contact + '?service=launch';
     .top {
       padding-bottom: 48px;
     }
-    .prices {
-      padding-top: 56px;
-    }
   }
   @media (max-width: 540px) {
     dl {
       grid-template-columns: 1fr;
       gap: 24px;
-    }
-    .art {
-      padding: 18px;
-      border-radius: 22px;
     }
   }
 </style>

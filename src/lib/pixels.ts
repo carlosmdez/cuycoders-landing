@@ -1,4 +1,4 @@
-import { orange, apricot, edge } from './motionPalette';
+import { orange, blue, green } from './motionPalette';
 import { devices } from './devices';
 import { drawGlobe } from './globe';
 const width = 112,
@@ -49,6 +49,7 @@ export function animatePixels(root: HTMLElement) {
   if (!ctx || !sample) return;
   const scenes = makeScenes(sample);
   const artwork = drawings(ctx);
+  const samples = drawings(sample);
   const cloud = Array.from(
     { length: Math.max(...scenes.map((s) => s.length)) },
     () => {
@@ -64,7 +65,49 @@ export function animatePixels(root: HTMLElement) {
   );
   const duration = 5600;
   const shared = Math.min(...scenes.map((scene) => scene.length));
-  const colors = ['#ffc99e', orange, edge, apricot];
+  const colors = ['#ffffff', orange, blue, green];
+  // The pointer breaks the artwork back into the particles it is made of.
+  const lens = { x: 0, y: 0, power: 0, target: 0 };
+  function scatter(step: number, seconds: number) {
+    lens.power += (lens.target - lens.power) * 0.14;
+    if (lens.power < 0.02 || !ctx || !sample) return;
+    const reach = 17 * lens.power;
+    sample.clearRect(0, 0, width, height);
+    sample.save();
+    sample.lineJoin = sample.lineCap = 'round';
+    samples[step](seconds);
+    sample.restore();
+    const { data } = sample.getImageData(0, 0, width, height);
+    const x0 = lens.x * 10,
+      y0 = lens.y * 10;
+    // The particle clouds leave their fading opacity on the context.
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    const hole = ctx.createRadialGradient(x0, y0, 0, x0, y0, reach * 10);
+    hole.addColorStop(0.7, '#000');
+    hole.addColorStop(1, '#0000');
+    ctx.fillStyle = hole;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const dx = x + 0.5 - lens.x,
+          dy = y + 0.5 - lens.y;
+        const distance = Math.hypot(dx, dy);
+        const i = (y * width + x) * 4;
+        if (distance > reach || data[i + 3] < 120) continue;
+        const force = (1 - distance / reach) ** 2 * 1.5;
+        const size = 9 * (1 - 0.55 * (1 - distance / reach));
+        ctx.fillStyle = `rgb(${data[i]},${data[i + 1]},${data[i + 2]})`;
+        ctx.fillRect(
+          (x + dx * force) * 10 + 5 - size / 2,
+          (y + dy * force) * 10 + 5 - size / 2,
+          size,
+          size,
+        );
+      }
+  }
   const render = (time: number) => {
     const step = Math.floor(time / duration) % scenes.length;
     const phase = time % duration;
@@ -84,7 +127,10 @@ export function animatePixels(root: HTMLElement) {
       artwork[step](Math.max(0, phase - 850) / 1000);
       ctx.restore();
     }
-    if (detail === 1) return;
+    if (detail === 1) {
+      scatter(step, Math.max(0, phase - 850) / 1000);
+      return;
+    }
     for (let i = 0; i < scene.length; i++) {
       const p = scene[i],
         c = cloud[i];
@@ -130,8 +176,16 @@ export function animatePixels(root: HTMLElement) {
     if (visible && !paused && !document.hidden)
       frame = requestAnimationFrame(tick);
   }
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    canvas.addEventListener('pointermove', (event) => {
+      const box = canvas.getBoundingClientRect();
+      lens.x = ((event.clientX - box.left) / box.width) * width;
+      lens.y = ((event.clientY - box.top) / box.height) * height;
+      lens.target = 1;
+    });
+    canvas.addEventListener('pointerleave', () => (lens.target = 0));
+  }
   render(time);
-  canvas.hidden = false;
   button.hidden = false;
   button.addEventListener('click', () => {
     paused = !paused;

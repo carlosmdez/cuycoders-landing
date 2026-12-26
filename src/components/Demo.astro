@@ -1,0 +1,516 @@
+---
+import { Check } from '@lucide/astro';
+import type { Locale } from '../i18n/content';
+/** Interfaces with sample data that show what each service produces. */
+interface Props {
+  kind: 'system' | 'delivery' | 'booking' | 'website' | 'review' | 'sync';
+  locale: Locale;
+}
+const { kind, locale } = Astro.props;
+const es = locale === 'es';
+const tr = (a: string, b: string) => (es ? a : b);
+const label = {
+  system: tr(
+    'Ejemplo de un sistema de entregas con pedidos y su estado',
+    'Sample delivery system with orders and their status',
+  ),
+  delivery: tr(
+    'Ejemplo de una app donde se firma una entrega',
+    'Sample app where a delivery is signed for',
+  ),
+  booking: tr(
+    'Ejemplo de una app para reservar una cita',
+    'Sample app for booking an appointment',
+  ),
+  website: tr(
+    'Ejemplo de la página web de un despacho',
+    'Sample website for a law firm',
+  ),
+  review: tr(
+    'Ejemplo de un informe de revisión de una app',
+    'Sample app review report',
+  ),
+  sync: tr(
+    'Ejemplo de sistemas conectados entre sí',
+    'Sample of systems connected to each other',
+  ),
+}[kind];
+const done = tr('Entregada', 'Delivered');
+const deliveries = [
+  ['E-1042', 'Ferretería del Norte', 'Laura M.', '10:20', ''],
+  ['E-1041', 'Clínica San Rafael', 'Iván R.', '09:55', done],
+  ['E-1040', 'Papelería Central', 'Laura M.', '09:30', done],
+  ['E-1039', 'Taller Medina', 'Óscar P.', '09:10', done],
+  ['E-1038', 'Café Origen', 'Iván R.', '08:45', done],
+];
+const urgent = tr('Urgente', 'Urgent');
+const important = tr('Importante', 'Important');
+const ok = tr('Al corriente', 'Up to date');
+const report =
+  kind === 'review'
+    ? {
+        title: tr('Informe de revisión', 'Review report'),
+        rows: [
+          [
+            tr(
+              'Clave de pagos visible en el navegador',
+              'Payment key visible in the browser',
+            ),
+            urgent,
+          ],
+          [
+            tr(
+              'Un usuario puede ver pedidos ajenos',
+              'Users can see other people’s orders',
+            ),
+            urgent,
+          ],
+          [
+            tr(
+              'La base de datos no tiene respaldo',
+              'The database has no backup',
+            ),
+            important,
+          ],
+          [tr('Correos en modo de prueba', 'Emails in test mode'), important],
+          [tr('Dominio con HTTPS', 'Domain with HTTPS'), tr('Correcto', 'OK')],
+        ],
+      }
+    : {
+        title: tr('Sistemas conectados', 'Connected systems'),
+        rows: [
+          [tr('Tienda e inventario', 'Store and inventory'), ok],
+          [tr('Ventas y facturación', 'Sales and invoicing'), ok],
+          [tr('Pagos y pedidos', 'Payments and orders'), ok],
+          [
+            tr('Clientes y correo', 'Customers and email'),
+            tr('Por revisar', 'Needs review'),
+          ],
+        ],
+      };
+---
+
+<div class:list={['demo', kind]} role="img" aria-label={label}>
+  {kind === 'system' && (
+    <>
+      <div class="side">
+        <b>{tr('Operación', 'Operations')}</b>
+        {(es
+          ? ['Entregas', 'Pedidos', 'Clientes', 'Inventario', 'Reportes']
+          : ['Deliveries', 'Orders', 'Customers', 'Inventory', 'Reports']
+        ).map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+      <div class="main">
+        <div class="bar">
+          <b>{tr('Entregas de hoy', 'Today’s deliveries')}</b>
+          <span class="action">{tr('Registrar salida', 'Log shipment')}</span>
+        </div>
+        <div class="totals">
+          {[
+            ['24', tr('programadas', 'scheduled')],
+            ['17', tr('entregadas', 'delivered')],
+            ['6', tr('en ruta', 'on the way')],
+            ['1', tr('por reagendar', 'to reschedule')],
+          ].map(([n, text]) => (
+            <span>
+              <b>{n}</b>
+              {text}
+            </span>
+          ))}
+        </div>
+        <div class="rows">
+          <div>
+            {(es
+              ? ['Folio', 'Cliente', 'Repartidor', 'Salida', 'Estado']
+              : ['No.', 'Customer', 'Driver', 'Left at', 'Status']
+            ).map((head) => (
+              <span>{head}</span>
+            ))}
+          </div>
+          {deliveries.map(([id, name, driver, time, state]) => (
+            <div>
+              <span>{id}</span>
+              <b>{name}</b>
+              <span>{driver}</span>
+              <span>{time}</span>
+              <span>
+                <i class:list={{ on: !state }}>
+                  {state || tr('En ruta', 'On the way')}
+                </i>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  )}
+  {kind === 'delivery' && (
+    <div class="screen">
+      <small>9:41</small>
+      <span>{tr('Entrega E-1042', 'Delivery E-1042')}</span>
+      <b>Ferretería del Norte</b>
+      <span>
+        {tr(
+          'Av. Hidalgo 214. Recibe: Marta Solís',
+          '214 Hidalgo Ave. Recipient: Marta Solís',
+        )}
+      </span>
+      <hr />
+      <p>
+        <Check size={16} /> {tr('Salida del almacén', 'Left the warehouse')}
+      </p>
+      <p>
+        <Check size={16} /> {tr('Llegada al domicilio', 'Arrived')}
+      </p>
+      <span>{tr('Firma de quien recibe', 'Recipient’s signature')}</span>
+      <svg viewBox="0 0 218 92">
+        <path
+          pathLength="1"
+          d="M36 58c16-30 24-32 22-12s-14 22 6 4 24-18 22 0 14 10 26-6 18 0 26 8 26-2 46-14"
+        />
+      </svg>
+      <span class="action">{tr('Confirmar entrega', 'Confirm delivery')}</span>
+    </div>
+  )}
+  {kind === 'booking' && (
+    <div class="screen">
+      <small>9:41</small>
+      <b>{tr('Elige un horario', 'Choose a time')}</b>
+      <span>{tr('Consulta general, jueves 14', 'Checkup, Thursday 14')}</span>
+      <div class="days">
+        {(es
+          ? ['L 11', 'M 12', 'M 13', 'J 14', 'V 15']
+          : ['M 11', 'T 12', 'W 13', 'T 14', 'F 15']
+        ).map((day, i) => (
+          <i class:list={{ on: i === 3 }}>{day}</i>
+        ))}
+      </div>
+      {['9:00', '10:30', '12:00'].map((time, i) => (
+        <p class:list={['slot', { chosen: i === 1 }]}>
+          {time}
+          <span>
+            {i === 1
+              ? tr('Seleccionado', 'Selected')
+              : tr('Disponible', 'Available')}
+          </span>
+        </p>
+      ))}
+      <span class="action">{tr('Reservar cita', 'Book appointment')}</span>
+    </div>
+  )}
+  {kind === 'website' && (
+    <>
+      <small class="address">despacholara.com</small>
+      <div class="site">
+        <div class="bar">
+          <b>Despacho Lara</b>
+          <span>
+            {tr('Servicios   Equipo   Contacto', 'Services   Team   Contact')}
+          </span>
+        </div>
+        <strong>
+          {tr(
+            'Asesoría legal para empresas familiares',
+            'Legal advice for family businesses',
+          )}
+        </strong>
+        <span>
+          {tr(
+            'Contratos, sucesiones y gobierno corporativo.',
+            'Contracts, succession and corporate governance.',
+          )}
+        </span>
+        <span class="action">
+          {tr('Agendar consulta', 'Book a consultation')}
+        </span>
+      </div>
+    </>
+  )}
+  {(kind === 'review' || kind === 'sync') && (
+    <>
+      <b>{report.title}</b>
+      <span>{tr('Ejemplo ilustrativo', 'Illustrative example')}</span>
+      {report.rows.map(([name, state], i) => (
+        <p>
+          {name}
+          <i
+            class:list={{
+              calm: kind === 'review' ? i === 4 : i < 3,
+              urgent: kind === 'review' && i < 2,
+            }}
+          >
+            {state}
+          </i>
+        </p>
+      ))}
+    </>
+  )}
+</div>
+<style>
+  /* The sample product has its own interface colors. */
+  .demo {
+    --brand: #2459a8;
+    --tint: #eef1f5;
+    background: var(--paper-raised);
+    color: var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--screen-shadow);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+  }
+  b {
+    font-weight: 600;
+  }
+  span,
+  small {
+    color: var(--muted);
+  }
+  p {
+    color: var(--ink);
+  }
+  i {
+    font-style: normal;
+    font-weight: 600;
+  }
+  .action {
+    padding: 10px 14px;
+    border-radius: var(--radius-control);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .system {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    width: 940px;
+    overflow: hidden;
+  }
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 24px 20px;
+    background: var(--tint);
+  }
+  .side b + span {
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .main {
+    display: grid;
+    gap: 20px;
+    padding: 28px;
+  }
+  .main .bar b {
+    font-size: 22px;
+  }
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .totals b {
+    display: block;
+    color: var(--ink);
+    font-size: 28px;
+    line-height: 1.15;
+  }
+  .rows > div {
+    display: grid;
+    grid-template-columns: 64px 1fr 90px 60px 104px;
+    align-items: center;
+    gap: 12px;
+    padding-block: 9px;
+  }
+  .rows > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .rows i {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    background: var(--tint);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .rows i {
+    background: #e2f1e8;
+    color: #17633d;
+  }
+  .rows .on {
+    background: #ffe9d6;
+    color: #93400b;
+  }
+  .days .on {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  .delivery,
+  .booking {
+    width: 268px;
+    padding: 8px;
+    border-radius: 36px;
+    background: var(--ink);
+  }
+  .screen {
+    display: grid;
+    gap: 12px;
+    padding: 18px 18px 22px;
+    border-radius: 29px;
+    background: var(--paper-raised);
+  }
+  .screen b {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  small {
+    font-size: 13px;
+  }
+  .screen small {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .screen p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .screen p :global(svg) {
+    color: var(--ok);
+  }
+  .screen > svg {
+    width: 100%;
+    border-radius: var(--radius-field);
+    background: var(--tint);
+  }
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  .screen .action {
+    padding-block: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .days {
+    display: flex;
+    justify-content: space-between;
+  }
+  .days i {
+    padding: 8px 6px;
+    border-radius: var(--radius-control);
+    background: var(--tint);
+    font-size: 13px;
+  }
+  .screen .slot {
+    justify-content: space-between;
+    padding: 9px 13px;
+    border-radius: var(--radius-control);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 600;
+  }
+  .slot span {
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .screen .chosen {
+    box-shadow: inset 0 0 0 2px var(--brand);
+  }
+  .chosen span {
+    color: var(--brand);
+  }
+
+  .website {
+    width: 100%;
+    max-width: 460px;
+    overflow: hidden;
+  }
+  .address {
+    display: block;
+    padding: 10px;
+    background: var(--tint);
+    text-align: center;
+  }
+  .site {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    padding: 26px 28px 44px;
+  }
+  .site .bar {
+    width: 100%;
+  }
+  .site .bar span {
+    font-size: 13px;
+    white-space: pre;
+  }
+  .site strong {
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .review,
+  .sync {
+    width: 100%;
+    padding: clamp(20px, 2.4vw, 32px);
+    border: 1px solid var(--line);
+    box-shadow: none;
+  }
+  :is(.review, .sync) > b {
+    display: block;
+    font-size: 22px;
+  }
+  :is(.review, .sync) p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 13px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  :is(.review, .sync) > span + p {
+    margin-top: 16px;
+  }
+  :is(.review, .sync) i {
+    flex: none;
+    color: #a8430a;
+  }
+  :is(.review, .sync) .calm {
+    color: var(--ok);
+  }
+  :is(.review, .sync) .urgent {
+    color: #b3261e;
+  }
+  /* The one authored moment: the recipient signs. */
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      animation: sign 1.6s 0.7s var(--ease-in-out) backwards;
+    }
+  }
+  @keyframes sign {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+</style>

@@ -8,22 +8,88 @@ const c = getCopy(locale);
 const links = routes(locale);
 ---
 
-<section class="hero wrap">
-  <div class="hero-copy">
-    <h1>
-      {c.hero.title}
-      <br />
-      <span>{c.hero.accent}</span>
-    </h1>
-    <p>{c.hero.description}</p>
-    <a href={links.contact} class="button button-primary">
-      {c.hero.primary}
-      <ArrowUpRight size={20} />
-    </a>
-    <a href={links.services} class="hero-secondary">
-      {c.hero.secondary}
-      <ArrowRight size={16} />
-    </a>
+<section class="night">
+  <div class="wrap">
+    <div class="copy">
+      <h1>
+        {c.hero.title} <span>{c.hero.accent}</span>
+      </h1>
+      <p>{c.hero.description}</p>
+      <div class="actions">
+        <a href={links.contact} class="button button-primary">
+          {c.hero.primary}
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+        <a href={links.services} class="text-link">
+          {c.hero.secondary}
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <PixelShowcase locale={locale} />
   </div>
-  <PixelShowcase locale={locale} />
 </section>
+<style>
+  .night {
+    overflow: hidden;
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: min(720px, calc(100svh - 92px));
+    padding-block: 24px 40px;
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    margin-right: -40px;
+    pointer-events: none;
+  }
+  .copy a {
+    pointer-events: auto;
+  }
+  h1 {
+    font-size: clamp(46px, 5.9vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  h1 span {
+    display: block;
+    color: var(--glow);
+  }
+  p {
+    max-width: 44ch;
+    margin-top: 28px;
+    font-size: 19px;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 32px;
+  }
+  .night :global(.hero-art) {
+    width: 118%;
+    margin-left: 10%;
+  }
+  @media (max-width: 900px) {
+    .wrap {
+      grid-template-columns: 1fr;
+      padding-block: 40px 16px;
+    }
+    .copy {
+      margin: 0;
+    }
+    p {
+      font-size: 17px;
+    }
+    .night :global(.hero-art) {
+      width: min(118%, 620px);
+      margin: 8px 0 0;
+      justify-self: center;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Art from '../components/Art.astro';
 import { routes } from '../i18n/catalog';
 const links = routes('es');
 ---
@@ -12,6 +13,9 @@ const links = routes('es');
   noindex
 >
   <section class="wrap missing">
+    <span class="object">
+      <Art id="search" />
+    </span>
     <h1>No encontramos esta página</h1>
     <p>
       Puede que el enlace haya cambiado. Vuelve al inicio o revisa nuestros
@@ -32,7 +36,13 @@ const links = routes('es');
 </Layout>
 <style>
   .missing {
-    padding-block: 96px 120px;
+    padding-block: 64px 120px;
+  }
+  .object {
+    float: right;
+    width: min(100%, 460px);
+    height: 380px;
+    margin: 0 0 32px 40px;
   }
   p {
     margin-top: 18px;
@@ -47,7 +57,7 @@ const links = routes('es');
     margin-top: 30px;
   }
   p a {
-    color: var(--accent-hover);
+    color: var(--brand);
     text-decoration: underline;
     text-underline-offset: 4px;
   }

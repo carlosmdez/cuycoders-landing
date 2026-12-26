@@ -1,4 +1,4 @@
-import { orange, porcelain } from './motionPalette';
+import { porcelain } from './motionPalette';
 import { land } from './land';
 const radians = Math.PI / 180;
 const radius = 37;
@@ -72,10 +72,10 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   ctx.translate(56, 46);
   ctx.rotate(-0.16);
   const ocean = ctx.createRadialGradient(-16, -21, 1, 0, 0, radius);
-  ocean.addColorStop(0, '#ffffff');
-  ocean.addColorStop(0.65, '#fffcfa');
-  ocean.addColorStop(0.95, '#ffe5ce');
-  ocean.addColorStop(1, '#ffbd86');
+  ocean.addColorStop(0, '#6bb6ee');
+  ocean.addColorStop(0.65, '#1f6db5');
+  ocean.addColorStop(0.95, '#0b2f5c');
+  ocean.addColorStop(1, '#8cc8f5');
   circle(0, 0, radius, ocean);
   // Meridians turn with the continents. Only draw their visible arcs.
   ctx.beginPath();
@@ -90,19 +90,19 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       visible = z > 0;
     }
   }
-  ctx.strokeStyle = '#ef8e483d';
+  ctx.strokeStyle = '#ffffff38';
   ctx.lineWidth = 0.15;
   ctx.stroke();
   const light = ctx.createLinearGradient(-22, -25, 22, 28);
-  light.addColorStop(0, '#f2b383');
-  light.addColorStop(0.55, '#d48655');
-  light.addColorStop(1, '#ac653a');
+  light.addColorStop(0, '#c9e58f');
+  light.addColorStop(0.55, '#6fbf5c');
+  light.addColorStop(1, '#358a4c');
   ctx.fillStyle = light;
   ctx.beginPath();
   for (const p of dots) {
     const { x, y, z } = project(p);
     if (z <= 0) continue;
-    const size = 0.23 + 0.29 * z;
+    const size = 0.27 + 0.33 * z;
     ctx.moveTo(x + size, y);
     ctx.arc(x, y, size, 0, Math.PI * 2);
   }
@@ -116,7 +116,7 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
       dy = b.y - a.y;
     const cx = (a.x + b.x) / 2 + dy * 0.32,
       cy = (a.y + b.y) / 2 - dx * 0.32;
-    const color = i % 2 ? '#ff9238' : orange;
+    const color = i % 2 ? '#fff1d6' : '#ffb067';
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
     ctx.quadraticCurveTo(cx, cy, b.x, b.y);
@@ -135,8 +135,8 @@ export function drawGlobe(ctx: CanvasRenderingContext2D, seconds = 0) {
   }
   for (const { x, y, z } of nodes) {
     if (z <= 0) continue;
-    circle(x, y, 1.8, '#ff9d4d55');
-    circle(x, y, 1, orange);
+    circle(x, y, 2.2, '#ff9a5255');
+    circle(x, y, 1.1, '#ff9a52');
     circle(x, y, 0.55, porcelain);
   }
 }

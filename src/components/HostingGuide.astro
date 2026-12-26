@@ -171,7 +171,7 @@ const rows = es
     margin: 32px 0 0;
   }
   dt {
-    font: 650 var(--text-title-sm) / 1.3 var(--display);
+    font: 600 var(--text-title-sm) / 1.3 var(--display);
     letter-spacing: -0.02em;
   }
   dd {
@@ -180,7 +180,7 @@ const rows = es
     text-wrap: pretty;
   }
   .compare {
-    background: var(--tint-sand);
+    background: var(--paper-raised);
   }
   .compare p {
     margin-top: 16px;
@@ -196,7 +196,7 @@ const rows = es
   th,
   td {
     padding: 15px 20px 15px 0;
-    border-bottom: 1px solid #211d1f1a;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
   th {
@@ -220,7 +220,7 @@ const rows = es
     font-size: 0;
   }
   thead th:last-child {
-    color: var(--accent-hover);
+    color: var(--ink);
   }
   @media (max-width: 800px) {
     .limits {
@@ -242,7 +242,7 @@ const rows = es
       grid-template-columns: 1fr 1fr;
       gap: 4px 20px;
       padding-block: 14px;
-      border-bottom: 1px solid #211d1f1a;
+      border-bottom: 1px solid var(--line);
     }
     th,
     td,

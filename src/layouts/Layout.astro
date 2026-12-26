@@ -1,8 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/fonts.css';
-import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
-import bodyFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import font from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import { serializeJsonLd } from '../lib/seo';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -53,22 +52,9 @@ const alternate = Astro.site ? new URL(alternatePath, Astro.site) : undefined;
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link
-      rel="preload"
-      href={displayFont}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href={bodyFont}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#fdfbf9" />
+    <meta name="theme-color" content="#f6f6f4" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}

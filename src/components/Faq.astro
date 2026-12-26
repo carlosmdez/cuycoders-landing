@@ -33,10 +33,10 @@ const { items } = Astro.props as { items: string[][] };
     display: none;
   }
   summary:hover {
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   summary :global(svg) {
-    color: var(--accent-hover);
+    color: var(--brand);
     transition: transform var(--duration-hover) var(--ease-out);
   }
   details[open] :global(svg) {

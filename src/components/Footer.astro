@@ -25,43 +25,48 @@ const groups = [
 ];
 ---
 
-<footer class="wrap">
-  <div class="intro">
-    <Brand href={links.home} />
-    <p>{c.footer.tagline}</p>
+<footer class="dark">
+  <div class="wrap">
+    <div class="intro">
+      <Brand href={links.home} />
+      <p>{c.footer.tagline}</p>
+    </div>
+    {groups.map((group) => (
+      <nav aria-label={group.title}>
+        <p>{group.title}</p>
+        <ul>
+          {group.items.map(([label, href]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <p class="copyright">
+      © {new Date().getFullYear()} Cuy Coders. {c.footer.rights}
+    </p>
   </div>
-  {groups.map((group) => (
-    <nav aria-label={group.title}>
-      <p>{group.title}</p>
-      <ul>
-        {group.items.map(([label, href]) => (
-          <li>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  ))}
-  <p class="copyright">
-    © {new Date().getFullYear()} Cuy Coders. {c.footer.rights}
-  </p>
 </footer>
 <style>
-  footer {
+  .wrap {
     display: grid;
     grid-template-columns: 1.6fr 1fr 1.2fr 0.7fr;
     gap: 40px;
-    padding-block: 52px 30px;
-    border-top: 1px solid var(--line);
+    padding-block: 72px 32px;
     font-size: var(--text-ui);
+  }
+  .intro :global(.brand),
+  .intro :global(.brand > span) {
+    color: var(--on-brand);
   }
   .intro p {
     max-width: 34ch;
     margin-top: 14px;
   }
   nav p {
-    color: var(--ink);
-    font-weight: 650;
+    color: var(--on-brand);
+    font-weight: 600;
   }
   ul {
     margin: 8px 0 0;
@@ -71,22 +76,22 @@ const groups = [
   li a {
     display: inline-block;
     padding-block: 5px;
-    color: var(--muted);
+    color: var(--on-dark);
     transition: color var(--duration-hover) ease;
   }
   li a:hover {
-    color: var(--accent-hover);
+    color: var(--on-brand);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
   .copyright {
     grid-column: 1/-1;
     padding-top: 24px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--dark-line);
     font-size: var(--text-sm);
   }
   @media (max-width: 800px) {
-    footer {
+    .wrap {
       grid-template-columns: 1fr 1fr;
       gap: 32px 24px;
     }

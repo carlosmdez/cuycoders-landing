@@ -1,11 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectBenefits from '../../components/ProjectBenefits.astro';
+import Showcase from '../../components/Showcase.astro';
 import Hero from '../../components/Hero.astro';
 import Services from '../../components/Services.astro';
 import Values from '../../components/Values.astro';
 import Clients from '../../components/Clients.astro';
-import Studio from '../../components/Studio.astro';
+import Process from '../../components/Process.astro';
 import Closing from '../../components/Closing.astro';
 import Advisor from '../../components/Advisor.astro';
 import { locales, type Locale } from '../../i18n/content';
@@ -47,9 +48,10 @@ const legacy = {
   <Hero locale={locale} />
   <ProjectBenefits locale={locale} />
   <Services locale={locale} />
+  <Showcase locale={locale} />
   <Values locale={locale} />
-  <Studio locale={locale} />
-  <Advisor locale={locale} />
   <Clients locale={locale} />
+  <Process locale={locale} summary />
+  <Advisor locale={locale} />
   <Closing locale={locale} />
 </Layout>

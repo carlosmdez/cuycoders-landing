@@ -1,26 +1,22 @@
 ---
-import { FileText, PanelsTopLeft, LifeBuoy } from '@lucide/astro';
 import type { Locale } from '../i18n/content';
 import { supportDays } from '../i18n/values';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const benefits = [
   {
-    Icon: FileText,
     title: es ? 'Costo claro desde el inicio' : 'Know the cost upfront',
     body: es
       ? 'Recibes por escrito qué incluye cada etapa, cuánto cuesta y cuándo se entrega.'
       : 'You get it in writing: what each phase covers, what it costs and when it’s due.',
   },
   {
-    Icon: PanelsTopLeft,
     title: es ? 'Pruebas cada avance' : 'Try every delivery',
     body: es
       ? 'Tu equipo usa cada entrega y solicita ajustes antes de pasar a la siguiente etapa.'
       : 'Your team uses each delivery and requests changes before the next phase.',
   },
   {
-    Icon: LifeBuoy,
     title: es ? 'Soporte después de la entrega' : 'Support after delivery',
     body: es
       ? `Durante los ${supportDays} días posteriores a la entrega, corregimos sin costo cualquier falla en el software que desarrollamos para ti.`
@@ -34,56 +30,32 @@ const benefits = [
   aria-label={es ? 'Cómo trabajamos contigo' : 'How we work with you'}
 >
   <div class="wrap">
-    {benefits.map(({ Icon, title, body }) => (
+    {benefits.map(({ title, body }) => (
       <div>
-        <h2>
-          <Icon size={22} stroke-width={1.75} aria-hidden="true" />
-          {title}
-        </h2>
+        <h2>{title}</h2>
         <p>{body}</p>
       </div>
     ))}
   </div>
 </section>
 <style>
-  .benefits {
-    background: var(--paper-raised);
-    border-block: 1px solid var(--line);
-  }
   .wrap {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    padding-block: 36px;
-    gap: clamp(24px, 4vw, 64px);
+    gap: 28px 48px;
+    padding-block: clamp(40px, 5.4vw, 72px);
   }
   h2 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 21px;
-    letter-spacing: -0.02em;
-  }
-  h2 :global(svg) {
-    color: var(--accent-hover);
+    font-size: 20px;
+    letter-spacing: -0.015em;
   }
   p {
-    font-size: 15px;
-    line-height: 1.55;
-    margin-top: 10px;
+    margin-top: 8px;
     text-wrap: pretty;
   }
   @media (max-width: 800px) {
     .wrap {
       grid-template-columns: 1fr;
-      gap: 22px;
-      padding-block: 30px;
-    }
-    p {
-      margin: 6px 0 0 32px;
-      max-width: 60ch;
-    }
-    h2 {
-      font-size: 19px;
     }
   }
 </style>

@@ -1,0 +1,211 @@
+---
+import Playback from './Playback.astro';
+/** Objects that turn into each other while the text beside them changes. */
+interface Props {
+  id: string;
+  title: string;
+  objects: 'benefits' | 'devices';
+  items: { title: string; text: string }[];
+  es: boolean;
+}
+const { id, title, objects, items, es } = Astro.props;
+---
+
+<section class="scene dark" aria-labelledby={id} data-stage={objects}>
+  <div class="wrap">
+    <h2 id={id}>{title}</h2>
+    <canvas width="800" height="640" aria-hidden="true"></canvas>
+    <ul>
+      {items.map((item) => (
+        <li data-panel>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="controls">
+      {items.map((item) => (
+        <button type="button" data-choice aria-label={item.title} />
+      ))}
+      <Playback es={es} />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { playback } from '../lib/playback';
+  import { benefitScenes } from '../lib/benefitScenes';
+  import { deviceScenes } from '../lib/devices';
+  import { turntable } from '../lib/turntable';
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((root) => {
+    const show = turntable(
+      root.querySelector('canvas')!,
+      root.dataset.stage === 'devices' ? deviceScenes : benefitScenes,
+      6,
+    );
+    if (!show) return;
+    const count = root.querySelectorAll('[data-panel]').length;
+    playback(root, count, 6000, (index, seconds) =>
+      show(
+        index,
+        seconds,
+        root.style.getPropertyValue('--play-state') === 'running',
+      ),
+    );
+    // The first text is already in place; only later changes move.
+    setTimeout(() => root.classList.add('moving'), 100);
+  });
+</script>
+
+<style>
+  /* A dark band from edge to edge: text beside one object under a studio light. */
+  .scene {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(
+        circle at var(--light, 50% 40%),
+        #4a4a5273,
+        transparent 340px
+      ),
+      var(--dark);
+  }
+  .scene::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 34%;
+    left: -10%;
+    width: 120%;
+    height: 90px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #ffe3cc24 40%,
+      #ffffff12 70%,
+      transparent
+    );
+    filter: blur(20px);
+    transform: rotate(9deg);
+  }
+  .wrap {
+    display: grid;
+    padding-block: clamp(40px, 4.4vw, 60px);
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  canvas {
+    display: none;
+  }
+  ul {
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 52ch;
+    margin-top: 8px;
+    text-wrap: pretty;
+  }
+  .controls {
+    display: none;
+  }
+
+  .ready canvas {
+    display: block;
+    width: 260px;
+    height: auto;
+    margin: -20px auto 0;
+  }
+  .ready ul {
+    gap: 0;
+  }
+  .ready li {
+    grid-area: 1/1;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .ready .current {
+    visibility: visible;
+    opacity: 1;
+  }
+  .ready .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  [data-choice] {
+    position: relative;
+    width: 32px;
+    height: 44px;
+    cursor: pointer;
+  }
+  [data-choice]::before,
+  [data-choice]::after {
+    content: '';
+    position: absolute;
+    inset: 21px 0;
+    border-radius: 2px;
+    background: #6d6d75;
+  }
+  [data-choice]:hover::before {
+    background: var(--on-dark);
+  }
+  [data-choice]::after {
+    background: var(--glow);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+  }
+  .controls > :global([data-playback]) {
+    margin-left: 10px;
+    border-color: var(--dark-line);
+    background: transparent;
+    color: var(--on-dark);
+  }
+  .controls > :global([data-playback]:hover) {
+    border-color: var(--glow);
+    color: var(--glow);
+  }
+  @media (min-width: 721px) {
+    .scene {
+      --light: 74% 50%;
+    }
+    .ready .wrap {
+      grid-template-columns: 1fr 38%;
+      align-content: center;
+      column-gap: clamp(32px, 6vw, 88px);
+    }
+    .ready .wrap > * {
+      grid-column: 1;
+    }
+    .ready .wrap > canvas {
+      grid-area: 1/2/4/3;
+      align-self: center;
+      width: min(100%, 380px);
+      margin-block: -24px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .moving li {
+      transform: translateY(-10px);
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease,
+        visibility 0s 220ms;
+    }
+    .moving .current {
+      transform: none;
+      transition: opacity 500ms 220ms ease;
+    }
+  }
+</style>

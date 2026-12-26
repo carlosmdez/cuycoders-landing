@@ -1,115 +1,50 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
-import Art from './Art.astro';
+import Demo from './Demo.astro';
 import { routes } from '../i18n/catalog';
 import type { Locale } from '../i18n/content';
-const {
-  locale,
-  onHosting = false,
-  heading: Heading = 'h2',
-} = Astro.props as {
-  locale: Locale;
-  heading?: 'h2' | 'h3' | 'h4';
-  onHosting?: boolean;
-};
+const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
-const links = routes(locale);
-const copy = onHosting
-  ? {
-      title: es
-        ? '¿Tu app aún no está publicada?'
-        : 'Is your app not live yet?',
-      text: es
-        ? 'El alojamiento mantiene en línea una aplicación ya publicada. Si creaste la tuya con IA, primero la revisamos y la publicamos con tu dominio, en un pago único.'
-        : 'Hosting keeps a published app online. If you built yours with AI, we first review it and launch it on your domain for a one-time fee.',
-      action: es ? 'Ver paquetes de publicación' : 'See launch packages',
-      href: links.launch + '#precios',
-    }
-  : {
-      title: es
-        ? '¿Creaste tu app con IA? Publícala con nosotros'
-        : 'Built your app with AI? Launch it with us',
-      text: es
-        ? 'Cambia el enlace de vista previa por tu propio dominio. Antes revisamos accesos, claves y base de datos. Trabajamos con apps de Lovable, Cursor, Bolt y Claude Code.'
-        : 'Replace the preview link with your own domain. First we review access, keys and the database. We work with apps from Lovable, Cursor, Bolt and Claude Code.',
-      action: es ? 'Publicar mi app' : 'Launch my app',
-      href: links.launch,
-    };
 ---
 
-<section
-  class:list={['launch', { wrap: onHosting }]}
-  aria-labelledby="launch-title"
->
-  <div>
-    <Heading id="launch-title">{copy.title}</Heading>
-    <p>{copy.text}</p>
-    <a class="button button-primary" href={copy.href}>
-      {copy.action}
-      <ArrowUpRight size={18} aria-hidden="true" />
-    </a>
+<section class="band" aria-labelledby="launch-title">
+  <div class="wrap">
+    <div>
+      <h2 id="launch-title">
+        {es ? '¿Tu app aún no está publicada?' : 'Is your app not live yet?'}
+      </h2>
+      <p>
+        {es
+          ? 'El alojamiento mantiene en línea una aplicación ya publicada. Si creaste la tuya con IA, primero la revisamos y la publicamos con tu dominio, en un pago único.'
+          : 'Hosting keeps a published app online. If you built yours with AI, we first review it and launch it on your domain for a one-time fee.'}
+      </p>
+      <a
+        class="button button-primary"
+        href={routes(locale).launch + '#precios'}
+      >
+        {es ? 'Ver paquetes de publicación' : 'See launch packages'}
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
+    <Demo kind="review" locale={locale} />
   </div>
-  <Art id="launch" />
 </section>
 <style>
-  .launch {
+  .wrap {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     align-items: center;
-    gap: 40px;
-    padding: 40px 48px 40px 56px;
-    border-radius: 28px;
-    background: var(--light), var(--tint-peach);
-    box-shadow: var(--edge);
+    gap: 36px 80px;
+    padding-block: clamp(48px, 6vw, 88px);
   }
-  .launch.wrap {
-    margin-block: 40px 72px;
-  }
-  .launch :is(h2, h3, h4) {
-    max-width: 17ch;
-    font-size: var(--text-headline);
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-  }
-  p {
-    margin-top: 18px;
-    max-width: 52ch;
+  .wrap > div:first-child > p {
+    margin: 18px 0 28px;
+    max-width: 56ch;
     font-size: var(--text-lead);
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .button {
-    margin-top: 28px;
-  }
-  .launch > :global(svg) {
-    width: 100%;
-    max-width: 400px;
-    margin-inline: auto;
   }
   @media (max-width: 800px) {
-    .launch {
+    .wrap {
       grid-template-columns: 1fr;
-      gap: 20px;
-      padding: 32px 28px;
-    }
-    .launch.wrap {
-      margin-block: 28px 48px;
-    }
-    .launch > :global(svg) {
-      max-width: 300px;
-    }
-  }
-  @media (max-width: 540px) {
-    .launch {
-      padding: 28px 22px;
-      border-radius: 22px;
-    }
-    .launch :is(h2, h3, h4) {
-      font-size: var(--text-headline-sm);
-    }
-    p {
-      font-size: 16px;
     }
   }
 </style>

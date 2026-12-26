@@ -1,0 +1,87 @@
+---
+import Demo from './Demo.astro';
+import type { Locale } from '../i18n/content';
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<figure>
+  <div class="wrap">
+    <div class="scene">
+      <Demo kind="system" locale={locale} />
+      <Demo kind="delivery" locale={locale} />
+    </div>
+    <figcaption>
+      {locale === 'es'
+        ? 'Ejemplo ilustrativo de un sistema de entregas con su aplicación móvil'
+        : 'Illustrative example of a delivery system with its mobile app'}
+    </figcaption>
+  </div>
+</figure>
+<style>
+  figure {
+    margin: 0;
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .wrap {
+    padding-block: clamp(48px, 6vw, 88px) 36px;
+    perspective: 1600px;
+  }
+  .scene {
+    position: relative;
+    height: 500px;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+  }
+  .scene :global(.delivery) {
+    position: absolute;
+    top: 40px;
+    right: 0;
+  }
+  figcaption {
+    margin-top: 24px;
+    font-size: var(--text-ui);
+    color: var(--muted);
+  }
+  /* The screens stand up as they scroll into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .scene {
+        animation: stand linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 42%;
+      }
+      .scene :global(.delivery) {
+        animation: lift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 48%;
+      }
+    }
+  }
+  @keyframes stand {
+    from {
+      transform: rotateX(38deg) scale(0.88);
+    }
+  }
+  @keyframes lift {
+    from {
+      transform: translate3d(60px, 150px, 120px) rotate(9deg);
+    }
+  }
+  @media (max-width: 700px) {
+    .scene {
+      height: auto;
+      display: grid;
+      justify-items: center;
+    }
+    .scene :global(.system) {
+      display: none;
+    }
+    .scene :global(.delivery) {
+      position: static;
+    }
+    figcaption {
+      text-align: center;
+    }
+  }
+</style>

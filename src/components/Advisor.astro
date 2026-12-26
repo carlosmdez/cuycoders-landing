@@ -6,61 +6,66 @@ const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 ---
 
-<section class="advisor wrap">
-  <div>
-    <h2>{es ? '¿Por dónde empezar?' : 'Where should I start?'}</h2>
-    <p>
-      {es
-        ? 'Elige tu objetivo para ver qué servicio te conviene.'
-        : 'Choose a goal to find the right service.'}
-    </p>
-  </div>
-  <div>
-    {catalog(locale).map((s) => (
-      <details name="goal">
-        <summary>{s.goal}</summary>
-        <p>{s.advice}</p>
-        <a class="text-link" href={s.href}>
-          {s.name} <ArrowRight size={16} />
-        </a>
-      </details>
-    ))}
-    <details name="goal">
-      <summary>
-        {es
-          ? 'Quiero publicar una app creada con IA'
-          : 'I built an app with AI and need to launch it'}
-      </summary>
+<section class="band">
+  <div class="advisor wrap">
+    <div>
+      <h2>{es ? '¿Por dónde empezar?' : 'Where should I start?'}</h2>
       <p>
         {es
-          ? 'Empieza con una revisión. Te indicamos si está lista, qué se debe corregir y cuánto cuesta publicarla con tu dominio.'
-          : 'Start with a review. We tell you whether it’s ready, what needs fixing and what it costs to launch it on your domain.'}
+          ? 'Elige tu objetivo para ver qué servicio te conviene.'
+          : 'Choose a goal to find the right service.'}
       </p>
-      <a class="text-link" href={routes(locale).launch}>
-        {es ? 'Publica tu app' : 'Launch your app'} <ArrowRight size={16} />
-      </a>
-    </details>
+    </div>
+    <div>
+      {catalog(locale).map((s) => (
+        <details name="goal">
+          <summary>{s.goal}</summary>
+          <p>{s.advice}</p>
+          <a class="text-link" href={s.href}>
+            {s.name} <ArrowRight size={16} />
+          </a>
+        </details>
+      ))}
+      <details name="goal">
+        <summary>
+          {es
+            ? 'Quiero publicar una app creada con IA'
+            : 'I built an app with AI and need to launch it'}
+        </summary>
+        <p>
+          {es
+            ? 'Empieza con una revisión. Te indicamos si está lista, qué se debe corregir y cuánto cuesta publicarla con tu dominio.'
+            : 'Start with a review. We tell you whether it’s ready, what needs fixing and what it costs to launch it on your domain.'}
+        </p>
+        <a class="text-link" href={routes(locale).launch}>
+          {es ? 'Publica tu app' : 'Launch your app'} <ArrowRight size={16} />
+        </a>
+      </details>
+    </div>
   </div>
 </section>
 <style>
   .advisor {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    padding-block: 50px 88px;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px 80px;
+    padding-block: clamp(56px, 7vw, 104px);
   }
   p {
     margin-top: 12px;
     max-width: 46ch;
+  }
+  details:first-child {
+    border-top: 1px solid var(--line);
   }
   details {
     border-bottom: 1px solid var(--line);
   }
   summary {
     cursor: pointer;
-    padding: 16px 0;
+    padding: 20px 0;
     font-weight: 600;
-    font-size: 18px;
+    font-size: 20px;
     list-style: none;
     display: flex;
     justify-content: space-between;
@@ -71,7 +76,7 @@ const es = locale === 'es';
   }
   summary::after {
     content: '+';
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   details[open] summary::after {
     content: '−';
@@ -87,7 +92,6 @@ const es = locale === 'es';
     .advisor {
       grid-template-columns: 1fr;
       gap: 12px;
-      padding-block: 32px 56px;
     }
   }
 </style>

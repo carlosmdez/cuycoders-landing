@@ -1,62 +1,41 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import Playback from './Playback.astro';
 import { routes } from '../i18n/catalog';
-import { ArrowUpRight, Check } from '@lucide/astro';
-
 import { getCopy, type Locale } from '../i18n/content';
-
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
+const { locale } = Astro.props as { locale: Locale };
 const copy = getCopy(locale);
 ---
 
-<section
-  id="nosotros"
-  class="section about-section"
-  aria-labelledby="about-title"
->
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-story">
-        <div class="section-head">
-          <h1 id="about-title">{copy.about.title}</h1>
-        </div>
-        <p class="about-body">{copy.about.body}</p>
+<section id="nosotros" aria-labelledby="about-title">
+  <div class="night">
+    <div class="wrap intro" data-years>
+      <div>
+        <h1 id="about-title">{copy.about.title}</h1>
+        <p>{copy.about.body}</p>
         <a class="button button-primary" href={routes(locale).contact}>
           {copy.hero.primary}
-          <ArrowUpRight size={18} stroke-width={1.8} aria-hidden="true" />
+          <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </div>
-
-      <aside
-        class="about-note"
-        aria-label={locale === 'es' ? 'Experiencia' : 'Experience'}
-      >
-        <div class="about-visual" data-years>
-          <canvas width="672" height="552" aria-hidden="true"></canvas>
-          <Playback es={locale === 'es'} />
-          <p class="about-years">
-            10<span>+</span>
-          </p>
-          <p class="about-years-label">
-            {locale === 'es'
-              ? 'años creando software'
-              : 'years building software'}
-          </p>
-        </div>
-        <ul class="checklist">
-          {copy.about.points.map((point) => (
-            <li>
-              <Check size={19} stroke-width={2} aria-hidden="true" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      </aside>
+      <div class="planet">
+        <canvas width="1120" height="920" aria-hidden="true"></canvas>
+        <Playback es={locale === 'es'} />
+        <p class="years">
+          <b>10+</b>
+          {locale === 'es'
+            ? 'años creando software'
+            : 'years building software'}
+        </p>
+      </div>
     </div>
+  </div>
+  <div class="band">
+    <ul class="wrap">
+      {copy.about.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
   </div>
 </section>
 <script>
@@ -66,56 +45,95 @@ const copy = getCopy(locale);
     const ctx = root.querySelector('canvas')!.getContext('2d');
     if (!ctx) return;
     playback(root, 1, 36000, (_, t) => {
-      ctx.clearRect(0, 0, 672, 552);
+      ctx.clearRect(0, 0, 1120, 920);
       ctx.save();
-      ctx.scale(6, 6);
+      ctx.scale(10, 10);
       drawGlobe(ctx, t);
       ctx.restore();
     });
   });
 </script>
 <style>
-  .about-visual {
-    background:
-      radial-gradient(circle at 75% 45%, #ffbf89, transparent 52%),
-      var(--tint-peach);
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    padding-inline: 6%;
-    min-height: clamp(225px, 21vw, 295px);
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 24px 40px;
+    padding-block: clamp(32px, 4vw, 56px);
   }
-  .about-years {
-    font-size: clamp(76px, 8vw, 116px);
-    line-height: 0.9;
+  .intro > div > p {
+    margin: 24px 0 30px;
+    max-width: 60ch;
+    font-size: 19px;
   }
-  .about-years-label {
-    font-size: clamp(16px, 1.65vw, 22px);
-    max-width: min(14ch, 44%);
+  .night {
+    overflow: hidden;
+  }
+  h1 {
+    font-size: clamp(42px, 5.6vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .planet {
+    position: relative;
   }
   canvas {
+    display: block;
+    width: 124%;
+    max-width: none;
+    height: auto;
+  }
+  .planet :global(button) {
     position: absolute;
     right: 0;
-    width: 59%;
-    height: auto;
-    top: 50%;
-    transform: translateY(-50%);
-    filter: drop-shadow(0 10px 10px #622a1626);
+    bottom: 0;
   }
-  .about-visual :global(button) {
+  .night .years {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
+    left: 0;
+    bottom: 0;
+    text-shadow: 0 2px 24px #17171a;
+    color: var(--on-brand);
+    font-size: 20px;
+    font-weight: 600;
   }
-  .about-story .button {
-    margin-top: 28px;
+  b {
+    display: block;
+    color: var(--glow);
+    font-size: clamp(88px, 10vw, 150px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
-  @media (max-width: 500px) {
-    .about-visual {
-      min-height: 208px;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding: clamp(44px, 5.6vw, 80px) 0;
+    list-style: none;
+    margin-block: 0;
+  }
+  li {
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    canvas {
+      width: 100%;
     }
-    .about-years-label {
-      max-width: 42%;
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    ul {
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
   }
 </style>

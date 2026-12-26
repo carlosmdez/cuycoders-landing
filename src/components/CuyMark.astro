@@ -1,21 +1,18 @@
 ---
-import { Image } from 'astro:assets';
-import ccLogo from '../assets/cc-logo.png';
-
 interface Props {
   size?: number;
   class?: string;
 }
-const { size = 40, class: className } = Astro.props;
+const { size = 34, class: className } = Astro.props;
 ---
 
-<Image
-  src={ccLogo}
-  alt=""
-  aria-hidden="true"
+<svg
+  viewBox="78 90 1040 1100"
   width={size}
   height={size}
-  densities={[1, 2, 3]}
-  format="webp"
+  fill="currentColor"
+  aria-hidden="true"
   class:list={['cuy-mark', className]}
-/>
+>
+  <path d="M480 107H850Q920 107 975 160L1117 299 990 400 880 290Q850 262 820 262H520A272 272 0 0 0 249 534V746A272 272 0 0 0 520 1018H800Q850 1018 885 975L997 865 1117 961 960 1115Q900 1172 830 1172H480A402 402 0 0 1 78 770V509A402 402 0 0 1 480 107ZM580 350H810Q840 350 860 372L934 449 826 534 775 487Q760 475 740 475H640A165 165 0 0 0 640 805H735Q755 805 775 792L832 740 936 823 850 905Q825 928 795 928H580A249 249 0 0 1 331 679V599A249 249 0 0 1 580 350Z"></path>
+</svg>

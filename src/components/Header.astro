@@ -84,10 +84,7 @@ const active = (href: string) =>
       <span class:list={{ selected: locale === 'en' }}>EN</span>
     </a>
     <a class="header-cta" href={links.contact}>
-      <span>{locale === 'es' ? 'Hablemos' : 'Let’s talk'}</span>
-      <span class="header-cta-icon" aria-hidden="true">
-        <ArrowUpRight size={16} />
-      </span>
+      {locale === 'es' ? 'Contacto' : 'Contact'}
     </a>
   </div>
   <details class="mobile-menu">
@@ -182,7 +179,7 @@ const active = (href: string) =>
   }
   .service-menu summary:hover,
   .mobile-menu .all {
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   .mobile-menu .service-menu summary {
     justify-content: space-between;
@@ -203,8 +200,8 @@ const active = (href: string) =>
     padding: 18px;
     background: var(--paper-raised);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 16px 36px -16px #30241e38;
+    border-radius: var(--radius-card);
+    box-shadow: 0 16px 36px -16px #1a1a1d40;
   }
   .flyout p {
     padding: 4px 12px 8px;
@@ -213,7 +210,7 @@ const active = (href: string) =>
   }
   .flyout a {
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     line-height: 1.35;
   }
   .flyout div a {
@@ -227,21 +224,21 @@ const active = (href: string) =>
     color: var(--muted);
   }
   .flyout a:hover {
-    background: var(--tint-sand);
+    background: var(--tint);
   }
   .flyout .all {
     grid-column: 1 / -1;
     justify-content: space-between;
     margin-top: 8px;
     padding-block: 14px;
-    background: var(--tint-sand);
-    color: var(--accent-hover);
+    background: var(--tint);
+    color: var(--brand);
   }
   .within {
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   [aria-current='page'] {
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   .mobile-menu nav {
     width: min(310px, calc(100vw - 40px));

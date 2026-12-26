@@ -3,6 +3,7 @@ import Plans from './Plans.astro';
 import HostingGuide from './HostingGuide.astro';
 import Clients from './Clients.astro';
 import LaunchPanel from './LaunchPanel.astro';
+import Art from './Art.astro';
 import Faq from './Faq.astro';
 import Closing from './Closing.astro';
 import {
@@ -127,6 +128,9 @@ const faq = es
 
 <section id="alojamiento" class="hosting wrap" aria-labelledby="hosting-title">
   <header>
+    <div class="cloud object">
+      <Art id="hosting" />
+    </div>
     <h1 id="hosting-title">
       {es
         ? 'Alojamiento con mantenimiento incluido'
@@ -196,7 +200,7 @@ const faq = es
   </section>
 </div>
 <Clients locale={locale} />
-<LaunchPanel locale={locale} onHosting />
+<LaunchPanel locale={locale} />
 <section class="split wrap">
   <div>
     <h2>{es ? 'Preguntas sobre alojamiento' : 'Hosting questions'}</h2>
@@ -210,6 +214,7 @@ const faq = es
 <Closing
   locale={locale}
   service="hosting"
+  art="price"
   title={es ? '¿No sabes qué plan elegir?' : 'Not sure which plan to choose?'}
   text={
     es
@@ -219,12 +224,24 @@ const faq = es
 />
 <style>
   .hosting {
-    padding-block: 64px 24px;
+    padding-block: clamp(40px, 6vw, 88px) 48px;
   }
   header {
+    display: flow-root;
     margin-bottom: 40px;
   }
+  .cloud {
+    float: right;
+    width: min(38%, 440px);
+    height: 260px;
+    margin: 0 0 24px 40px;
+  }
+  .cloud :global(.illustration) {
+    width: auto;
+    height: 96%;
+  }
   .intro {
+    clear: right;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -236,7 +253,7 @@ const faq = es
     display: flex;
     padding: 4px;
     border: 1px solid var(--line);
-    border-radius: 32px;
+    border-radius: var(--radius-field);
     background: var(--paper-raised);
     min-width: 0;
   }
@@ -248,26 +265,26 @@ const faq = es
     gap: 8px;
     padding-inline: clamp(9px, 2vw, 19px);
     min-height: 44px;
-    border-radius: 28px;
+    border-radius: 3px;
     font: 600 clamp(14px, 3.5vw, 16px) var(--display);
     cursor: pointer;
   }
-  label:hover {
-    background: var(--tint-sand);
+  label:not(:has(:checked)):hover {
+    background: var(--tint);
   }
   label:has(:checked) {
     background: var(--ink);
     color: white;
   }
   label:has(:focus-visible) {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--brand);
     outline-offset: 2px;
   }
   label span {
-    color: var(--accent-hover);
-    background: var(--tint-peach);
+    color: var(--ok);
+    background: #e2f1e8;
     padding: 4px 8px;
-    border-radius: 16px;
+    border-radius: 3px;
     font: 600 13px var(--body);
     text-align: center;
   }
@@ -276,7 +293,7 @@ const faq = es
     display: none;
   }
   h1 {
-    max-width: 19ch;
+    max-width: 24ch;
   }
   header p {
     flex: 1 1 425px;
@@ -288,7 +305,7 @@ const faq = es
     font-size: 15px;
   }
   .billing a {
-    color: var(--accent-hover);
+    color: var(--brand);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -315,7 +332,7 @@ const faq = es
   li :global(svg) {
     flex: none;
     margin-top: 2px;
-    color: var(--accent);
+    color: var(--ok);
   }
   li h3 {
     font-size: 18px;
@@ -327,6 +344,12 @@ const faq = es
   @media (max-width: 800px) {
     .hosting {
       padding-top: 40px;
+    }
+    .cloud {
+      float: none;
+      width: 100%;
+      height: 170px;
+      margin: 0 0 28px;
     }
     header p {
       font-size: 17px;

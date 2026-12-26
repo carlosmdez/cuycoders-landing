@@ -3,6 +3,7 @@ import { catalog } from '../i18n/catalog';
 import { Send, ChevronDown, CircleCheck } from '@lucide/astro';
 import { hosting } from '../i18n/hosting';
 import { launch } from '../i18n/launch';
+import Art from './Art.astro';
 import { getCopy, type Locale } from '../i18n/content';
 
 interface Props {
@@ -77,6 +78,9 @@ const placeholders = isSpanish
   <div class="wrap">
     <div class="contact-grid">
       <div class="contact-copy">
+        <div class="object talk">
+          <Art id="team" />
+        </div>
         <div class="section-head">
           <h1 id="contact-title">{copy.contact.title}</h1>
           <p class="section-intro">{copy.contact.description}</p>
@@ -270,7 +274,7 @@ const placeholders = isSpanish
     padding-left: 6px;
   }
   li::marker {
-    color: var(--accent);
+    color: var(--brand);
     font-weight: 650;
   }
   /* The confirmation heading keeps its own scale. */

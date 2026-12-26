@@ -1,26 +1,22 @@
 ---
-import Playback from './Playback.astro';
-import { AppWindow, ServerCog, Smartphone } from '@lucide/astro';
+import Stage from './Stage.astro';
 import type { Locale } from '../i18n/content';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const areas = [
   {
-    Icon: Smartphone,
     title: es ? 'Aplicaciones móviles' : 'Mobile apps',
     text: es
       ? 'Tus clientes pueden reservar una cita, hacer un pedido o seguir una entrega. Diseñamos tu app para iOS y Android y te ayudamos a publicarla.'
       : 'Your customers can book appointments, place orders or track deliveries. We design your iOS and Android app and help you publish it.',
   },
   {
-    Icon: AppWindow,
     title: es ? 'Aplicaciones web' : 'Web applications',
     text: es
       ? 'Creamos portales y paneles donde tu equipo puede consultar ventas, gestionar pedidos y atender a tus clientes desde el navegador.'
       : 'We build portals and dashboards where your team can track sales, manage orders and help customers right in the browser.',
   },
   {
-    Icon: ServerCog,
     title: es ? 'Sistemas conectados' : 'Connected systems',
     text: es
       ? 'Conectamos ventas, pagos e inventario para que tu equipo consulte la misma información en todas partes, sin capturarla dos veces.'
@@ -29,189 +25,14 @@ const areas = [
 ];
 ---
 
-<section class="experience wrap" aria-labelledby="experience-title">
-  <div data-services>
-    <h2 id="experience-title">
-      {es
-        ? 'Software a la medida de tu negocio'
-        : 'Software built for your business'}
-    </h2>
-    <div class="choices">
-      {areas.map(({ Icon, title }) => (
-        <button type="button" data-choice>
-          <Icon size={20} aria-hidden="true" />
-          {title}
-        </button>
-      ))}
-    </div>
-    <div class="stage">
-      <canvas width="896" height="736" aria-hidden="true"></canvas>
-      <Playback es={es} />
-    </div>
-    <div class="copy">
-      {areas.map(({ title, text }) => (
-        <div data-panel>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-<script>
-  import { devices } from '../lib/devices';
-  import { playback } from '../lib/playback';
-  document.querySelectorAll<HTMLElement>('[data-services]').forEach((root) => {
-    const canvas = root.querySelector('canvas')!;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const { booking, website, connected } = devices(ctx);
-    const scenes = [booking, website, connected];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let previous = 0;
-    playback(root, 3, 6000, (index, t) => {
-      if (previous !== index && !reduced.matches) {
-        canvas.animate(
-          [
-            { opacity: 0, transform: 'translateY(8px) scale(.96)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' },
-        );
-      }
-      previous = index;
-      ctx.clearRect(0, 0, 896, 736);
-      ctx.save();
-      ctx.scale(8, 8);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      scenes[index](t);
-      ctx.restore();
-    });
-  });
-</script>
-<style>
-  .experience {
-    padding-block: clamp(44px, 6vw, 80px);
+<Stage
+  id="experience-title"
+  title={
+    es
+      ? 'Software a la medida de tu negocio'
+      : 'Software built for your business'
   }
-  [data-services] {
-    display: grid;
-    gap: 24px;
-  }
-  .ready {
-    grid-template-columns: 1.22fr 1fr;
-    grid-template-rows: 1fr auto 1fr;
-    column-gap: clamp(32px, 5vw, 80px);
-  }
-  h2 {
-    align-self: end;
-    max-width: 17ch;
-    text-wrap: balance;
-  }
-  .stage,
-  .choices,
-  .ready h3 {
-    display: none;
-  }
-  .ready .choices {
-    display: flex;
-    gap: clamp(12px, 1.5vw, 18px);
-  }
-  [data-choice] {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font: 600 clamp(14px, 1.16vw, 15.5px)/1.2 var(--display);
-    color: var(--muted);
-    padding-block: 12px;
-    border-bottom: 2px solid var(--line);
-    cursor: pointer;
-  }
-  [data-choice]:hover,
-  [aria-pressed='true'] {
-    color: var(--accent-hover);
-  }
-  [aria-pressed='true'] {
-    border-color: var(--accent-soft);
-  }
-  [data-choice]::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 -2px;
-    height: 2px;
-    background: var(--accent);
-    transform-origin: left;
-    transform: scaleX(var(--progress, 0));
-  }
-  .ready .stage {
-    position: relative;
-    display: grid;
-    grid-area: 1/2/4/3;
-    place-items: center;
-    border-radius: var(--radius-panel);
-    background: var(--light), var(--tint-peach);
-    box-shadow: var(--edge);
-  }
-  canvas {
-    width: min(88%, 440px);
-    height: auto;
-    filter: drop-shadow(0 14px 10px #64371c22);
-  }
-  .stage :global(button) {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-  }
-  .copy {
-    display: grid;
-    gap: 20px;
-    font-size: var(--text-lead);
-    text-wrap: pretty;
-  }
-  .ready [data-panel] {
-    grid-area: 1/1;
-    visibility: hidden;
-    opacity: 0;
-    @media (prefers-reduced-motion: no-preference) {
-      transition: opacity 0.24s;
-    }
-  }
-  .ready .current {
-    visibility: visible;
-    opacity: 1;
-  }
-  @media (max-width: 1250px) {
-    [data-choice] {
-      flex: 1;
-      flex-direction: column;
-      text-wrap: balance;
-      justify-content: center;
-    }
-  }
-  @media (max-width: 800px) {
-    .ready {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto;
-      gap: 18px;
-    }
-    .ready .stage {
-      grid-area: auto;
-    }
-    canvas {
-      width: min(90%, 350px);
-    }
-    .copy {
-      font-size: 16px;
-    }
-  }
-  @media (max-width: 450px) {
-    .ready .stage {
-      padding-block: 22px 8px;
-    }
-    .stage :global(button) {
-      top: 8px;
-      right: 8px;
-    }
-  }
-</style>
+  objects="devices"
+  items={areas}
+  es={es}
+/>

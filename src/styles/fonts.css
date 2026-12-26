@@ -1,18 +1,9 @@
 /* Latin covers the accented letters and punctuation used by Spanish and English. */
 @font-face {
-  font-family: 'Bricolage Grotesque Variable';
+  font-family: 'Schibsted Grotesk Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
-    format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter Tight Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+  font-weight: 400 900;
+  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2')
     format('woff2');
 }

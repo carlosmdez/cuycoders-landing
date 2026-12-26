@@ -200,8 +200,8 @@ for (const locale of ['es', 'en']) {
   );
   assert.equal(
     (home.match(/rel="preload"[^>]*as="font"/g) || []).length,
-    2,
-    `${locale}: two font preloads`,
+    1,
+    `${locale}: one font preload`,
   );
 }
 const fonts = (await walk(resolve(root, '_astro'))).filter((file) =>
@@ -209,8 +209,8 @@ const fonts = (await walk(resolve(root, '_astro'))).filter((file) =>
 );
 assert.equal(
   fonts.length,
-  2,
-  'Ship only the two Latin variable font subsets required by ES/EN',
+  1,
+  'Ship only the Latin variable font subset required by ES/EN',
 );
 const styles = (await walk(resolve(root, '_astro'))).filter((file) =>
   file.endsWith('.css'),

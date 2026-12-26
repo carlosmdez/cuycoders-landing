@@ -88,7 +88,7 @@ const schema = {
         </span>
       </div>
     </header>
-    <div class="article-cover">
+    <div class="cover">
       <BlogCover id={post.data.translationKey} />
     </div>
     <aside class="takeaways" aria-labelledby="takeaways">
@@ -113,11 +113,9 @@ const schema = {
   </article>
 </Layout>
 <style>
-  .article-cover {
-    height: 300px;
-    margin-top: 40px;
-    overflow: hidden;
-    border-radius: var(--radius-panel);
+  .cover {
+    height: clamp(230px, 34vw, 380px);
+    margin-top: 36px;
   }
   .takeaways {
     /* Same measure as the article text below. */
@@ -126,14 +124,14 @@ const schema = {
     margin: 32px auto 0;
     padding: 24px 28px;
     border-radius: var(--radius-panel);
-    background: var(--tint-sand);
+    background: var(--tint);
   }
   .takeaways h2 {
-    color: var(--accent-hover);
+    color: var(--brand);
     font-size: 21px;
   }
   .takeaways li::marker {
-    color: var(--accent);
+    color: var(--brand);
   }
   .takeaways ul {
     margin: 12px 0 0;
@@ -160,15 +158,15 @@ const schema = {
     overflow-wrap: break-word;
   }
   .prose :global(thead th) {
-    background: var(--tint-peach);
+    background: var(--tint);
     border: 0;
-    font-weight: 650;
+    font-weight: 600;
   }
   .prose :global(thead th:first-child) {
-    border-radius: 10px 0 0 10px;
+    border-radius: 4px 0 0 4px;
   }
   .prose :global(thead th:last-child) {
-    border-radius: 0 10px 10px 0;
+    border-radius: 0 4px 4px 0;
   }
   .prose :global(tbody td:first-child) {
     font-weight: 600;
@@ -176,16 +174,15 @@ const schema = {
   .prose :global(blockquote) {
     margin: 28px 0;
     padding: 18px clamp(16px, 4vw, 24px);
-    border-inline-start: 4px solid var(--cuy);
     border-radius: var(--radius-card);
-    background: var(--tint-sand);
+    background: var(--tint);
   }
   .prose :global(blockquote::before) {
     content: 'Nota';
     display: block;
     margin-bottom: 6px;
-    color: var(--accent-hover);
-    font: 650 18px/1.35 var(--display);
+    color: var(--brand);
+    font: 600 18px/1.35 var(--display);
   }
   .prose :global(blockquote:lang(en)::before) {
     content: 'Note';
@@ -199,7 +196,7 @@ const schema = {
     margin-top: 12px;
   }
   .prose :global(blockquote a) {
-    color: var(--accent-hover);
+    color: var(--brand);
   }
   /* Large figures in a row: <div class="stats"><p><b>45 %</b> text</p></div> */
   .prose :global(.stats) {
@@ -212,7 +209,7 @@ const schema = {
     margin: 0;
     padding: 20px;
     border-radius: var(--radius-card);
-    background: var(--tint-peach);
+    background: var(--tint);
     color: var(--ink);
     font-size: var(--text-button);
     line-height: 1.45;
@@ -220,7 +217,7 @@ const schema = {
   .prose :global(.stats b) {
     display: block;
     margin-bottom: 6px;
-    font: 650 32px/1.1 var(--display);
+    font: 600 32px/1.1 var(--display);
     letter-spacing: -0.03em;
   }
   /* Process or timeline: <ol class="flow"><li><b>Title</b> text</li></ol> */
@@ -236,7 +233,7 @@ const schema = {
   .prose :global(.flow li) {
     margin: 0;
     padding: 16px 0 0;
-    border-top: 4px solid var(--cuy);
+    border-top: 1px solid var(--brand);
     font-size: var(--text-button);
     line-height: 1.45;
   }
@@ -271,16 +268,12 @@ const schema = {
     border-radius: 6px;
     background: linear-gradient(
       to right,
-      var(--tint-sand) var(--from),
-      var(--cuy) var(--from) var(--to),
-      var(--tint-sand) var(--to)
+      var(--tint) var(--from),
+      var(--brand) var(--from) var(--to),
+      var(--tint) var(--to)
     );
   }
   @media (max-width: 640px) {
-    .article-cover {
-      height: 200px;
-      margin-top: 28px;
-    }
     .takeaways {
       padding: 20px;
     }
@@ -298,7 +291,7 @@ const schema = {
     .prose :global(.flow li) {
       padding: 2px 0 2px 16px;
       border-top: 0;
-      border-left: 4px solid var(--cuy);
+      border-left: 1px solid var(--brand);
     }
   }
 </style>
