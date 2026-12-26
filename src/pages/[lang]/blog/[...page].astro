@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../layouts/Layout.astro';
+import Closing from '../../../components/Closing.astro';
+import Art from '../../../components/Art.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Pagination from '../../../components/Pagination.astro';
+import BlogCards from '../../../components/BlogCards.astro';
+import { blogPath, postsPerPage } from '../../../lib/blog';
+import { locales, getCopy } from '../../../i18n/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection('blog')).sort(
+    (a, b) =>
+      b.data.published.getTime() - a.data.published.getTime() ||
+      a.data.translationKey.localeCompare(b.data.translationKey),
+  );
+  return locales.flatMap((locale) =>
+    paginate(
+      posts.filter((post) => post.data.locale === locale),
+      { params: { lang: locale }, props: { locale }, pageSize: postsPerPage },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+const { locale, page } = Astro.props;
+const es = locale === 'es';
+const c = getCopy(locale);
+const number = page.currentPage;
+const suffix = number > 1 ? `, ${es ? 'página' : 'page'} ${number}` : '';
+---
+
+<Layout
+  locale={locale}
+  title={
+    (es ? 'Blog de desarrollo de software' : 'Software development insights') +
+    suffix +
+    ' | Cuy Coders'
+  }
+  description={
+    c.blog.meta + (suffix && ` ${es ? 'Página' : 'Page'} ${number}.`)
+  }
+  alternatePath={blogPath(es ? 'en' : 'es', number)}
+>
+  <PageHead
+    locale={locale}
+    trail={[
+      { name: es ? 'Inicio' : 'Home', href: `/${locale}/` },
+      { name: 'Blog', href: blogPath(locale) },
+    ]}
+    title={c.blog.title}
+    text={c.blog.description}
+  >
+    <Art id="writing" slot="visual" still />
+  </PageHead>
+  <BlogCards locale={locale} posts={page.data}>
+    <Pagination locale={locale} current={number} last={page.lastPage} />
+  </BlogCards>
+  <Closing locale={locale} />
+</Layout>

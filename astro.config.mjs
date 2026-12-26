@@ -1,4 +1,5 @@
 import { routes, catalog } from './src/i18n/catalog.ts';
+import { blogPath, postsPerPage } from './src/lib/blog.ts';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -33,6 +34,13 @@ const lastmodByPath = new Map(
       return [path, published];
     }),
 );
+for (const locale of ['es', 'en']) {
+  const count = [...lastmodByPath.keys()].filter((path) =>
+    path.startsWith(`/${locale}/`),
+  ).length;
+  for (let page = 2; page <= Math.ceil(count / postsPerPage); page++)
+    pair('blog-page-' + page, locale, blogPath(locale, page));
+}
 export default defineConfig({
   output: 'static',
   server: { host: '127.0.0.1', port: 4322 },

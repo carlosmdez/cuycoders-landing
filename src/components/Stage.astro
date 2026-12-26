@@ -3,15 +3,19 @@
 interface Props {
   id: string;
   title: string;
+  intro?: string;
   objects: 'benefits' | 'devices';
   items: { title: string; text: string }[];
 }
-const { id, title, objects, items } = Astro.props;
+const { id, title, intro, objects, items } = Astro.props;
 ---
 
 <section class="scene dark" aria-labelledby={id} data-stage={objects}>
   <div class="wrap">
-    <h2 id={id}>{title}</h2>
+    <div class="head">
+      <h2 id={id}>{title}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
     <canvas width="800" height="640" aria-hidden="true"></canvas>
     <ul>
       {items.map((item) => (
@@ -90,8 +94,8 @@ const { id, title, objects, items } = Astro.props;
     display: grid;
     padding-block: clamp(40px, 4.4vw, 60px);
   }
-  h2 {
-    margin-bottom: 24px;
+  .head {
+    margin-bottom: 28px;
   }
   canvas {
     display: none;

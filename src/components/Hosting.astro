@@ -1,4 +1,5 @@
 ---
+import PageHead from './PageHead.astro';
 import Plans from './Plans.astro';
 import HostingGuide from './HostingGuide.astro';
 import Clients from './Clients.astro';
@@ -18,7 +19,10 @@ import {
 import { routes } from '../i18n/catalog';
 import { hosting } from '../i18n/hosting';
 import type { Locale } from '../i18n/content';
-const { locale } = Astro.props as { locale: Locale };
+const { locale, trail } = Astro.props as {
+  locale: Locale;
+  trail: { name: string; href: string }[];
+};
 const es = locale === 'es';
 const { plans, path, terms, service } = hosting(locale);
 const contact = routes(locale).contact;
@@ -126,45 +130,46 @@ const faq = es
     ];
 ---
 
-<section id="alojamiento" class="hosting wrap" aria-labelledby="hosting-title">
-  <header>
-    <div class="cloud object lead-art">
-      <Art id="hosting" />
-    </div>
-    <h1 id="hosting-title">
-      {es
-        ? 'Alojamiento con mantenimiento incluido'
-        : 'Managed hosting with maintenance included'}
-    </h1>
-    <div class="intro">
-      <p>
-        {es
-          ? 'Tu aplicación en línea sin que tengas que administrar un servidor. De los respaldos y las actualizaciones nos ocupamos nosotros.'
-          : 'Your app online without a server to manage. We take care of backups and updates.'}
-      </p>
-      <fieldset>
-        <legend class="sr-only">
-          {es ? 'Frecuencia de pago' : 'Billing frequency'}
-        </legend>
-        <label>
-          <input
-            class="sr-only"
-            type="radio"
-            name="billing"
-            value="monthly"
-            checked
-          />
-          {es ? 'Mensual' : 'Monthly'}
-        </label>
-        <label>
-          <input class="sr-only" type="radio" name="billing" value="annual" />
-          {es ? 'Anual' : 'Annual'}
-          <span>{es ? '2 meses gratis' : '2 months free'}</span>
-        </label>
-      </fieldset>
-    </div>
-  </header>
-  <h2 class="sr-only">{es ? 'Planes y precios' : 'Plans and pricing'}</h2>
+<PageHead
+  locale={locale}
+  trail={trail}
+  title={
+    es
+      ? 'Alojamiento con mantenimiento incluido'
+      : 'Managed hosting with maintenance included'
+  }
+  text={
+    es
+      ? 'Tu aplicación en línea sin que tengas que administrar un servidor. De los respaldos y las actualizaciones nos ocupamos nosotros.'
+      : 'Your app online without a server to manage. We take care of backups and updates.'
+  }
+>
+  <Art id="hosting" slot="visual" />
+</PageHead>
+<section id="alojamiento" class="hosting wrap" aria-labelledby="plans-title">
+  <div class="plans-head">
+    <h2 id="plans-title">{es ? 'Planes y precios' : 'Plans and pricing'}</h2>
+    <fieldset>
+      <legend class="sr-only">
+        {es ? 'Frecuencia de pago' : 'Billing frequency'}
+      </legend>
+      <label>
+        <input
+          class="sr-only"
+          type="radio"
+          name="billing"
+          value="monthly"
+          checked
+        />
+        {es ? 'Mensual' : 'Monthly'}
+      </label>
+      <label>
+        <input class="sr-only" type="radio" name="billing" value="annual" />
+        {es ? 'Anual' : 'Annual'}
+        <span>{es ? '2 meses gratis' : '2 months free'}</span>
+      </label>
+    </fieldset>
+  </div>
   <Plans
     locale={locale}
     service={service}
@@ -224,25 +229,15 @@ const faq = es
 />
 <style>
   .hosting {
-    padding-block: clamp(40px, 6vw, 88px) 48px;
+    padding-block: clamp(40px, 5.4vw, 72px) 48px;
   }
-  header {
-    display: flow-root;
-    margin-bottom: 40px;
-  }
-  .cloud {
-    float: right;
-    width: min(38%, 440px);
-    margin: 0 0 24px 40px;
-  }
-  .intro {
-    clear: right;
+  .plans-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 22px 32px;
-    margin-top: 20px;
+    gap: 20px 32px;
+    margin-bottom: 32px;
   }
   fieldset {
     display: flex;
@@ -287,14 +282,6 @@ const faq = es
   .hosting:has([value='annual']:checked) :global([data-period='monthly']) {
     display: none;
   }
-  h1 {
-    max-width: 24ch;
-  }
-  header p {
-    flex: 1 1 425px;
-    max-width: 58ch;
-    font-size: 19px;
-  }
   .billing {
     margin-top: 22px;
     font-size: 15px;
@@ -337,17 +324,6 @@ const faq = es
     text-wrap: pretty;
   }
   @media (max-width: 800px) {
-    .hosting {
-      padding-top: 40px;
-    }
-    .cloud {
-      float: none;
-      width: 100%;
-      margin: 0 0 28px;
-    }
-    header p {
-      font-size: 17px;
-    }
     .included {
       grid-template-columns: 1fr;
       gap: 24px;

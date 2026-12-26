@@ -3,16 +3,19 @@ import Article, { isTopic, type Topic } from './art/Article.astro';
 import Services, { type Service } from './art/Services.astro';
 import Programmer from './art/Programmer.astro';
 import Launch from './art/Launch.astro';
+import Chat from './art/Chat.astro';
+import Writing from './art/Writing.astro';
 
-export type ArtId = Service | Topic | 'team' | 'launch';
-const { id } = Astro.props as { id: ArtId };
+export type ArtId = Service | Topic | 'team' | 'launch' | 'chat' | 'writing';
+/** `still` keeps the drawing free of motion. */
+const { id, still = false } = Astro.props as { id: ArtId; still?: boolean };
 ---
 
 <svg
   class="illustration"
   viewBox="0 0 200 160"
   aria-hidden="true"
-  data-scene={id}
+  data-scene={still ? undefined : id}
   fill="none"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -21,6 +24,10 @@ const { id } = Astro.props as { id: ArtId };
     <Programmer />
   ) : id === 'launch' ? (
     <Launch />
+  ) : id === 'chat' ? (
+    <Chat />
+  ) : id === 'writing' ? (
+    <Writing />
   ) : isTopic(id) ? (
     <Article id={id} />
   ) : (

@@ -1,16 +1,21 @@
 ---
 import { catalog } from '../i18n/catalog';
-import { Send, ChevronDown, CircleCheck } from '@lucide/astro';
+import { Send, ChevronDown, CircleCheck, Clock, MapPin } from '@lucide/astro';
 import { hosting } from '../i18n/hosting';
 import { launch } from '../i18n/launch';
 import Art from './Art.astro';
+import Faq from './Faq.astro';
+import PageHead from './PageHead.astro';
+import Steps from './Steps.astro';
+import { commitments } from '../i18n/values';
 import { getCopy, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
+  trail: { name: string; href: string }[];
 }
 
-const { locale } = Astro.props;
+const { locale, trail } = Astro.props;
 const { service, plans } = hosting(locale);
 const offer = launch(locale);
 const copy = getCopy(locale);
@@ -46,15 +51,74 @@ const interest = Object.fromEntries([
 ]);
 const next = isSpanish
   ? [
-      'Revisamos tu mensaje y respondemos al correo que nos indiques.',
-      'Si es necesario, agendamos una llamada para resolver dudas.',
-      'Te enviamos una propuesta con alcance, precio y fechas.',
+      {
+        title: 'Leemos tu mensaje',
+        text: 'Revisamos lo que necesitas y respondemos al correo que nos indiques.',
+      },
+      {
+        title: 'Resolvemos dudas',
+        text: 'Si es necesario, agendamos una llamada para conocer mejor tu proyecto.',
+      },
+      {
+        title: 'Recibes una propuesta',
+        text: 'Incluye el alcance, el precio y las fechas de entrega por escrito.',
+      },
+      {
+        title: 'Tú decides',
+        text: 'La cotización no tiene costo. Empezamos cuando apruebas la propuesta.',
+      },
     ]
   : [
-      'We read your message and reply to the email you provide.',
-      'If needed, we schedule a call to answer questions.',
-      'We send a proposal with scope, price and dates.',
+      {
+        title: 'We read your message',
+        text: 'We review what you need and reply to the email you provide.',
+      },
+      {
+        title: 'We answer questions',
+        text: 'If needed, we schedule a call to learn more about your project.',
+      },
+      {
+        title: 'You get a proposal',
+        text: 'It states the scope, price and delivery dates in writing.',
+      },
+      {
+        title: 'You decide',
+        text: 'The quote is free. We start once you approve the proposal.',
+      },
     ];
+const hours = isSpanish
+  ? [
+      ['Lunes a viernes', '8:00 a. m. a 6:00 p. m.'],
+      ['Sábados', '8:00 a. m. a 2:00 p. m.'],
+    ]
+  : [
+      ['Monday to Friday', '8:00 a.m. to 6:00 p.m.'],
+      ['Saturday', '8:00 a.m. to 2:00 p.m.'],
+    ];
+const faq = [
+  ...(isSpanish
+    ? [
+        [
+          '¿Necesito tener todo definido para escribirles?',
+          'No. Basta con que nos cuentes qué quieres resolver. Las preguntas sobre alcance, contenido y funciones las vemos contigo antes de cotizar.',
+        ],
+        [
+          '¿La cotización tiene costo?',
+          'No. Recibes por escrito el alcance, el precio y las fechas, y decides si quieres continuar.',
+        ],
+      ]
+    : [
+        [
+          'Do I need everything defined before writing?',
+          'No. Just tell us what you want to solve. We go through scope, content and features with you before quoting.',
+        ],
+        [
+          'Is there a charge for the quote?',
+          'No. You receive the scope, price and dates in writing and decide whether to continue.',
+        ],
+      ]),
+  ...commitments(locale).faq,
+];
 const placeholders = isSpanish
   ? {
       name: 'Tu nombre',
@@ -70,28 +134,27 @@ const placeholders = isSpanish
     };
 ---
 
-<section
-  id="contacto"
-  class="section contact-section"
-  aria-labelledby="contact-title"
+<PageHead
+  locale={locale}
+  trail={trail}
+  id="contact-title"
+  title={copy.contact.title}
+  text={copy.contact.description}
+  textOnly
 >
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-copy">
-        <div class="object talk">
-          <Art id="team" />
-        </div>
-        <div class="section-head">
-          <h1 id="contact-title">{copy.contact.title}</h1>
-          <p class="section-intro">{copy.contact.description}</p>
-          <p class="contact-hint">
-            {isSpanish
-              ? 'Si ya tienes una app o un sistema, agrega el enlace e indícanos qué te gustaría cambiar. No incluyas contraseñas ni datos de clientes.'
-              : 'If you already have an app or system, add the link and tell us what you want to change. Leave out passwords and customer data.'}
-          </p>
-        </div>
-      </div>
-
+  <Art id="chat" slot="visual" />
+</PageHead>
+<section id="contacto" class="band" aria-labelledby="form-title">
+  <div class="wrap contact">
+    <div>
+      <h2 id="form-title">
+        {isSpanish ? 'Envíanos un mensaje' : 'Send us a message'}
+      </h2>
+      <p class="hint">
+        {isSpanish
+          ? 'Si ya tienes una app o un sistema, agrega el enlace e indícanos qué te gustaría cambiar. No incluyas contraseñas ni datos de clientes.'
+          : 'If you already have an app or system, add the link and tell us what you want to change. Leave out passwords and customer data.'}
+      </p>
       <div class="contact-card" data-contact-card>
         <div class="contact-card-inner">
           <form
@@ -200,16 +263,50 @@ const placeholders = isSpanish
           </div>
         </div>
       </div>
-
-      <div class="contact-next">
-        <h2>{isSpanish ? 'Próximos pasos' : 'What happens next'}</h2>
-        <ol>
-          {next.map((step) => (
-            <li>{step}</li>
-          ))}
-        </ol>
-      </div>
     </div>
+    <aside aria-label={isSpanish ? 'Datos de atención' : 'Contact details'}>
+      <div>
+        <h3>
+          <Clock size={20} aria-hidden="true" />
+          {isSpanish ? 'Horario de atención' : 'Business hours'}
+        </h3>
+        <dl>
+          {hours.map(([days, time]) => (
+            <div>
+              <dt>{days}</dt>
+              <dd>{time}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          {isSpanish
+            ? 'Hora del centro de México (UTC−6). Puedes escribirnos a cualquier hora y respondemos dentro de este horario.'
+            : 'Central Mexico time (UTC−6). Write to us anytime and we reply within these hours.'}
+        </p>
+      </div>
+      <div>
+        <h3>
+          <MapPin size={20} aria-hidden="true" />
+          {isSpanish ? 'Ubicación' : 'Location'}
+        </h3>
+        <p class="fact">Jalisco, México</p>
+        <p>
+          {isSpanish
+            ? 'Trabajamos a distancia con clientes de cualquier país.'
+            : 'We work remotely with clients in any country.'}
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="wrap next">
+  <h2>{isSpanish ? 'Próximos pasos' : 'What happens next'}</h2>
+  <Steps steps={next} />
+</section>
+<section class="band">
+  <div class="wrap split">
+    <h2>{isSpanish ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+    <Faq items={faq} />
   </div>
 </section>
 
@@ -257,29 +354,77 @@ const placeholders = isSpanish
   initContactForms();
 </script>
 <style>
-  h2 {
-    margin-top: 12px;
-    font-size: var(--text-title);
-  }
-  ol {
+  .contact {
     display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 48px clamp(40px, 7vw, 104px);
+    padding-block: clamp(48px, 5.4vw, 80px);
+  }
+  .contact h2 {
+    font-size: var(--text-headline-sm);
+  }
+  .hint {
+    max-width: 62ch;
+    margin: 12px 0 32px;
+    text-wrap: pretty;
+  }
+  aside > div {
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  aside > div:first-child {
+    border-color: var(--ink);
+  }
+  h3 {
+    display: flex;
+    align-items: center;
     gap: 10px;
-    margin: 14px 0 0;
-    padding-left: 20px;
-    list-style: decimal;
-    color: var(--muted);
+    font-size: 19px;
   }
-  li {
-    max-width: 46ch;
-    padding-left: 6px;
-  }
-  li::marker {
+  h3 :global(svg) {
     color: var(--brand);
-    font-weight: 650;
   }
-  /* The confirmation heading keeps its own scale. */
-  .contact-success h2 {
-    margin-top: 0;
+  dl {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  aside p {
+    margin-top: 12px;
+    font-size: var(--text-button);
+    text-wrap: pretty;
+  }
+  aside .fact {
+    color: var(--ink);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  aside .fact + p {
+    margin-top: 4px;
+  }
+  .next {
+    padding-block: clamp(56px, 6.5vw, 96px);
+  }
+  .next h2 {
+    margin-bottom: 36px;
+  }
+  .contact .contact-success h2 {
     font-size: var(--text-success-title);
+  }
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

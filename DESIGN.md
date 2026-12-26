@@ -2,18 +2,18 @@
 name: Cuy Coders
 description: A formal, trustworthy design system for a bilingual software studio.
 colors:
-  paper: '#f6f6f4'
-  paper-raised: '#ffffff'
-  tint: '#ebebe8'
-  line: '#d9d9d5'
+  paper: '#ecece8'
+  paper-raised: '#f6f6f3'
+  tint: '#e1e1dc'
+  line: '#cfcfc9'
   field-line: '#75757b'
   ink: '#1a1a1d'
   muted: '#595960'
   action: '#f37a2b'
   action-hover: '#ff9148'
-  brand: '#b0460c'
+  brand: '#a03e08'
   on-brand: '#ffffff'
-  ok: '#1f7a4d'
+  ok: '#1a6e44'
   mist: '#e9eef3'
   dark: '#17171a'
   dark-line: '#37373d'
@@ -45,6 +45,7 @@ A well-prepared proposal with a living object in it. Every page has a charcoal n
 ## Colors
 
 - **Neutrals** cover most of every page: `--paper`, `--paper-raised` (`.band`), `--tint`, and `--dark` for openings, the process and the footer.
+- **No page surface is pure white.** White is kept for the illustrations and sample screens, which stand out more on the soft ground.
 - **Orange means action.** `--action` fills the main button with ink text. `--brand` is the deeper tone for links on light ground. `--glow` is for dark ground: the key line of a headline and the active step.
 - **Green confirms.** `--ok` marks included items and correct states. Closing calls use a mist background (`--mist`), dark text and an orange action.
 - **Objects keep their real color**: blue ocean and green land, brass padlock, steel links, red map pin, navy card. Shared tones live in `src/lib/motionPalette.ts`.
@@ -64,6 +65,10 @@ Flat. Only sample screens carry a shadow (`--screen-shadow`).
 
 ## Components
 
+- **Page opening** (`src/components/PageHead.astro`): every page except the home page opens with the same dark band: breadcrumb or back link, title, one paragraph, optional action, and one object or sample screen on the right. The home page keeps its taller code hero.
+- **Page transitions** (`src/styles/global.css`): the browser's own cross-document view transition fades one page into the next. No client router.
+- **Blog list** (`src/components/BlogCards.astro`): every article is a row in the same list. Covers are still, with no hover motion. Five articles per page (`postsPerPage` in `src/lib/blog.ts`), with numbered links below. The opening stays minimal: the word Blog, one line and one drawing.
+- **404** (`src/components/EatenPage.astro`): a guinea pig eats the missing page, one bite per click.
 - **Buttons**: 4px radius, solid orange with ink text, or white with a border.
 - **Plans**: one bordered table split by hairlines; `featured` marks one column with an orange rule and the main button.
 - **Demo** (`src/components/Demo.astro`): HTML interfaces with sample data (`system`, `delivery`, `booking`, `website`, `review`, `sync`). They show the finished product with translucent amber controls, phone bezels and three-button browser bars, and are described as examples.

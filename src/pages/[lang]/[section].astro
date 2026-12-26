@@ -139,14 +139,14 @@ const schema = [
 >
   {key === 'services' && (
     <>
-      <Services locale={locale} standalone />
+      <Services locale={locale} trail={trail} />
       <Advisor locale={locale} />
       <Closing locale={locale} />
     </>
   )}
   {key === 'about' && (
     <>
-      <About locale={locale} />
+      <About locale={locale} trail={trail} />
       <Experience locale={locale} />
       <Cases locale={locale} />
       <Process locale={locale} />
@@ -155,6 +155,6 @@ const schema = [
     </>
   )}
   {key === 'launch' && <Launch locale={locale} trail={trail} />}
-  {key === 'hosting' && <Hosting locale={locale} />}
-  {key === 'contact' && <Contact locale={locale} />}
+  {key === 'hosting' && <Hosting locale={locale} trail={trail} />}
+  {key === 'contact' && <Contact locale={locale} trail={trail} />}
 </Layout>

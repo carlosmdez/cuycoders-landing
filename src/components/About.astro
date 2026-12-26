@@ -1,37 +1,39 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
+import PageHead from './PageHead.astro';
 import { routes } from '../i18n/catalog';
 import { getCopy, type Locale } from '../i18n/content';
-const { locale } = Astro.props as { locale: Locale };
+const { locale, trail } = Astro.props as {
+  locale: Locale;
+  trail: { name: string; href: string }[];
+};
 const copy = getCopy(locale);
 ---
 
 <section id="nosotros" aria-labelledby="about-title">
-  <div class="night">
-    <div class="wrap intro" data-years>
-      <div>
-        <h1 id="about-title">{copy.about.title}</h1>
-        <p>{copy.about.body}</p>
-        <a
-          class="button button-primary"
-          data-snow-cta
-          href={routes(locale).contact}
-        >
-          {copy.hero.primary}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-      </div>
-      <div class="planet">
-        <canvas width="1120" height="920" aria-hidden="true"></canvas>
-        <p class="years">
-          <b>10+</b>
-          {locale === 'es'
-            ? 'años creando software'
-            : 'years building software'}
-        </p>
-      </div>
+  <PageHead
+    locale={locale}
+    trail={trail}
+    id="about-title"
+    title={copy.about.title}
+    text={copy.about.body}
+  >
+    <a
+      class="button button-primary"
+      data-snow-cta
+      href={routes(locale).contact}
+    >
+      {copy.hero.primary}
+      <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
+    <div class="planet" slot="visual" data-years>
+      <canvas width="1120" height="920" aria-hidden="true"></canvas>
+      <p class="years">
+        <b>10+</b>
+        {locale === 'es' ? 'años creando software' : 'years building software'}
+      </p>
     </div>
-  </div>
+  </PageHead>
   <div class="band">
     <ul class="wrap">
       {copy.about.points.map((point) => (
@@ -56,36 +58,18 @@ const copy = getCopy(locale);
   });
 </script>
 <style>
-  .intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 24px 40px;
-    padding-block: clamp(32px, 4vw, 56px);
-  }
-  .intro > div > p {
-    margin: 24px 0 30px;
-    max-width: 60ch;
-    font-size: 19px;
-  }
-  .night {
-    overflow: hidden;
-  }
-  h1 {
-    font-size: clamp(42px, 5.6vw, 80px);
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
   .planet {
     position: relative;
+    width: 100%;
   }
   canvas {
     display: block;
-    width: 124%;
+    width: 112%;
     max-width: none;
+    margin-block: -24px;
     height: auto;
   }
-  .night .years {
+  .planet .years {
     position: absolute;
     left: 0;
     bottom: 0;
@@ -97,7 +81,7 @@ const copy = getCopy(locale);
   b {
     display: block;
     color: var(--glow);
-    font-size: clamp(88px, 10vw, 150px);
+    font-size: clamp(72px, 8vw, 116px);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -119,9 +103,6 @@ const copy = getCopy(locale);
   @media (max-width: 900px) {
     canvas {
       width: 100%;
-    }
-    .intro {
-      grid-template-columns: 1fr;
     }
     ul {
       grid-template-columns: 1fr 1fr;

@@ -1,5 +1,5 @@
 ---
-import Breadcrumb from './Breadcrumb.astro';
+import PageHead from './PageHead.astro';
 import Art from './Art.astro';
 import Demo from './Demo.astro';
 import Steps from './Steps.astro';
@@ -22,28 +22,19 @@ const from = hosting(locale).plans[0].amount;
 const contact = links.contact + '?service=launch';
 ---
 
-<div class="wrap top">
-  <Breadcrumb locale={locale} trail={trail} />
-  <header>
-    <div>
-      <h1>{page.title}</h1>
-      <p>{page.summary}</p>
-      <div class="actions">
-        <a class="button button-primary" href={contact}>
-          {es ? 'Publicar mi app' : 'Launch my app'}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-        <a class="text-link" href="#precios">
-          {es ? 'Ver paquetes' : 'See packages'}
-          <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      </div>
-    </div>
-    <div class="flight object lead-art">
-      <Art id="launch" />
-    </div>
-  </header>
-</div>
+<PageHead locale={locale} trail={trail} title={page.title} text={page.summary}>
+  <div class="actions">
+    <a class="button button-primary" href={contact}>
+      {es ? 'Publicar mi app' : 'Launch my app'}
+      <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
+    <a class="text-link" href="#precios">
+      {es ? 'Ver paquetes' : 'See packages'}
+      <ArrowRight size={16} aria-hidden="true" />
+    </a>
+  </div>
+  <Art id="launch" slot="visual" />
+</PageHead>
 
 <section class="checks">
   <div class="wrap split">
@@ -120,35 +111,9 @@ const contact = links.contact + '?service=launch';
   }
 />
 <style>
-  .top {
-    padding-block: 36px 64px;
-  }
-  header {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    align-items: center;
-    gap: 56px;
-    padding-top: 40px;
-  }
-  header p {
-    margin-top: 22px;
-    max-width: 52ch;
-    font-size: 19px;
-    text-wrap: pretty;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 28px;
-    margin-top: 30px;
-  }
   .checks p {
     margin-top: 16px;
     max-width: 44ch;
-  }
-  .flight {
-    justify-self: end;
   }
   .checks p + :global(.demo) {
     margin-top: 32px;
@@ -189,22 +154,6 @@ const contact = links.contact + '?service=launch';
   }
   .steps h2 {
     margin-bottom: 36px;
-  }
-  @media (max-width: 900px) {
-    header {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding-top: 26px;
-    }
-    .flight {
-      justify-self: center;
-    }
-    header p {
-      font-size: 17px;
-    }
-    .top {
-      padding-bottom: 48px;
-    }
   }
   @media (max-width: 540px) {
     dl {

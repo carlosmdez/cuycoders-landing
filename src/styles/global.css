@@ -2,25 +2,26 @@
 @theme {
   --font-sans: 'Schibsted Grotesk Variable', sans-serif;
   --font-display: 'Schibsted Grotesk Variable', sans-serif;
-  --color-paper: #f6f6f4;
+  --color-paper: #ecece8;
   --color-ink: #1a1a1d;
 }
 :root {
   /* Neutral ground. Orange means action; objects bring the other colors. */
-  --paper: #f6f6f4;
-  --paper-raised: #ffffff;
-  --tint: #ebebe8;
-  --line: #d9d9d5;
+  /* No surface is pure white: it glares next to the dark bands. */
+  --paper: #ecece8;
+  --paper-raised: #f6f6f3;
+  --tint: #e1e1dc;
+  --line: #cfcfc9;
   --field-line: #75757b;
   --ink: #1a1a1d;
   --muted: #595960;
   /* Orange: filled actions carry ink text, links use the deeper tone. */
   --action: #f37a2b;
   --action-hover: #ff9148;
-  --brand: #b0460c;
+  --brand: #a03e08;
   --on-brand: #ffffff;
   /* Green confirms. Mist frames the closing call. */
-  --ok: #1f7a4d;
+  --ok: #1a6e44;
   --mist: #e9eef3;
   /* Dark openings, process and footer. */
   --dark: #17171a;
@@ -49,9 +50,7 @@
   --text-headline-sm: 32px;
   --text-headline-md: 36px;
   --text-headline: clamp(30px, 3.4vw, 44px);
-  --text-page-title: clamp(38px, 5vw, 60px);
-  --text-article-title: clamp(36px, 4.3vw, 56px);
-  --text-contact-title: clamp(36px, 3.8vw, 50px);
+  --text-page-title: clamp(38px, 4.6vw, 60px);
   --text-success-title: clamp(28px, 3vw, 38px);
   /* Radius scale; 50% circles are used as-is. */
   --radius-tight: 4px;
@@ -60,6 +59,20 @@
   --radius-card: 8px;
   --radius-panel: 8px;
   --radius-pill: 999px;
+}
+/* The browser fades one page into the next. No script or client router needed.
+   The navigation bar is identical on both, so it appears to stay in place. Do not
+   give it a view-transition-name: that would trap its menus under the content. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-in-out);
+  }
 }
 * {
   box-sizing: border-box;
@@ -413,29 +426,15 @@ textarea {
   padding-top: 60px;
   padding-bottom: 110px;
 }
-.article-heading .article-meta {
-  margin: 42px 0 19px;
+.opening .article-meta {
+  margin: 8px 0 14px;
   justify-content: flex-start;
-  font-size: var(--text-xs);
-}
-.article-heading h1 {
-  font-size: var(--text-article-title);
-}
-.terms-title {
-  margin-top: 32px;
-}
-.article-deck {
-  font-size: var(--text-title-sm);
-  margin-top: 25px;
-  line-height: 1.75;
 }
 .article-author {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 28px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--line);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -490,37 +489,6 @@ textarea {
   color: var(--ink);
 }
 /* Contact */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  gap: 0 105px;
-}
-.contact-copy {
-  padding-top: 15px;
-}
-.contact-copy .section-head {
-  display: block;
-}
-.contact-copy h1 {
-  font-size: var(--text-contact-title);
-  max-width: 460px;
-}
-.contact-next {
-  grid-column: 1;
-}
-.contact-card {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-.contact-hint {
-  margin-top: 20px;
-  max-width: 44ch;
-  font-size: 15px;
-}
-.contact-copy .section-intro {
-  margin-top: 25px;
-}
 .contact-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -721,9 +689,6 @@ textarea {
   .header-actions {
     gap: 15px;
   }
-  .contact-grid {
-    gap: 50px;
-  }
   .section-head {
     gap: 35px;
   }
@@ -772,19 +737,6 @@ textarea {
   .section-head > .text-link {
     margin-top: 22px;
   }
-  .contact-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: 20px;
-  }
-  .contact-next,
-  .contact-card {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .contact-copy .section-head {
-    margin-bottom: 20px;
-  }
   .contact-form {
     max-width: 600px;
   }
@@ -822,9 +774,6 @@ textarea {
   .section-intro {
     font-size: var(--text-button);
   }
-  .contact-copy h1 {
-    font-size: var(--text-headline-md);
-  }
   .contact-form {
     grid-template-columns: 1fr;
     gap: 19px;
@@ -834,23 +783,9 @@ textarea {
   .contact-form > .button {
     grid-column: 1;
   }
-  .contact-copy .section-intro {
-    font-size: var(--text-button);
-  }
   .article {
     padding-top: 36px;
     padding-bottom: 65px;
-  }
-  .article-heading h1 {
-    font-size: var(--text-headline-md);
-  }
-  .article-heading .article-meta {
-    margin-top: 30px;
-    gap: 15px;
-    font-size: var(--text-xs);
-  }
-  .article-deck {
-    font-size: var(--text-lead);
   }
   .prose {
     font-size: var(--text-body);
@@ -878,15 +813,7 @@ textarea {
   }
 }
 
-/* Shared page openings and dark bands. */
-.page-top {
-  padding-block: clamp(40px, 6vw, 88px) clamp(36px, 5vw, 72px);
-}
-.page-top > p {
-  max-width: 62ch;
-  margin-top: 22px;
-  font-size: 19px;
-}
+/* Light and dark bands. */
 .band {
   background: var(--paper-raised);
 }
@@ -940,26 +867,11 @@ textarea {
 .masthead .desktop-nav .service-menu > summary:is(:hover, .within) {
   color: var(--glow);
 }
-/* Keep the lead illustrations in the same frame on service pages. */
-.lead-art {
-  height: clamp(216px, 21vw, 260px);
-  width: min(100%, 440px);
-}
-.lead-art.object .illustration {
-  width: min(80%, 300px);
-  height: 90%;
-}
-@media (max-width: 800px) {
-  .lead-art {
-    height: 180px;
-    width: 100%;
-  }
-}
 /* Neutral panel that lets one object show its own colors. */
 .object {
   display: grid;
   place-items: center;
-  background: radial-gradient(closest-side, #ffffff, transparent), #e6e6e3;
+  background: radial-gradient(closest-side, #f6f6f3, transparent), #dededa;
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -971,16 +883,4 @@ textarea {
 /* Lets the drawing shrink to the panel instead of spilling out. */
 .object {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-}
-.talk {
-  height: 230px;
-  margin-bottom: 32px;
-}
-.talk .illustration {
-  height: 104%;
-}
-@media (max-width: 800px) {
-  .talk {
-    display: none;
-  }
 }

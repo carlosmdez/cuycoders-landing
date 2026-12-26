@@ -1,0 +1,125 @@
+---
+import Breadcrumb from './Breadcrumb.astro';
+import type { Locale } from '../i18n/content';
+/** Dark opening shared by every page except the home page. */
+interface Props {
+  locale: Locale;
+  title: string;
+  text: string;
+  id?: string;
+  trail?: { name: string; href: string }[];
+  /** Smaller title for long headlines, such as articles. */
+  long?: boolean;
+  /** Leave the drawing out on phones when the content below matters more. */
+  textOnly?: boolean;
+}
+const { locale, title, text, id, trail, long, textOnly } = Astro.props;
+---
+
+<header class:list={['opening', { long, 'text-only': textOnly }]}>
+  <div class="wrap">
+    <div class="copy">
+      {trail && <Breadcrumb locale={locale} trail={trail} />}
+      <slot name="before" />
+      <h1 id={id}>{title}</h1>
+      <p class="deck">{text}</p>
+      <slot />
+    </div>
+    <div class="visual">
+      <slot name="visual" />
+    </div>
+  </div>
+</header>
+<style>
+  .opening {
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 74% 50%, #4a4a5266, transparent 380px),
+      var(--dark);
+    color: var(--on-brand);
+  }
+  .opening :global(:focus-visible) {
+    outline-color: var(--glow);
+  }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 32px clamp(40px, 5.5vw, 80px);
+    min-height: 440px;
+    padding-block: 60px 48px;
+  }
+  /* Text inside the opening uses the tones for dark ground. */
+  .copy {
+    --muted: var(--on-dark);
+    --brand: var(--glow);
+    min-width: 0;
+  }
+  .copy > :global(nav) {
+    margin-bottom: 24px;
+  }
+  .copy > :global(.text-link:first-child) {
+    margin-bottom: 20px;
+  }
+  h1 {
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .long h1 {
+    font-size: clamp(32px, 3.7vw, 50px);
+  }
+  .deck {
+    max-width: 54ch;
+    margin-top: 20px;
+    font-size: 19px;
+    text-wrap: pretty;
+  }
+  .copy > :global(:is(.button, .actions)) {
+    margin-top: 30px;
+  }
+  .copy > :global(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-width: 0;
+  }
+  .visual > :global(.illustration) {
+    width: 100%;
+    height: 320px;
+    filter: drop-shadow(0 18px 22px #00000073);
+  }
+  /* Article covers bring their own light panel; here they sit on the band. */
+  .visual > :global(.object) {
+    height: 320px;
+    background: none;
+    overflow: visible;
+  }
+  .visual > :global(.object .illustration) {
+    filter: drop-shadow(0 18px 22px #00000073);
+  }
+  @media (max-width: 900px) {
+    .opening {
+      background: var(--dark);
+    }
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-block: 40px;
+    }
+    .deck {
+      font-size: 17px;
+    }
+    .visual > :global(:is(.illustration, .object)) {
+      height: 200px;
+    }
+    .text-only .visual {
+      display: none;
+    }
+  }
+</style>

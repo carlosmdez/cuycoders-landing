@@ -1,0 +1,271 @@
+---
+/** A guinea pig that eats the missing page, one bite per click. */
+const lines = [
+  'Toca la página para darle otro bocado.',
+  'Ñam.',
+  'Tenía hambre desde temprano.',
+  'Esta parte sabe a CSS.',
+  'Ya casi termina.',
+  'Queda el último bocado.',
+  'Se la terminó. Toca al cuy para servirle otra.',
+];
+// Uneven edge left by each bite; everything to its right is gone.
+const edges = [250, 200, 150, 100, 50, -20];
+const teeth = [34, 78, 120, 164, 208, 250];
+const crumbs = [
+  [-34, 4],
+  [-20, -16],
+  [-46, -10],
+  [-8, 8],
+  [-28, 14],
+];
+---
+
+<div class="eaten" data-eaten data-lines={JSON.stringify(lines)}>
+  <button type="button" aria-label="Darle otro bocado a la página">
+    <svg viewBox="0 0 440 304" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="fur" x2="0" y2="1">
+          <stop stop-color="#e9a25c"></stop>
+          <stop offset="1" stop-color="#bf7132"></stop>
+        </linearGradient>
+        <linearGradient id="cream" x2="0" y2="1">
+          <stop stop-color="#fffaf2"></stop>
+          <stop offset="1" stop-color="#e6d8c6"></stop>
+        </linearGradient>
+        <linearGradient id="window" x2="1" y2="1">
+          <stop stop-color="#ffffff"></stop>
+          <stop offset="1" stop-color="#e4e7ec"></stop>
+        </linearGradient>
+        <clipPath id="body">
+          <path d="M14 80C12 54 32 32 60 28C84 8 130 2 162 16C196 30 210 62 205 94C202 112 190 118 172 118H44C22 118 14 104 14 80Z"></path>
+        </clipPath>
+        <mask
+          id="bites"
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="440"
+          height="304"
+        >
+          <rect width="440" height="304" fill="#fff"></rect>
+          <g fill="#000">
+            <path d="M340 118A24 24 0 0 0 304 146A26 26 0 0 0 268 178A26 26 0 0 0 244 214A24 24 0 0 0 236 262H340Z"></path>
+            {edges.map((x, i) => (
+              <g data-bite={i + 1}>
+                <rect x={x + 8} y="0" width="440" height="304" />
+                {teeth.map((y, k) => (
+                  <circle cx={x + 10 + (k % 2) * 9} cy={y} r="25" />
+                ))}
+              </g>
+            ))}
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#bites)">
+        <rect
+          x="19"
+          y="21"
+          width="300"
+          height="230"
+          rx="18"
+          fill="#8d939d"
+        ></rect>
+        <rect
+          x="20"
+          y="16"
+          width="300"
+          height="230"
+          rx="18"
+          fill="url(#window)"
+          stroke="#b9bdc4"
+          stroke-width="1.5"
+        ></rect>
+        <path d="M20 50H320" stroke="#d3d7dd" stroke-width="1.5"></path>
+        <circle cx="42" cy="33" r="5" fill="#ff5f57"></circle>
+        <circle cx="59" cy="33" r="5" fill="#febc2e"></circle>
+        <circle cx="76" cy="33" r="5" fill="#28c840"></circle>
+        <rect
+          x="106"
+          y="25"
+          width="150"
+          height="16"
+          rx="8"
+          fill="#e6e9ed"
+        ></rect>
+        <text x="44" y="148">
+          404
+        </text>
+        <path
+          d="M48 180H190M48 202H160"
+          stroke="#c3c9d1"
+          stroke-width="9"
+          stroke-linecap="round"
+        ></path>
+      </g>
+      <g class="cuy">
+        <ellipse
+          cx="112"
+          cy="121"
+          rx="100"
+          ry="7"
+          fill="#000"
+          opacity=".35"
+        ></ellipse>
+        <g class="crumbs">
+          {crumbs.map(([x, y], i) => (
+            <rect
+              x={16 + x}
+              y={96 + y}
+              width={5 + (i % 3) * 2}
+              height={5 + (i % 2) * 2}
+              rx="1.5"
+              fill="#eef0f3"
+              transform={`rotate(${i * 27} ${16 + x} ${96 + y})`}
+            />
+          ))}
+        </g>
+        <g class="chewer">
+          <g fill="#e59a8b">
+            <ellipse cx="52" cy="118" rx="15" ry="6"></ellipse>
+            <ellipse cx="158" cy="118" rx="18" ry="6"></ellipse>
+          </g>
+          <g clip-path="url(#body)">
+            <rect width="220" height="124" fill="url(#cream)"></rect>
+            <path
+              d="M34 0H92C100 40 88 72 62 78C38 82 26 60 34 0Z"
+              fill="url(#fur)"
+            ></path>
+            <path
+              d="M132 0H220V124H168C140 104 122 50 132 0Z"
+              fill="#5b3c2b"
+            ></path>
+            <path
+              d="M0 108Q110 128 220 100V130H0Z"
+              fill="#3a2418"
+              opacity=".16"
+            ></path>
+          </g>
+          <path
+            d="M74 28C92 24 106 38 102 56C99 68 86 66 79 55C73 46 70 36 74 28Z"
+            fill="#a85f2a"
+          ></path>
+          <path
+            d="M79 34C90 32 97 42 95 53C90 56 80 44 79 34Z"
+            fill="#e59a8b"
+          ></path>
+          <circle cx="49" cy="58" r="7.5" fill="#1d1512"></circle>
+          <circle cx="46.5" cy="55" r="2.4" fill="#fff"></circle>
+          <ellipse cx="17" cy="75" rx="5" ry="4" fill="#e08877"></ellipse>
+          <path
+            class="mouth"
+            d="M20 84Q28 92 37 87"
+            stroke="#7a4a30"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          ></path>
+          <path
+            d="M34 78L62 72M34 82L64 84"
+            stroke="#a08c78"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          ></path>
+        </g>
+      </g>
+    </svg>
+  </button>
+  <p aria-live="polite">{lines[0]}</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eaten]').forEach((root) => {
+    const lines: string[] = JSON.parse(root.dataset.lines!);
+    const line = root.querySelector('p')!;
+    const bites = root.querySelectorAll<SVGElement>('[data-bite]');
+    let eaten = 0;
+    root.querySelector('button')!.addEventListener('click', () => {
+      eaten = (eaten + 1) % lines.length;
+      root.style.setProperty('--eaten', String(eaten));
+      root.classList.toggle('full', eaten === lines.length - 1);
+      bites.forEach((bite, i) => bite.classList.toggle('taken', i < eaten));
+      line.textContent = lines[eaten];
+      // Restart the chewing even when clicks come quickly.
+      root.classList.remove('chewing');
+      void root.offsetWidth;
+      if (eaten) root.classList.add('chewing');
+    });
+  });
+</script>
+<style>
+  .eaten {
+    width: min(100%, 480px);
+    text-align: center;
+  }
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  text {
+    fill: var(--ink);
+    font: 700 92px/1 var(--display);
+    letter-spacing: -0.05em;
+  }
+  p {
+    margin-top: 10px;
+    color: var(--on-dark);
+  }
+  [data-bite] {
+    visibility: hidden;
+  }
+  [data-bite].taken {
+    visibility: visible;
+  }
+  .cuy {
+    transform: translate(calc(232px - var(--eaten, 0) * 45px), 172px);
+    transition: transform 420ms var(--ease-out);
+  }
+  .full .cuy {
+    transform: translate(110px, 172px);
+  }
+  .chewer {
+    transform-origin: 110px 118px;
+  }
+  .crumbs {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chewing .chewer {
+      animation: chew 200ms ease-in-out 4;
+    }
+    .chewing .crumbs {
+      animation: crumbs 700ms ease-out;
+    }
+  }
+  @keyframes chew {
+    50% {
+      transform: scale(1.02, 0.95);
+    }
+  }
+  @keyframes crumbs {
+    from {
+      opacity: 1;
+      transform: translateY(-26px);
+    }
+    70% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+</style>

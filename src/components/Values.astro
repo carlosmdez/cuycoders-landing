@@ -1,6 +1,7 @@
 ---
 import Stage from './Stage.astro';
 import type { Locale } from '../i18n/content';
+import { supportDays } from '../i18n/values';
 const { locale } = Astro.props as { locale: Locale };
 const es = locale === 'es';
 const values = [
@@ -11,10 +12,12 @@ const values = [
       : 'We keep images and code light so your customers don’t wait, even on mobile data.',
   },
   {
-    title: es ? 'Tecnología de vanguardia' : 'Leading-edge technology',
+    title: es
+      ? 'Tecnología con soporte vigente'
+      : 'Technology that stays supported',
     text: es
-      ? 'Elegimos herramientas modernas que se adaptan a tu proyecto y reciben actualizaciones frecuentes.'
-      : 'We evaluate the latest tools and choose the ones that fit your project and receive regular updates.',
+      ? 'Elegimos herramientas actuales que reciben actualizaciones frecuentes y se adaptan a tu proyecto.'
+      : 'We choose current tools that receive regular updates and fit your project.',
   },
   {
     title: es ? 'Seguridad desde el diseño' : 'Security by design',
@@ -25,8 +28,8 @@ const values = [
   {
     title: es ? 'El código es tuyo' : 'The code is yours',
     text: es
-      ? 'Te entregamos el código fuente y protegemos la confidencialidad de tu información. Tú controlas el proyecto y decides quién puede acceder a él y hacer cambios.'
-      : 'We give you the source code and keep your information confidential. You control the project and decide who can access it and make changes.',
+      ? 'Al liquidar el proyecto recibes el código fuente y los accesos. Puedes continuar con nosotros o con otro equipo, y tu información se mantiene confidencial.'
+      : 'Once the project is paid in full, you receive the source code and access. You can continue with us or with another team, and your information stays confidential.',
   },
 ];
 ---
@@ -34,7 +37,14 @@ const values = [
 <Stage
   id="values-title"
   title={
-    es ? 'Lo que recibes con tu proyecto' : 'What you get with your project'
+    es
+      ? `Por qué damos ${supportDays}\u00a0días de garantía`
+      : `Why we guarantee our work for ${supportDays}\u00a0days`
+  }
+  intro={
+    es
+      ? 'Si falla algo de lo que desarrollamos para ti, lo corregimos sin costo.'
+      : 'If something we built for you fails, we fix it at no cost.'
   }
   objects="benefits"
   items={values}

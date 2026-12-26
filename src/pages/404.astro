@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Art from '../components/Art.astro';
+import PageHead from '../components/PageHead.astro';
+import EatenPage from '../components/EatenPage.astro';
 import { routes } from '../i18n/catalog';
 const links = routes('es');
 ---
@@ -12,16 +13,12 @@ const links = routes('es');
   alternatePath="/en/"
   noindex
 >
-  <section class="wrap missing">
-    <span class="object">
-      <Art id="search" />
-    </span>
-    <h1>No encontramos esta página</h1>
-    <p>
-      Puede que el enlace haya cambiado. Vuelve al inicio o revisa nuestros
-      servicios.
-    </p>
-    <div>
+  <PageHead
+    locale="es"
+    title="Un cuy se comió esta página"
+    text="Error 404. La dirección no existe o cambió de lugar, pero el resto del sitio sigue completo."
+  >
+    <div class="actions">
       <a class="button button-primary" href={links.home}>
         Ir al inicio
       </a>
@@ -29,32 +26,17 @@ const links = routes('es');
         Ver servicios y precios
       </a>
     </div>
+    <EatenPage slot="visual" />
+  </PageHead>
+  <div class="wrap">
     <p lang="en">
       This page doesn’t exist. <a href="/en/">Go to the English site</a>.
     </p>
-  </section>
+  </div>
 </Layout>
 <style>
-  .missing {
-    padding-block: 64px 120px;
-  }
-  .object {
-    float: right;
-    width: min(100%, 460px);
-    height: 380px;
-    margin: 0 0 32px 40px;
-  }
-  p {
-    margin-top: 18px;
-    max-width: 48ch;
-    font-size: var(--text-lead);
-  }
-  div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 26px;
-    margin-top: 30px;
+  .wrap {
+    padding-block: 56px;
   }
   p a {
     color: var(--brand);

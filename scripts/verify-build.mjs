@@ -26,7 +26,7 @@ const pages = new Map(
   ),
 );
 const localized = [...pages].filter(([path]) => /^\/(es|en)\//.test(path));
-assert.equal(localized.length, 42, 'Twenty-one public pages in each language');
+assert.equal(localized.length, 44, 'Twenty-two public pages in each language');
 const origin = process.env.SITE_URL || 'https://cuycoders.com';
 const titles = new Set();
 const descriptions = new Set();

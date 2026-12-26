@@ -1,0 +1,91 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import { blogPath } from '../lib/blog';
+import type { Locale } from '../i18n/content';
+const { locale, current, last } = Astro.props as {
+  locale: Locale;
+  current: number;
+  last: number;
+};
+const es = locale === 'es';
+const pages = Array.from({ length: last }, (_, i) => i + 1);
+---
+
+{last > 1 && (
+  <nav aria-label={es ? 'Páginas del blog' : 'Blog pages'}>
+    {current > 1 && (
+      <a class="step" rel="prev" href={blogPath(locale, current - 1)}>
+        <ArrowLeft size={17} aria-hidden="true" />
+        {es ? 'Más recientes' : 'Newer'}
+      </a>
+    )}
+    <ol>
+      {pages.map((page) => (
+        <li>
+          <a
+            href={blogPath(locale, page)}
+            aria-label={`${es ? 'Página' : 'Page'} ${page}`}
+            aria-current={page === current ? 'page' : undefined}
+          >
+            {page}
+          </a>
+        </li>
+      ))}
+    </ol>
+    {current < last && (
+      <a class="step next" rel="next" href={blogPath(locale, current + 1)}>
+        {es ? 'Más antiguos' : 'Older'}
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    )}
+  </nav>
+)}
+<style>
+  /* The numbers stay centered whether or not both steps are present. */
+  nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    font-weight: 600;
+  }
+  ol {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--radius-control);
+  }
+  .step {
+    grid-row: 1;
+    justify-self: start;
+  }
+  .next {
+    grid-column: 3;
+    justify-self: end;
+  }
+  li a:hover {
+    background: var(--tint);
+  }
+  .step:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  li [aria-current] {
+    background: var(--ink);
+    color: var(--on-brand);
+  }
+</style>

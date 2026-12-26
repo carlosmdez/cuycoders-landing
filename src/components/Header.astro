@@ -25,7 +25,8 @@ const within =
     group.items.some((item) => item.href === Astro.url.pathname),
   );
 const active = (href: string) =>
-  Astro.url.pathname === href ? 'page' : undefined;
+  // Later pages of the blog (/blog/2/) still belong to the blog.
+  Astro.url.pathname.replace(/\/\d+\/$/, '/') === href ? 'page' : undefined;
 ---
 
 <header class="site-header wrap">
@@ -177,7 +178,10 @@ const active = (href: string) =>
     gap: 5px;
     justify-content: center;
   }
-  .service-menu summary:hover,
+  .service-menu summary:hover {
+    color: var(--glow);
+  }
+  .mobile-menu .service-menu summary:hover,
   .mobile-menu .all {
     color: var(--brand);
   }

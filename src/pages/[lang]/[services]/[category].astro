@@ -4,7 +4,7 @@ import Demo from '../../../components/Demo.astro';
 import Closing from '../../../components/Closing.astro';
 import { locales } from '../../../i18n/content';
 import { catalog, money, routes } from '../../../i18n/catalog';
-import Breadcrumb from '../../../components/Breadcrumb.astro';
+import PageHead from '../../../components/PageHead.astro';
 import { guide } from '../../../i18n/guides';
 import { offers } from '../../../i18n/offers';
 import { commitments } from '../../../i18n/values';
@@ -79,22 +79,15 @@ const schema = [
   schema={schema}
 >
   <article class="detail">
-    <div class="wrap">
-      <Breadcrumb locale={locale} trail={trail} />
-      <header>
-        <div>
-          <h1>{s.title}</h1>
-          <p>{s.summary}</p>
-          <a class="button button-primary" href={contact}>
-            {es ? 'Solicitar cotización' : 'Request a quote'}{' '}
-            <ArrowUpRight size={18} />
-          </a>
-        </div>
-        <div class:list={['window', 'stage', s.id]}>
-          <Demo kind={demo[s.id]} locale={locale} />
-        </div>
-      </header>
-    </div>
+    <PageHead locale={locale} trail={trail} title={s.title} text={s.summary}>
+      <a class="button button-primary" href={contact}>
+        {es ? 'Solicitar cotización' : 'Request a quote'}{' '}
+        <ArrowUpRight size={18} />
+      </a>
+      <div class="window" slot="visual">
+        <Demo kind={demo[s.id]} locale={locale} />
+      </div>
+    </PageHead>
     <section class="band">
       <div class="wrap fit">
         <h2>{es ? 'Opciones y precios' : 'Options and pricing'}</h2>
@@ -206,36 +199,15 @@ const schema = [
   <Closing locale={locale} service={s.id} />
 </Layout>
 <style>
-  .detail > .wrap:first-child {
-    padding-top: 36px;
-  }
-  header,
-  .options {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 32px clamp(40px, 5.5vw, 80px);
-    align-items: center;
-    padding-block: clamp(32px, 4vw, 56px) clamp(44px, 5.4vw, 80px);
-  }
-  h1 {
-    font-size: clamp(36px, 4.4vw, 56px);
-    line-height: 1.06;
-  }
-  header p {
-    margin: 20px 0 28px;
-    max-width: 51ch;
-    font-size: 19px;
-  }
   .window {
-    min-width: 0;
     display: grid;
     place-items: center;
     grid-template-columns: minmax(0, 1fr);
-    padding: clamp(24px, 3vw, 42px) clamp(12px, 2vw, 32px);
-    border-radius: var(--radius-card);
-    background: radial-gradient(ellipse at 50% 34%, #fff, #e8eae8);
+    width: 100%;
   }
   .options {
+    display: grid;
+    gap: 32px clamp(40px, 5.5vw, 80px);
     grid-template-columns: 1fr 1.65fr;
     align-items: start;
     padding-block: clamp(56px, 6.5vw, 96px);
@@ -357,7 +329,6 @@ const schema = [
     margin-top: 0;
   }
   @media (max-width: 800px) {
-    header,
     .options,
     .offer,
     .included {

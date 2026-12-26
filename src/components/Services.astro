@@ -6,9 +6,11 @@ import { launch } from '../i18n/launch';
 import type { Locale } from '../i18n/content';
 import Art from './Art.astro';
 import PriceList from './PriceList.astro';
-const { locale, standalone = false } = Astro.props as {
+import PageHead from './PageHead.astro';
+/** With a `trail` it is the whole services page; without it, the home section. */
+const { locale, trail } = Astro.props as {
   locale: Locale;
-  standalone?: boolean;
+  trail?: { name: string; href: string }[];
 };
 const es = locale === 'es',
   links = routes(locale);
@@ -60,20 +62,27 @@ const owned = [
 const more = es ? 'Ver qué incluye' : 'See what’s included';
 ---
 
-{standalone ? (
+{trail ? (
   <>
-    <header class="wrap page-top">
-      <h1>
-        {es
+    <PageHead
+      locale={locale}
+      trail={trail}
+      title={
+        es
           ? 'Servicios de desarrollo de software'
-          : 'Software development services'}
-      </h1>
-      <p>
-        {es
+          : 'Software development services'
+      }
+      text={
+        es
           ? 'Encuentra tu punto de partida, con precios iniciales en pesos mexicanos e impuestos incluidos.'
-          : 'Find your starting point, with starting prices in Mexican pesos and taxes included.'}
-      </p>
-    </header>
+          : 'Find your starting point, with starting prices in Mexican pesos and taxes included.'
+      }
+    >
+      <div class="pair" slot="visual">
+        <Art id="web" />
+        <Art id="mobile" />
+      </div>
+    </PageHead>
     {build.map((s, i) => (
       <section class:list={['service', { band: i % 2 === 0, flip: i % 2 }]}>
         <div class="wrap">
@@ -321,6 +330,27 @@ const more = es ? 'Ver qué incluye' : 'See what’s included';
     margin-top: 8px;
   }
 
+  /* Browser with a phone in front, for the opening of the page. */
+  .pair {
+    position: relative;
+    width: min(100%, 460px);
+    height: 330px;
+  }
+  .pair :global(.illustration) {
+    position: absolute;
+    width: auto;
+    filter: drop-shadow(0 18px 22px #00000073);
+  }
+  .pair :global(.illustration:first-child) {
+    left: 0;
+    top: 0;
+    height: 92%;
+  }
+  .pair :global(.illustration:last-child) {
+    right: -4%;
+    bottom: 0;
+    height: 74%;
+  }
   .service > .wrap {
     padding-block: clamp(44px, 5.4vw, 72px);
   }
@@ -390,6 +420,10 @@ const more = es ? 'Ver qué incluye' : 'See what’s included';
     }
     .window {
       height: 240px;
+    }
+    .pair {
+      width: 290px;
+      height: 210px;
     }
     .existing {
       grid-template-columns: 1fr;

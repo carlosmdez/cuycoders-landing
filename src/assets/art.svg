@@ -53,6 +53,14 @@
     <rect x="45" y="13" width="110" height="134" rx="15" fill="url(#paper)" stroke="#b9bdc4"/>
     <rect x="51" y="19" width="98" height="122" rx="11" fill="none" stroke="#d9dfe6"/>
   </g>
+  <g id="bubble">
+    <path d="M32 21H116Q130 21 130 35V79Q130 93 116 93H58L36 113V93H32Q18 93 18 79V35Q18 21 32 21Z" fill="url(#edge)"/>
+    <path d="M32 18H116Q130 18 130 32V76Q130 90 116 90H58L36 110V90H32Q18 90 18 76V32Q18 18 32 18Z" fill="url(#paper)" stroke="#b9bdc4" stroke-width="1.1"/>
+  </g>
+  <g id="reply">
+    <path d="M94 81H166Q180 81 180 95V125Q180 139 166 139V156L146 139H94Q80 139 80 125V95Q80 81 94 81Z" fill="#b95010"/>
+    <path d="M94 78H166Q180 78 180 92V122Q180 136 166 136V153L146 136H94Q80 136 80 122V92Q80 78 94 78Z" fill="#f37a2b" stroke="#d9641a" stroke-width="1.1"/>
+  </g>
   <g id="card">
     <rect x="26" y="35" width="146" height="96" rx="13" fill="#12233f"/>
     <rect x="27" y="32" width="146" height="96" rx="13" fill="url(#navy)" stroke="#5f86bf"/>

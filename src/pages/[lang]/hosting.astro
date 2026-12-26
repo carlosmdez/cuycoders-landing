@@ -2,6 +2,9 @@
 import { routes } from '../../i18n/catalog';
 import Layout from '../../layouts/Layout.astro';
 import { locales, type Locale } from '../../i18n/content';
+import Art from '../../components/Art.astro';
+import PageHead from '../../components/PageHead.astro';
+import { ArrowLeft } from '@lucide/astro';
 import { hosting } from '../../i18n/hosting';
 
 export function getStaticPaths() {
@@ -94,23 +97,25 @@ const sections = es
   description={description}
   alternatePath={hosting(es ? 'en' : 'es').path}
 >
-  <article class="article wrap">
-    <header class="article-heading">
-      <a class="text-link" href={routes(locale).hosting}>
-        ← {es ? 'Ver planes y precios' : 'View plans and pricing'}
+  <article>
+    <PageHead locale={locale} title={terms} text={description}>
+      <a class="text-link" slot="before" href={routes(locale).hosting}>
+        <ArrowLeft size={17} aria-hidden="true" />
+        {es ? 'Ver planes y precios' : 'View plans and pricing'}
       </a>
-      <h1 class="terms-title">{terms}</h1>
-      <p class="article-deck">{description}</p>
-    </header>
-    <div class="prose">
-      {sections.map(([heading, ...paragraphs]) => (
-        <section>
-          <h2>{heading}</h2>
-          {paragraphs.map((text) => (
-            <p>{text}</p>
-          ))}
-        </section>
-      ))}
+      <Art id="checklist" slot="visual" />
+    </PageHead>
+    <div class="article wrap">
+      <div class="prose">
+        {sections.map(([heading, ...paragraphs]) => (
+          <section>
+            <h2>{heading}</h2>
+            {paragraphs.map((text) => (
+              <p>{text}</p>
+            ))}
+          </section>
+        ))}
+      </div>
     </div>
   </article>
 </Layout>

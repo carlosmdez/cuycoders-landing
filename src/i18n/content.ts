@@ -73,9 +73,9 @@ const copy = {
       ],
     },
     blog: {
-      title: 'Artículos sobre software',
-      description:
-        'Lecturas para decidir qué construir, cuánto presupuestar y qué revisar antes de publicar.',
+      title: 'Blog',
+      description: 'Artículos y publicaciones del equipo de Cuy Coders.',
+      meta: 'Conoce cuánto cuesta una página web, qué piden las tiendas de apps y cómo proteger lo que creas con IA.',
       link: 'Visita el blog',
     },
     contact: {
@@ -177,9 +177,9 @@ const copy = {
       ],
     },
     blog: {
-      title: 'Articles about software',
-      description:
-        'Reading to help you decide what to build, how much to budget and what to check before launch.',
+      title: 'Blog',
+      description: 'Articles and posts from the Cuy Coders team.',
+      meta: 'Find out what a website costs, what the app stores require and how to protect what you build with AI.',
       link: 'Visit the blog',
     },
     contact: {
